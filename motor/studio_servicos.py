@@ -26,7 +26,12 @@ def _modulo(recurso: str):
 
 
 def studio_get(recurso: str, params: dict | None = None):
-    return _modulo(recurso).get(recurso, params or {})
+    params = params or {}
+    resultado = _modulo(recurso).get(recurso, params)
+    revisao = resultado.get("revisao") if recurso == "publicar" else None
+    if revisao and revisao["pronto"] and not revisao["registrado"]:
+        revisao["aprovado"] = _pacote_aprovado(params["episodio"])
+    return resultado
 
 
 def studio_post(recurso: str, dados: dict):
@@ -37,12 +42,29 @@ def studio_post(recurso: str, dados: dict):
     return _publicar(dados)
 
 
+def _pacote_aprovado(episodio: str) -> bool:
+    return any(r["etapa"] == "publicacao" and r["status"] == "aprovado"
+               for r in studio_get("revisoes", {"episodio": episodio})["items"])
+
+
 def _publicar(dados: dict) -> dict:
+    from .studio_integracoes import IntegracaoErro, normalizar_agendamento
+
     modulo = _modulo("publicar")
     episodio = str(dados.get("episodio") or "")
     if not NOME.fullmatch(episodio):
         raise ErroFluxo("Episódio inválido.")
+    if dados.get("publicacao_id", episodio) != episodio:
+        raise ErroFluxo("A publicação principal usa o ID do episódio.")
     if dados.get("acao", "enviar") == "enviar" and dados.get("confirmado") is True:
+        # O painel e o CLI publicam exclusivamente o vídeo e a capa do pacote aprovado.
+        if "video" in dados or "thumbnail" in dados:
+            raise ErroFluxo("Selecione o vídeo e a capa na revisão do pacote de publicação.")
+        if dados.get("agendar_em") is not None:
+            try:
+                dados = {**dados, "agendar_em": normalizar_agendamento(dados["agendar_em"])}
+            except IntegracaoErro as exc:
+                return exc.resultado
         if "agenda_id" in dados:
             agenda_id = dados["agenda_id"]
             if not isinstance(agenda_id, str) or not NOME.fullmatch(agenda_id):
@@ -50,33 +72,93 @@ def _publicar(dados: dict) -> dict:
             itens = studio_get("agenda", {"episodio": episodio, "id": agenda_id})["items"]
             if not itens or not _mesma_data(itens[0]["data"], dados.get("agendar_em")):
                 raise ErroFluxo("A data selecionada mudou ou não pertence ao episódio. Revise o calendário.")
-        revisoes = studio_get("revisoes", {"episodio": episodio})["items"]
-        if not any(r["etapa"] == "publicacao" and r["status"] == "aprovado" for r in revisoes):
+        registro = modulo.get("publicar", {"episodio": episodio}).get("recibo")
+        if not registro and not _pacote_aprovado(episodio):
             raise ErroFluxo("Aprove o pacote de publicação antes de enviar.")
+
     resultado = modulo.post("publicar", dados)
     recibo = resultado.get("recibo") or {}
-    estado, video_id = recibo.get("estado"), recibo.get("video_id")
-    agenda_id = recibo.get("agenda_id")
-    if video_id and agenda_id and estado in ("enviado", "agendado", "publicado"):
-        agendas = studio_get("agenda", {"episodio": episodio, "id": agenda_id})["items"]
-        agendas = [item for item in agendas if item["id"] == agenda_id]
-        if not agendas or not _mesma_data(agendas[0]["data"], recibo.get("agendamento_solicitado")):
-            resultado["aviso_calendario"] = "A data vinculada mudou ou foi removida. Confira o recibo do YouTube."
-            return resultado
-        ordem = ["planejado", "enviado", "agendado", "publicado"]
-        for item in agendas:
-            passos = ["enviado"] if item["status"] == "planejado" else []
-            if estado in ("agendado", "publicado"):
-                passos.append(estado)
-            for passo in passos:
-                if ordem.index(passo) > ordem.index(item["status"]):
-                    try:
-                        item = studio_post("agenda", {"acao":"confirmar", "id":item["id"], "status":passo,
-                                                      "youtube_video_id":video_id})["item"]
-                    except ErroFluxo as e:
-                        resultado["aviso_calendario"] = str(e)
-                        break
+    if (recibo.get("video_id") and recibo.get("agendamento_solicitado")
+            and recibo.get("estado") in ("enviado", "agendado", "publicado")):
+        try:
+            with modulo._bloquear_publicacao("calendario:" + episodio):
+                resultado["agenda_id"] = _sincronizar_agenda(episodio, recibo)
+        except (ErroFluxo, IntegracaoErro, OSError):
+            resultado["aviso_calendario"] = "O recibo foi salvo. Atualize o estado para sincronizar com o calendário."
     return resultado
+
+
+def _sincronizar_agenda(episodio: str, recibo: dict) -> str:
+    agenda_id = recibo.get("agenda_id")
+    data = recibo["agendamento_solicitado"]
+    video_id = recibo["video_id"]
+    registro = f"agenda-publicacao:{episodio}:{video_id}"
+    if not agenda_id:
+        # Lookup por ID persistido, inclusive antes de o calendário expor o video_id.
+        agenda_id = (_modulo("publicar")._ler(registro) or {}).get("agenda_id")
+    filtros = {"episodio": episodio, **({"id": agenda_id} if agenda_id else {})}
+    agendas = studio_get("agenda", filtros)["items"]
+    descricao = f"Agendamento criado pela publicação no YouTube (ID {video_id})."
+    # A descrição permite recuperar uma criação interrompida antes de gravar o vínculo.
+    agenda = next((item for item in agendas if _mesma_data(item["data"], data)
+                   and (item["id"] == agenda_id if agenda_id else item.get("descricao") == descricao)), None)
+    if not agenda:
+        if agenda_id:
+            raise ErroFluxo("A data vinculada à publicação mudou ou foi removida.")
+        agenda = studio_post("agenda", {"acao": "criar", "episodio": episodio, "data": data,
+                                       "titulo": recibo.get("titulo") or episodio, "descricao": descricao})["item"]
+    if not agenda_id:
+        _modulo("publicar")._salvar(registro, {"agenda_id": agenda["id"]})
+    ordem = ("planejado", "enviado", "agendado", "publicado")
+    for passo in ("enviado", recibo["estado"]):
+        if ordem.index(passo) > ordem.index(agenda["status"]):
+            agenda = studio_post("agenda", {"acao": "confirmar", "id": agenda["id"], "status": passo,
+                                           "youtube_video_id": recibo["video_id"]})["item"]
+    return agenda["id"]
+
+
+def publicar_cli(args) -> int:
+    dados = {"episodio": args.episodio}
+    if args.verificar:
+        resultado = studio_post("publicar", {**dados, "acao": "verificar"})
+    elif args.retomar and args.confirmar:
+        resultado = studio_post("publicar", {**dados, "acao": "retomar", "confirmado": True})
+    elif args.status:
+        resultado = studio_get("publicar", dados)
+    else:
+        parametros = {**dados, "acao": "revisao"}
+        if args.canal_id:
+            parametros["canal_id"] = args.canal_id
+        resultado = studio_get("publicar", parametros)
+        if resultado.get("ok"):
+            modulo = _modulo("publicar")
+            try:
+                agendar_em = modulo.normalizar_agendamento(args.agendar) if args.agendar is not None else None
+                if agendar_em:
+                    modulo._prazo(agendar_em)
+                    if args.privacidade != "private":
+                        raise ErroFluxo("O agendamento exige privacidade inicial private.")
+            except modulo.IntegracaoErro as exc:
+                resultado = exc.resultado
+            else:
+                revisao = resultado["revisao"]
+                canal = (revisao["youtube"].get("canal") or {}).get("id")
+                if args.canal_id and revisao["canal_esperado"] and args.canal_id != revisao["canal_esperado"]:
+                    raise ErroFluxo("O canal indicado difere do ID vinculado ao perfil.")
+                if not revisao["registrado"]:
+                    revisao.update(privacidade=args.privacidade, agendar_em=agendar_em)
+                if args.confirmar:
+                    if revisao["registrado"]:
+                        raise ErroFluxo("Já existe uma tentativa. Use --retomar --confirmar para continuar.")
+                    if not revisao["pronto"]:
+                        raise ErroFluxo("Gere o pacote e o vídeo final antes de publicar.")
+                    if not canal:
+                        raise ErroFluxo("Conecte o canal em Configurações > YouTube antes de publicar.")
+                    resultado = studio_post("publicar", {**dados, "acao": "enviar", "confirmado": True,
+                                                         "canal_id": canal, "privacidade": args.privacidade,
+                                                         "agendar_em": agendar_em, "versao": revisao["versao"]})
+    print(json.dumps(resultado, ensure_ascii=False, indent=2))
+    return 0 if resultado.get("ok", True) else 2
 
 
 def _mesma_data(a, b) -> bool:

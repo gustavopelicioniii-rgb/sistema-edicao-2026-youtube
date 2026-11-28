@@ -33,11 +33,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from motor.config import chave
 from motor.publicacao import custo_tags
-from motor.util import RAIZ
+from motor.util import RAIZ, ErroFluxo, gravar_json
 
 
 _OAUTH = "https://oauth2.googleapis.com/token"
@@ -59,6 +60,7 @@ _MAX_BYTES = 16 * 1024 * 1024
 _CHUNK = 8 * 1024 * 1024
 _TIMEOUT_OAUTH = 180
 _UTC = timezone.utc
+_FUSO_PUBLICACAO = "America/Sao_Paulo"
 _GUARDA_OAUTH = threading.RLock()
 _oauth_pendente: dict | None = None
 _oauth_erro: dict | None = None
@@ -303,7 +305,15 @@ def _canal_google(token: str) -> dict:
     itens = _lista(_google(_url(_DATA + "/channels", {"part": "id,snippet", "mine": "true"}), token=token).get("items"))
     if len(itens) != 1 or not _CANAL.fullmatch(str(_obj(itens[0]).get("id", ""))):
         raise IntegracaoErro("canal_indeterminado", "O Google não identificou exatamente um canal autorizado.")
-    return {"id": itens[0]["id"], "titulo": _texto(_obj(itens[0].get("snippet")).get("title"))}
+    item = itens[0]
+    snippet = _obj(item.get("snippet"))
+    canal = {"id": item["id"], "titulo": _texto(snippet.get("title"))}
+    for tamanho in ("medium", "default", "high"):
+        avatar = _texto(_obj(_obj(snippet.get("thumbnails")).get(tamanho)).get("url"), 2048)
+        if avatar and re.fullmatch(r"https://(?:[a-z0-9-]+\.)*(?:googleusercontent\.com|ggpht\.com|ytimg\.com)/[^\s]+", avatar):
+            canal["avatar_url"] = avatar
+            break
+    return canal
 
 
 def _status_youtube(canal_id=None) -> dict:
@@ -328,6 +338,7 @@ def _status_youtube(canal_id=None) -> dict:
                      "publicar": conectado and {_LEITURA, _ENVIAR}.issubset(escopos),
                      "agendar": conectado and {_LEITURA, _ENVIAR, _AGENDAR}.issubset(escopos)},
         "cota": {"estado": "indisponivel", "restante": None,
+                 "envios_padrao_por_dia": 100,
                  "fonte": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas"},
     }
 
@@ -447,7 +458,7 @@ def _youtube(dados: dict) -> dict:
     if acao == "verificar":
         try:
             token, conta = _sessao(_LEITURA, canal_id=canal_id)
-            _validar_canal(token, conta, conta["canal"]["id"])
+            canal = _validar_canal(token, conta, conta["canal"]["id"])
         except IntegracaoErro as exc:
             with _GUARDA_OAUTH:
                 _oauth_erro = exc.resultado["erro"]
@@ -455,7 +466,7 @@ def _youtube(dados: dict) -> dict:
         with _GUARDA_OAUTH:
             atual = _conta(conta["canal"]["id"]) or {}
             if atual.get("refresh_token") == conta["refresh_token"]:
-                _salvar_conta({**conta, "verificado_em": _iso(_agora())})
+                _salvar_conta({**conta, "canal": canal, "verificado_em": _iso(_agora())})
                 _oauth_erro = None
         return _status_youtube(canal_id)
     if acao == "status":
@@ -496,9 +507,11 @@ def _numero(valor):
     return valor if isinstance(valor, (int, float)) and not isinstance(valor, bool) and math.isfinite(valor) else None
 
 
-def _validar_canal(token: str, conta: dict, esperado: str) -> None:
-    if conta["canal"]["id"] != esperado or _canal_google(token)["id"] != esperado:
+def _validar_canal(token: str, conta: dict, esperado: str) -> dict:
+    canal = _canal_google(token)
+    if conta["canal"]["id"] != esperado or canal["id"] != esperado:
         raise IntegracaoErro("canal_divergente", "O canal autorizado difere do canal solicitado.")
+    return canal
 
 
 # Analytics e Reporting
@@ -978,25 +991,42 @@ def _garimpo(recurso: str, dados: dict, escrever=False) -> dict:
 
 # Publicação. Toda mutação ocorre após confirmação e verificação do canal.
 
+def _arquivo_trava(chave_local: str) -> Path:
+    return _diretorio() / (hashlib.sha256(chave_local.encode()).hexdigest() + ".lock")
+
+
+def _travar_publicacao(trava) -> None:
+    trava.seek(0)
+    if os.name == "nt":
+        import msvcrt
+        msvcrt.locking(trava.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _publicacao_ativa(chave_local: str) -> bool:
+    try:
+        with _arquivo_trava(chave_local).open("r+b") as trava:
+            try:
+                _travar_publicacao(trava)
+            except OSError:
+                return True
+    except FileNotFoundError:
+        pass
+    return False
+
+
 @contextmanager
 def _bloquear_publicacao(chave_local: str):
-    pasta = _diretorio()
-    pasta.mkdir(mode=0o700, parents=True, exist_ok=True)
-    arquivo = pasta / (hashlib.sha256(chave_local.encode()).hexdigest() + ".lock")
+    arquivo = _arquivo_trava(chave_local)
+    arquivo.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with arquivo.open("a+b") as trava:
-        trava.seek(0)
-        if os.name == "nt":
-            import msvcrt
-            bloquear = lambda: msvcrt.locking(trava.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-            bloquear = lambda: fcntl.flock(trava.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
-            bloquear()
+            _travar_publicacao(trava)
         except OSError as exc:
             raise IntegracaoErro("publicacao_em_andamento", "Já existe uma operação para esta publicação.") from exc
-        # Fechar o descritor solta a trava, inclusive ao encerrar o processo. O
-        # arquivo permanece para que outros processos sempre usem a mesma trava.
+        # Fechar o descritor solta a trava, inclusive ao encerrar o processo.
         yield
 
 
@@ -1026,56 +1056,185 @@ def _marca(arquivo: Path):
     return [dados.st_size, dados.st_mtime_ns, dados.st_ctime_ns]
 
 
+def _pasta_publicacao(episodio: str) -> Path:
+    raiz = (RAIZ / "episodios").resolve()
+    base = raiz / episodio / "saida"
+    if base.resolve() != base:
+        raise IntegracaoErro("midia_invalida", "A pasta de saída do episódio precisa estar dentro do estúdio.")
+    return base
+
+
+def _json_local(arquivo: Path) -> dict:
+    if not arquivo.is_file():
+        return {}
+    if arquivo.resolve() != arquivo or arquivo.stat().st_size > _MAX_BYTES:
+        raise IntegracaoErro("pacote_invalido", "O pacote de publicação local é inválido.")
+    return _json(arquivo.read_bytes())
+
+
+def _perfil_publicacao(base: Path) -> tuple[str | None, str | None, bool | None]:
+    cfg = _json_local(base.parent / "episodio.json")
+    perfil = cfg.get("perfil")
+    if not isinstance(perfil, str) or not _NOME.fullmatch(perfil):
+        return None, None, None
+    padrao = _json_local(RAIZ / "perfis" / "_base.json")
+    arquivo = _json_local(RAIZ / "perfis" / (perfil + ".json"))
+    publicar = {}
+    for fonte in (padrao, arquivo, _obj(cfg.get("sobrescrever_perfil"))):
+        publicar.update(_obj(_obj(fonte.get("estudio")).get("publicacao")))
+    from motor import studio_os
+    try:
+        canal = next(iter(studio_os.get("canais", {"perfil": perfil})["items"]), {})
+    except ErroFluxo as exc:
+        raise IntegracaoErro("perfil_invalido", "Não foi possível conferir o perfil do episódio.") from exc
+    esperado = canal.get("youtube_id") or arquivo.get("youtube_id") or publicar.get("youtube_id")
+    if esperado:
+        esperado = _id(esperado, _CANAL, "youtube_id")
+    infantil = publicar.get("feito_para_criancas")
+    return perfil, esperado, infantil if isinstance(infantil, bool) else None
+
+
+def _declaracao_sintetica(base: Path) -> str | None:
+    timeline = _json_local(base.parent / "timeline.json")
+    itens = _lista(timeline.get("video"))
+    midia = _json_local(base.parent / "trabalho" / "midia.json")
+    fontes = {_obj(item).get("fonte") for item in itens if isinstance(_obj(item).get("fonte"), str)}
+    usados = fontes or {fonte for para in _obj(midia.get("paragrafos")).values()
+                        for fonte in _lista(_obj(para).get("fontes")) if isinstance(fonte, str)}
+    if (any(fonte.startswith("ia_") for fonte in fontes)
+            or any(_obj(item).get("gerada_por_ia") is True for item in itens)
+            or any(_obj(item).get("gerada_por_ia") is True and (not usados or fid in usados)
+                   for fid, item in _obj(midia.get("itens")).items())):
+        return "A timeline ou os registros de mídia identificam imagens geradas por IA."
+    mistura = _obj(timeline.get("mistura"))
+    if (_numero(mistura.get("imagens_pct")) or 0) > 0 and mistura.get("origem_imagens") != "usuario":
+        return "A montagem usa uma mistura de imagens que pode incluir material gerado por IA. Revise a declaração."
+    return None
+
+
+def normalizar_agendamento(valor: str) -> str:
+    """Aceita ISO com fuso ou data/hora local de Brasília."""
+    try:
+        if isinstance(valor, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?", valor):
+            try:
+                fuso = ZoneInfo(_FUSO_PUBLICACAO)
+            except ZoneInfoNotFoundError:
+                fuso = timezone(timedelta(hours=-3), _FUSO_PUBLICACAO)
+            return _iso(datetime.fromisoformat(valor).replace(tzinfo=fuso))
+        return _iso(_instante(valor))
+    except (ValueError, OverflowError) as exc:
+        raise IntegracaoErro("agendamento_invalido", "Informe a data e a hora de Brasília ou um ISO 8601 com fuso.") from exc
+
+
+def _privacidade(dados: dict, agenda: str | None) -> str:
+    valor = dados.get("privacidade", "private")
+    if valor == "privado":
+        valor = "private"
+    if valor not in ("private", "unlisted", "public") or (agenda and valor != "private"):
+        raise IntegracaoErro("privacidade_invalida", "Escolha privado, não listado, público ou agendado.")
+    if valor == "public" and not _bool(dados, "confirmado_publico"):
+        raise IntegracaoErro("confirmacao_publica_necessaria", "Confirme separadamente a publicação pública.")
+    return valor
+
+
+def _validar_metadados(titulo, descricao, tags) -> None:
+    if (not isinstance(titulo, str) or not titulo.strip() or len(titulo) > 100
+            or re.search(r"[<>\x00-\x1f\x7f\ud800-\udfff]", titulo)):
+        raise IntegracaoErro("titulo_invalido", "Use um título de até 100 caracteres, sem < ou >.")
+    if (not isinstance(descricao, str) or re.search(r"[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]", descricao)
+            or len(descricao.encode("utf-8")) > 5000):
+        raise IntegracaoErro("descricao_invalida", "Use uma descrição de até 5000 bytes UTF-8, sem < ou >.")
+    if (not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip()
+                                         or re.search(r"[<>\x00-\x1f\x7f\ud800-\udfff]", tag) for tag in tags)
+            or custo_tags(tags) > 500):
+        raise IntegracaoErro("tags_invalidas", "Use tags de texto com tamanho combinado de até 500 caracteres.")
+
+
 def _pedido_publicacao(dados: dict, episodio: str) -> tuple[dict, Path, Path | None]:
     canal = _id(dados.get("canal_id"), _CANAL, "canal_id")
-    base = (RAIZ / "episodios" / episodio / "saida").resolve()
-    raiz_episodios = (RAIZ / "episodios").resolve()
-    if not base.is_relative_to(raiz_episodios) or base != raiz_episodios / episodio / "saida":
-        raise IntegracaoErro("midia_invalida", "A pasta de saída do episódio precisa estar dentro do estúdio.")
-    arquivo_pacote = base / "publicacao.json"
-    pacote = {}
-    if arquivo_pacote.is_file():
-        if arquivo_pacote.resolve() != arquivo_pacote or arquivo_pacote.stat().st_size > _MAX_BYTES:
-            raise IntegracaoErro("pacote_invalido", "O pacote de publicação local é inválido.")
-        pacote = _json(arquivo_pacote.read_bytes())
+    base = _pasta_publicacao(episodio)
+    pacote = _json_local(base / "publicacao.json")
+    _, esperado, infantil = _perfil_publicacao(base)
+    if esperado and canal != esperado:
+        raise IntegracaoErro("canal_divergente", "O canal selecionado difere do ID do YouTube vinculado ao perfil.")
     video = _arquivo_saida(base, dados.get("video", pacote.get("video")), (".mp4", ".mov", ".webm", ".mkv"))
     nome_capa = dados.get("thumbnail", pacote.get("thumbnail"))
     capa = _arquivo_saida(base, nome_capa, (".jpg", ".jpeg", ".png")) if nome_capa else None
-    marca_video = _marca(video)
-    marca_capa = _marca(capa) if capa else None
+    marca_video, marca_capa = _marca(video), _marca(capa) if capa else None
     if not 0 < marca_video[0] <= 256 * 1024**3 or (marca_capa and not 0 < marca_capa[0] <= 50 * 1024**2):
         raise IntegracaoErro("midia_invalida", "O vídeo ou a thumbnail têm tamanho incompatível com o YouTube.")
     titulo = dados.get("titulo", pacote.get("titulo"))
     descricao = dados.get("descricao", pacote.get("descricao", ""))
     tags = dados.get("tags", pacote.get("tags", []))
-    categoria = str(dados.get("categoria_id", "22"))
-    if not isinstance(titulo, str) or not titulo.strip() or len(titulo) > 100 or "<" in titulo or ">" in titulo:
-        raise IntegracaoErro("titulo_invalido", "Use um título de até 100 caracteres, sem < ou >.")
-    if not isinstance(descricao, str) or len(descricao.encode()) > 5000 or "<" in descricao or ">" in descricao:
-        raise IntegracaoErro("descricao_invalida", "Use uma descrição de até 5000 bytes UTF-8, sem < ou >.")
-    if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags) or custo_tags(tags) > 500:
-        raise IntegracaoErro("tags_invalidas", "Use tags de texto com tamanho combinado de até 500 caracteres.")
+    _validar_metadados(titulo, descricao, tags)
+    categoria = str(dados.get("categoria_id", pacote.get("categoria_youtube", "22")))
     if not re.fullmatch(r"[1-9][0-9]{0,3}", categoria):
         raise IntegracaoErro("categoria_invalida", "Informe um ID de categoria válido.")
-    if dados.get("privacidade", "private") not in ("private", "privado"):
-        raise IntegracaoErro("privacidade_invalida", "O envio começa como privado. Use agendar_em para publicação futura.")
-    agenda = None
-    if dados.get("agendar_em") is not None:
-        try:
-            agenda = _iso(_instante(dados["agendar_em"]))
-        except ValueError as exc:
-            raise IntegracaoErro("agendamento_invalido", "Informe agendar_em em formato ISO 8601 com fuso.") from exc
+    agenda = normalizar_agendamento(dados["agendar_em"]) if dados.get("agendar_em") is not None else None
+    privacidade = _privacidade(dados, agenda)
     status = {"privacyStatus": "private"}
-    for campo, campo_api in (("feito_para_criancas", "selfDeclaredMadeForKids"), ("conteudo_sintetico", "containsSyntheticMedia")):
-        if campo in dados:
-            status[campo_api] = _bool(dados, campo)
+    sintetico = bool(_declaracao_sintetica(base))
+    if "feito_para_criancas" in dados or infantil is not None:
+        status["selfDeclaredMadeForKids"] = _bool(dados, "feito_para_criancas", infantil)
+    if "conteudo_sintetico" in dados or sintetico:
+        status["containsSyntheticMedia"] = _bool(dados, "conteudo_sintetico", sintetico)
     pedido = {"canal_id": canal, "agendar_em": agenda, "video": video.relative_to(base).as_posix(),
               "thumbnail": capa.relative_to(base).as_posix() if capa else None, "marca_video": marca_video,
               "marca_capa": marca_capa, "status": status, "snippet": {"title": titulo.strip(),
               "description": descricao, "tags": tags, "categoryId": categoria}}
+    if privacidade != "private":
+        pedido["privacidade_final"] = privacidade
     if "agenda_id" in dados:
         pedido["agenda_id"] = _id(dados["agenda_id"], _NOME, "agenda_id")
     return pedido, video, capa
+
+
+def _url_arquivo(episodio: str, base: Path, arquivo: Path) -> str:
+    return f"/arquivo/{quote(episodio, safe='')}/saida/{quote(arquivo.relative_to(base).as_posix())}"
+
+
+def _revisao_publicacao(dados: dict, episodio: str, registro: dict) -> dict:
+    base = _pasta_publicacao(episodio)
+    pacote = _json_local(base / "publicacao.json")
+    perfil, esperado, infantil = _perfil_publicacao(base)
+    pedido = _obj(registro.get("pedido"))
+    selecionado = pedido.get("canal_id") or esperado or _canal_param(dados)
+    youtube = _status_youtube(selecionado)
+    sintetico = _declaracao_sintetica(base)
+    arquivos = {}
+    for campo, nome, extensoes in (
+        ("video", pedido.get("video", pacote.get("video")), (".mp4", ".mov", ".webm", ".mkv")),
+        ("thumbnail", pedido.get("thumbnail", pacote.get("thumbnail")), (".jpg", ".jpeg", ".png")),
+        ("publicar_md", "PUBLICAR.md", (".md",)),
+    ):
+        try:
+            if nome:
+                arquivos[campo] = _url_arquivo(episodio, base, _arquivo_saida(base, nome, extensoes))
+        except IntegracaoErro:
+            pass
+    snippet, status = _obj(pedido.get("snippet")), _obj(pedido.get("status"))
+    titulo = snippet.get("title", pacote.get("titulo"))
+    return {"perfil": perfil, "canal_esperado": esperado, "youtube": youtube, "arquivos": arquivos,
+            "titulo": titulo, "titulos_alternativos": _lista(pacote.get("titulos_alternativos")),
+            "descricao": snippet.get("description", pacote.get("descricao", "")),
+            "tags": snippet.get("tags", _lista(pacote.get("tags"))),
+            "avisos": _lista(pacote.get("avisos")), "feito_para_criancas": status.get("selfDeclaredMadeForKids", bool(infantil)),
+            "conteudo_sintetico": status.get("containsSyntheticMedia", bool(sintetico)),
+            "motivo_sintetico": sintetico, "privacidade": pedido.get("privacidade_final", "private"),
+            "agendar_em": pedido.get("agendar_em"), "fuso": _FUSO_PUBLICACAO,
+            "registrado": bool(pedido), "pronto": bool(titulo and arquivos.get("video")),
+            "versao": None if pedido else _versao_pacote(base, pacote, esperado, infantil, sintetico)}
+
+
+def _versao_pacote(base: Path, pacote: dict, canal, infantil, sintetico) -> str:
+    marcas = []
+    for campo, extensoes in (("video", (".mp4", ".mov", ".webm", ".mkv")), ("thumbnail", (".jpg", ".jpeg", ".png"))):
+        try:
+            marcas.append(_marca(_arquivo_saida(base, pacote.get(campo), extensoes)))
+        except IntegracaoErro:
+            marcas.append(None)
+    pacote = {k: v for k, v in pacote.items() if k not in ("video_id", "youtube")}
+    return hashlib.sha256(_corpo_json([pacote, marcas, canal, infantil, sintetico])).hexdigest()
 
 
 def _url_sessao(valor) -> str:
@@ -1110,6 +1269,18 @@ def _offset_envio(headers: dict, tamanho: int) -> int:
     raise IntegracaoErro("envio_indeterminado", "O YouTube retornou uma posição de envio incompatível.")
 
 
+def _progresso_publicacao(chave_local, registro, fase, **campos) -> None:
+    anterior = registro.get("progresso") or {}
+    registro["progresso"] = {**{k: anterior[k] for k in ("bytes_enviados", "bytes_total", "percentual") if k in anterior},
+                             "fase": fase, "atualizado_em": _iso(_agora()), **campos}
+    _salvar(chave_local, registro)
+
+
+def _progresso_envio(chave_local, registro, offset, tamanho) -> None:
+    _progresso_publicacao(chave_local, registro, "enviando", bytes_enviados=offset, bytes_total=tamanho,
+                          percentual=offset * 100 // tamanho)
+
+
 def _enviar_video(token, pedido, video, registro, chave_local) -> str:
     tamanho = pedido["marca_video"][0]
     mime = mimetypes.guess_type(video.name)[0] or "application/octet-stream"
@@ -1136,6 +1307,7 @@ def _enviar_video(token, pedido, video, registro, chave_local) -> str:
         registro["sessao"] = sessao
         _salvar(chave_local, registro)
         offset = 0
+    _progresso_envio(chave_local, registro, offset, tamanho)
     with video.open("rb") as arquivo:
         while offset < tamanho:
             if _marca(video) != pedido["marca_video"]:
@@ -1157,6 +1329,7 @@ def _enviar_video(token, pedido, video, registro, chave_local) -> str:
             if proximo <= offset or proximo > fim + 1:
                 raise IntegracaoErro("envio_interrompido", "O envio não avançou. Retome com a mesma publicação.")
             offset = proximo
+            _progresso_envio(chave_local, registro, offset, tamanho)
     raise IntegracaoErro("envio_sem_id", "O YouTube não confirmou o ID do vídeo.")
 
 
@@ -1181,6 +1354,8 @@ def _recibo_leitura(recibo: dict, pedido: dict, video: dict) -> dict:
     url = None
     if privacidade == "public":
         estado, url = "publicado", f"https://www.youtube.com/watch?v={recibo['video_id']}"
+    elif privacidade == "unlisted" and pedido.get("privacidade_final") == "unlisted":
+        url = f"https://www.youtube.com/watch?v={recibo['video_id']}"
     elif privacidade == "private" and publicacao and publicacao == pedido.get("agendar_em"):
         estado = "agendado"
     return {**recibo, "estado": estado, "privacidade": privacidade if privacidade in ("private", "unlisted", "public") else None,
@@ -1193,13 +1368,17 @@ def _prazo(agenda: str | None) -> None:
         raise IntegracaoErro("agendamento_invalido", "Escolha um horário pelo menos um minuto no futuro.")
 
 
-def _agendar_google(token: str, video: dict, agenda: str) -> None:
+def _configurar_video_google(token: str, video: dict, pedido: dict) -> None:
     status = _obj(video.get("status"))
     preservar = ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
     campos = {nome: status[nome] for nome in preservar if nome in status}
-    _prazo(agenda)
+    campos.update({k: v for k, v in pedido["status"].items() if k != "privacyStatus"})
+    campos["privacyStatus"] = pedido.get("privacidade_final", "private")
+    if pedido["agendar_em"]:
+        _prazo(pedido["agendar_em"])
+        campos["publishAt"] = pedido["agendar_em"]
     _google(_url(_DATA + "/videos", {"part": "status"}), token=token, method="PUT",
-            data=_corpo_json({"id": video["id"], "status": {**campos, "privacyStatus": "private", "publishAt": agenda}}),
+            data=_corpo_json({"id": video["id"], "status": campos}),
             headers={"Content-Type": "application/json; charset=utf-8"})
 
 
@@ -1211,15 +1390,131 @@ def _enviar_capa(token: str, capa: Path, pedido: dict, video: str) -> None:
     _google(url, method="POST", token=token, data=capa.read_bytes(), headers={"Content-Type": mime}, timeout=90)
 
 
+def _gravar_recibo_no_pacote(recibo: dict) -> None:
+    if not recibo["video_id"]:
+        return
+    arquivo = _pasta_publicacao(recibo["episodio"]) / "publicacao.json"
+    pacote = _json_local(arquivo)
+    if pacote and (pacote.get("video_id") != recibo["video_id"] or pacote.get("youtube") != recibo):
+        gravar_json(arquivo, {**pacote, "video_id": recibo["video_id"], "youtube": recibo})
+
+
+def _estado_publicacao(chave_local, registro, ativo=None) -> dict:
+    progresso = (registro.get("progresso") or {}).copy()
+    if ativo is None:
+        ativo = _publicacao_ativa(chave_local)
+    if progresso and not ativo and progresso["fase"] in ("enviando", "capa", "agendando", "privacidade"):
+        progresso["fase"] = "interrompido"
+    return {"recibo": registro.get("recibo"), "progresso": {**progresso, "ativo": ativo}}
+
+
+def _recebido(recibo: dict, pedido: dict) -> bool:
+    if pedido["agendar_em"]:
+        return recibo["estado"] in ("agendado", "publicado")
+    return recibo["privacidade"] == pedido.get("privacidade_final", "private") and not recibo["agendado_em"]
+
+
+def _processamento_falhou(recibo: dict) -> bool:
+    return (recibo["upload_status"] in ("failed", "rejected", "deleted")
+            or recibo["processamento"] in ("terminated", "failed"))
+
+
+def _fase_remota(recibo: dict) -> str:
+    if _processamento_falhou(recibo):
+        return "erro"
+    if recibo["processamento"] == "succeeded" or recibo["upload_status"] == "processed":
+        return "concluido"
+    return "processando"
+
+
+def _atualizar_leitura(chave_local, registro, token):
+    pedido, recibo = registro["pedido"], registro["recibo"]
+    leitura = _ler_video(token, recibo["video_id"], pedido["canal_id"])
+    registro["recibo"] = _recibo_leitura(recibo, pedido, leitura)
+    _salvar(chave_local, registro)
+    return leitura
+
+
+def _validar_versao(dados: dict, base: Path) -> None:
+    if "versao" not in dados:
+        return
+    _, canal, infantil = _perfil_publicacao(base)
+    pacote = _json_local(base / "publicacao.json")
+    if dados["versao"] != _versao_pacote(base, pacote, canal, infantil, _declaracao_sintetica(base)):
+        raise IntegracaoErro("revisao_desatualizada", "O pacote ou a mídia mudou. Abra novamente a revisão.")
+
+
+def _retomar_midias(episodio: str, registro: dict) -> tuple[Path | None, Path | None]:
+    pedido, recibo = registro["pedido"], registro["recibo"]
+    base = _pasta_publicacao(episodio)
+    _, esperado, _ = _perfil_publicacao(base)
+    if esperado and esperado != pedido["canal_id"]:
+        raise IntegracaoErro("canal_divergente", "O canal do perfil mudou desde a revisão.")
+    video = capa = None
+    if not recibo["video_id"]:
+        video = _arquivo_saida(base, pedido["video"], (".mp4", ".mov", ".webm", ".mkv"))
+        if _marca(video) != pedido["marca_video"]:
+            raise IntegracaoErro("midia_alterada", "O vídeo aprovado mudou desde o início do envio.")
+    if recibo["thumbnail"] == "pendente":
+        capa = _arquivo_saida(base, pedido["thumbnail"], (".jpg", ".jpeg", ".png"))
+        if _marca(capa) != pedido["marca_capa"]:
+            raise IntegracaoErro("midia_alterada", "A thumbnail aprovada mudou desde o início do envio.")
+    return video, capa
+
+
+def _concluir_envio(chave_local, registro, token, video, capa):
+    pedido, recibo = registro["pedido"], registro["recibo"]
+    if not recibo["video_id"]:
+        recibo["video_id"] = _enviar_video(token, pedido, video, registro, chave_local)
+        recibo.update(estado="enviado", enviado_em=_iso(_agora()))
+        registro.pop("sessao", None)
+        tamanho = pedido["marca_video"][0]
+        _progresso_publicacao(chave_local, registro, "processando", bytes_enviados=tamanho,
+                              bytes_total=tamanho, percentual=100)
+    _gravar_recibo_no_pacote(recibo)
+    leitura = _atualizar_leitura(chave_local, registro, token)
+    recibo = registro["recibo"]
+    if _processamento_falhou(recibo):
+        raise IntegracaoErro("processamento_falhou", "O YouTube informou que o processamento do vídeo falhou.")
+    if not _recebido(recibo, pedido) and (recibo["privacidade"] != "private" or recibo["agendado_em"]):
+        raise IntegracaoErro("privacidade_divergente", "O estado do vídeo no YouTube difere da revisão.")
+
+    if capa and recibo["thumbnail"] == "pendente":
+        _progresso_publicacao(chave_local, registro, "capa")
+        _enviar_capa(token, capa, pedido, recibo["video_id"])
+        recibo["thumbnail"] = "enviada"
+        _salvar(chave_local, registro)
+    if not _recebido(recibo, pedido):
+        agendar = bool(pedido["agendar_em"])
+        _progresso_publicacao(chave_local, registro, "agendando" if agendar else "privacidade")
+        _configurar_video_google(token, leitura, pedido)
+        _atualizar_leitura(chave_local, registro, token)
+        recibo = registro["recibo"]
+        if not _recebido(recibo, pedido):
+            if agendar:
+                raise IntegracaoErro("agendamento_nao_confirmado", "O horário ainda não foi confirmado na leitura de retorno.")
+            raise IntegracaoErro("privacidade_divergente", "A privacidade ainda não foi confirmada na leitura de retorno.")
+
+    if recibo["estado"] == "publicado" and pedido["agendar_em"] and not registro.get("agendamento_confirmado"):
+        raise IntegracaoErro("privacidade_divergente", "O vídeo ficou público antes da confirmação do agendamento.")
+    if recibo["estado"] == "agendado":
+        registro["agendamento_confirmado"] = True
+    _progresso_publicacao(chave_local, registro, _fase_remota(recibo))
+    _gravar_recibo_no_pacote(recibo)
+
+
 def _publicar(dados: dict, somente_cache=False) -> dict:
     chave_local, episodio, publicacao = _chave_publicacao(dados)
     acao = dados.get("acao", "enviar")
     if somente_cache or acao == "status":
         registro = _ler(chave_local) or {}
-        return {"ok": True, "recibo": registro.get("recibo")}
-    if acao not in ("enviar", "verificar"):
+        resultado = {"ok": True, **_estado_publicacao(chave_local, registro)}
+        if acao == "revisao":
+            resultado["revisao"] = _revisao_publicacao(dados, episodio, registro)
+        return resultado
+    if acao not in ("enviar", "retomar", "verificar"):
         raise IntegracaoErro("acao_invalida", "Ação de publicação inválida.")
-    if acao == "enviar" and not _bool(dados, "confirmado"):
+    if acao in ("enviar", "retomar") and not _bool(dados, "confirmado"):
         raise IntegracaoErro("confirmacao_necessaria", "Confirme o canal, os arquivos, a privacidade e o horário antes de enviar.")
     with _bloquear_publicacao(chave_local):
         registro = _ler(chave_local)
@@ -1230,66 +1525,56 @@ def _publicar(dados: dict, somente_cache=False) -> dict:
                 pedido = registro["pedido"]
                 token, conta = _sessao(_LEITURA, canal_id=pedido["canal_id"])
                 _validar_canal(token, conta, pedido["canal_id"])
-                registro["recibo"] = _recibo_leitura(registro["recibo"], pedido,
-                                                     _ler_video(token, registro["recibo"]["video_id"], pedido["canal_id"]))
-                _salvar(chave_local, registro)
-                return {"ok": True, "recibo": registro["recibo"]}
+                _atualizar_leitura(chave_local, registro, token)
+                recibo = registro["recibo"]
+                _gravar_recibo_no_pacote(recibo)
+                if _processamento_falhou(recibo):
+                    raise IntegracaoErro("processamento_falhou", "O YouTube informou que o processamento do vídeo falhou.")
+                if recibo["estado"] == "agendado":
+                    registro["agendamento_confirmado"] = True
+                if _recebido(recibo, pedido) and recibo["thumbnail"] != "pendente":
+                    _progresso_publicacao(chave_local, registro, _fase_remota(recibo))
+                return {"ok": True, **_estado_publicacao(chave_local, registro, ativo=False)}
 
-            pedido, video, capa = _pedido_publicacao(dados, episodio)
-            if registro and registro["pedido"] != pedido:
-                raise IntegracaoErro("pedido_alterado", "O pacote, canal ou agendamento diferem da tentativa registrada.")
+            if acao == "retomar":
+                if not registro:
+                    raise IntegracaoErro("publicacao_inexistente", "Abra a revisão para iniciar a publicação.")
+                pedido = registro["pedido"]
+                if pedido.get("privacidade_final") == "public" and not _bool(dados, "confirmado_publico"):
+                    raise IntegracaoErro("confirmacao_publica_necessaria", "Confirme novamente a publicação pública.")
+                video, capa = _retomar_midias(episodio, registro)
+            else:
+                _validar_versao(dados, _pasta_publicacao(episodio))
+                pedido, video, capa = _pedido_publicacao(dados, episodio)
+                if registro and registro["pedido"] != pedido:
+                    raise IntegracaoErro("pedido_alterado", "O pacote, canal ou agendamento diferem da tentativa registrada.")
             if not registro:
                 _prazo(pedido["agendar_em"])
-            escopos = (_LEITURA, _ENVIAR, _AGENDAR) if pedido["agendar_em"] else (_LEITURA, _ENVIAR)
+            escopos = [_LEITURA, _ENVIAR]
+            if pedido["agendar_em"] or pedido.get("privacidade_final"):
+                escopos.append(_AGENDAR)
             token, conta = _sessao(*escopos, canal_id=pedido["canal_id"])
             _validar_canal(token, conta, pedido["canal_id"])
             if not registro:
                 recibo = {"publicacao_id": publicacao, "episodio": episodio, "canal_id": pedido["canal_id"],
                           "video_id": None, "estado": "iniciado", "privacidade": None, "agendado_em": None,
-                          "thumbnail": "pendente" if capa else "ausente", "enviado_em": None, "url": None}
+                          "thumbnail": "pendente" if capa else "ausente", "enviado_em": None, "url": None,
+                          "titulo": pedido["snippet"]["title"]}
                 if pedido.get("agendar_em"):
                     recibo["agendamento_solicitado"] = pedido["agendar_em"]
                 if pedido.get("agenda_id"):
                     recibo["agenda_id"] = pedido["agenda_id"]
                 registro = {"pedido": pedido, "recibo": recibo}
-                _salvar(chave_local, registro)
-            recibo = registro["recibo"]
-            if not recibo["video_id"]:
-                recibo["video_id"] = _enviar_video(token, pedido, video, registro, chave_local)
-                recibo.update(estado="enviado", enviado_em=_iso(_agora()))
-                registro.pop("sessao", None)
-                _salvar(chave_local, registro)
-            video_id = recibo["video_id"]
-            leitura = _ler_video(token, video_id, pedido["canal_id"])
-            recibo = registro["recibo"] = _recibo_leitura(recibo, pedido, leitura)
-            _salvar(chave_local, registro)
-            if recibo["upload_status"] in ("failed", "rejected", "deleted") or recibo["processamento"] in ("terminated", "failed"):
-                raise IntegracaoErro("processamento_falhou", "O YouTube informou que o processamento do vídeo falhou.")
-            if recibo["privacidade"] != "private":
-                if pedido["agendar_em"] and recibo["estado"] == "publicado" and registro.get("agendamento_confirmado"):
-                    return {"ok": True, "recibo": recibo}
-                raise IntegracaoErro("privacidade_divergente", "O YouTube não confirmou que o vídeo está privado.")
-            if capa and recibo["thumbnail"] == "pendente":
-                _enviar_capa(token, capa, pedido, video_id)
-                recibo["thumbnail"] = "enviada"
-                _salvar(chave_local, registro)
-            if pedido["agendar_em"] and recibo["estado"] != "agendado":
-                if recibo["agendado_em"]:
-                    raise IntegracaoErro("agendamento_divergente", "O YouTube já informa outro horário para este vídeo.")
-                _agendar_google(token, leitura, pedido["agendar_em"])
-                leitura = _ler_video(token, video_id, pedido["canal_id"])
-                recibo = registro["recibo"] = _recibo_leitura(recibo, pedido, leitura)
-                _salvar(chave_local, registro)
-                if recibo["estado"] != "agendado":
-                    raise IntegracaoErro("agendamento_nao_confirmado", "O horário solicitado ainda não foi confirmado na leitura de retorno.")
-            if recibo["estado"] == "agendado" and not registro.get("agendamento_confirmado"):
-                registro["agendamento_confirmado"] = True
-                _salvar(chave_local, registro)
-            return {"ok": True, "recibo": recibo}
-        except IntegracaoErro as exc:
+                _progresso_envio(chave_local, registro, 0, pedido["marca_video"][0])
+            _concluir_envio(chave_local, registro, token, video, capa)
+            return {"ok": True, **_estado_publicacao(chave_local, registro, ativo=False)}
+        except (IntegracaoErro, OSError, sqlite3.Error) as exc:
+            if not isinstance(exc, IntegracaoErro):
+                exc = IntegracaoErro("falha_local", "Não foi possível ler ou salvar o estado local do envio.")
             if registro:
-                exc.resultado["recibo"] = registro["recibo"]
-            raise
+                _progresso_publicacao(chave_local, registro, "erro", erro=exc.resultado["erro"])
+                exc.resultado.update(_estado_publicacao(chave_local, registro, ativo=False))
+            raise exc
 
 
 # Contrato usado pelo terminal e pelo servidor local.
