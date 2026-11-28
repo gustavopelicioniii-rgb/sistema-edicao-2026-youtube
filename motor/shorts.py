@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 from .episodio import Episodio
-from .util import ErroFluxo, exigir, gravar_json, ler_json, log, rodar
+from .util import ErroFluxo, exigir, gravar_json, ler_json, log, rodar_ffmpeg_com_progresso
 
 FONTE = "C\\:/Windows/Fonts/impact.ttf"
 
@@ -95,7 +95,7 @@ def titulo_short(c: dict, dados: dict) -> str:
     return f"{frase} #shorts"
 
 
-def recortar(vertical: Path, c: dict, texto: str, destino: Path, pasta: Path) -> None:
+def recortar(vertical: Path, c: dict, texto: str, destino: Path, pasta: Path, rotulo="Exportando Short") -> None:
     pasta.mkdir(parents=True, exist_ok=True)
     d = c["duracao_s"]
     vf = "fade=t=in:st=0:d=0.15,fade=t=out:st={:.2f}:d=0.3".format(max(0.0, d - 0.3))
@@ -105,9 +105,11 @@ def recortar(vertical: Path, c: dict, texto: str, destino: Path, pasta: Path) ->
         vf += (f",drawtext=fontfile='{FONTE}':textfile='{arq.name}':fontsize=92:fontcolor=white:borderw=7:"
                f"bordercolor=black:x=(w-text_w)/2:y=h*0.10+{k * 104}:enable='lt(t,3)'")
     af = "afade=t=in:st=0:d=0.1,afade=t=out:st={:.2f}:d=0.3".format(max(0.0, d - 0.3))
-    rodar([exigir("ffmpeg"), "-y", "-v", "error", "-ss", f"{c['inicio']:.3f}", "-i", str(vertical), "-t", f"{d:.3f}",
+    tmp = pasta / f"{destino.stem}.tmp.mp4"
+    rodar_ffmpeg_com_progresso([exigir("ffmpeg"), "-y", "-v", "error", "-ss", f"{c['inicio']:.3f}", "-i", str(vertical), "-t", f"{d:.3f}",
            "-vf", vf, "-af", af, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(destino)], cwd=pasta)
+           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(tmp)], d, rotulo, cwd=pasta)
+    tmp.replace(destino)
 
 
 def gerar(ep: Episodio) -> list[dict]:
@@ -131,7 +133,8 @@ def gerar(ep: Episodio) -> list[dict]:
     saidas = []
     for k, c in enumerate(escolhidos, 1):
         destino = ep.saida / f"short_{k}.mp4"
-        recortar(vertical, c, texto_tela(c, dados), destino, ep.trabalho / "shorts")
+        recortar(vertical, c, texto_tela(c, dados), destino, ep.trabalho / "shorts",
+                 f"Exportando (Short {k} de {len(escolhidos)})")
         rel = verificar_arquivo(destino, None, {"largura": 1080, "altura": 1920, "duracao_max": 60})
         if not rel["ok"]:
             raise ErroFluxo(f"{destino.name} falhou na verificação: {rel['checks']}")

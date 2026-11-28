@@ -3,12 +3,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import unicodedata
+from collections import deque
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent          # fluxo-video/
@@ -25,9 +29,11 @@ def log(msg: str) -> None:
     print(msg, flush=True)
 
 
-def progresso(atual: int, total: int, msg: str = "") -> None:
+def progresso(atual: int, total: int, msg: str = "", *, fase: str = "", arquivo: str = "") -> None:
     """Linha que o painel lê para o contador da etapa ("Nesta etapa 3 de 10"); não aparece no log."""
-    print(f"[progresso] {int(atual)}/{max(1, int(total))} {msg}".rstrip(), flush=True)
+    metadados = {chave: valor for chave, valor in (("fase", fase), ("arquivo", arquivo)) if valor}
+    extra = " | progresso=" + json.dumps(metadados, ensure_ascii=False) if metadados else ""
+    print(f"[progresso] {int(atual)}/{max(1, int(total))} {msg}{extra}".rstrip(), flush=True)
 
 
 def ler_json(p: Path, padrao=None):
@@ -87,6 +93,71 @@ def rodar(cmd: list, cwd: Path | None = None, silencioso: bool = True) -> subpro
         saida = (r.stderr or "") + (r.stdout or "") if silencioso else ""
         raise ErroFluxo(f"comando falhou ({r.returncode}): {' '.join(cmd[:6])} ...\n{saida[-3000:]}")
     return r
+
+
+def _blocos_ffmpeg(linhas):
+    """Um relatório por marca de progresso. Ambos os campos out_time_* usam microssegundos."""
+    bloco = {}
+    for linha in linhas:
+        chave, _, valor = linha.strip().partition("=")
+        bloco[chave] = valor.strip()
+        if chave == "progress":
+            yield bloco
+            bloco = {}
+
+
+def _tempo_ffmpeg(segundos: float) -> str:
+    minutos, segundos = divmod(int(max(0, segundos)), 60)
+    return f"{minutos:02d}:{segundos:02d}"
+
+
+def rodar_ffmpeg_com_progresso(cmd: list, duracao_s: float, rotulo: str, cwd: Path | None = None) -> None:
+    """Acompanha a exportação e só anuncia 100% após o FFmpeg finalizar com sucesso."""
+    argv = [str(cmd[0]), "-nostdin", "-progress", "pipe:1", "-nostats", "-stats_period", "0.75",
+            *(str(c) for c in cmd[1:])]
+    total = max(1, math.ceil(duracao_s))
+    inicio = time.monotonic()
+    atual = 0
+    amostras = deque(maxlen=6)
+    progresso(0, total, rotulo, fase="exportacao")
+    with tempfile.TemporaryFile() as erros:
+        with subprocess.Popen(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=erros, text=True,
+                              encoding="utf-8", errors="replace", bufsize=1) as proc:
+            try:
+                for bloco in _blocos_ffmpeg(proc.stdout):
+                    if bloco["progress"] == "end":
+                        continue
+                    try:
+                        segundos = max(0, int(bloco.get("out_time_us", bloco.get("out_time_ms", "0"))) / 1e6)
+                    except ValueError:
+                        segundos = atual
+                    atual = min(total - 1, max(atual, int(segundos)))
+                    msg = rotulo
+                    try:
+                        velocidade = float(bloco.get("speed", "").rstrip("x"))
+                    except ValueError:
+                        velocidade = 0
+                    if math.isfinite(velocidade) and velocidade > 0:
+                        agora = time.monotonic()
+                        amostras.append((agora, segundos))
+                        msg += " · " + f"{velocidade:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "x"
+                        if agora - inicio >= 5:
+                            t0, s0 = amostras[0]
+                            recente = (segundos - s0) / (agora - t0) if agora > t0 else 0
+                            eta = max(0, duracao_s - segundos) / (recente if recente > 0 else velocidade)
+                            msg += f" · faltam ~{_tempo_ffmpeg(max(1, round(eta)))}"
+                    progresso(atual, total, msg, fase="exportacao")
+                retorno = proc.wait()
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+        if retorno:
+            fim = erros.seek(0, os.SEEK_END)
+            erros.seek(max(0, fim - 12000))
+            saida = erros.read().decode("utf-8", errors="replace")
+            raise ErroFluxo(f"comando falhou ({retorno}): {' '.join(map(str, cmd[:6]))} ...\n{saida[-3000:]}")
+    progresso(total, total, rotulo + " · concluído", fase="exportacao")
 
 
 def ffprobe(p: Path) -> dict:
