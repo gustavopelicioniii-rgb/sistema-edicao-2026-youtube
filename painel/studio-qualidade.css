@@ -1,0 +1,29 @@
+/* Story 2.7 — avisos e previsão de imagens no Studio OS. */
+.sq-previsao, .sq-caixa {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  color: var(--os-muted, #b7b8bd);
+  background: var(--os-card, #121316);
+  font-size: 13px;
+  border: 1px solid var(--os-edge, #27292d);
+  border-radius: 8px;
+}
+.sq-previsao:empty { display: none; }
+.sq-previsao[data-estado=ambar] {
+  color: #ffe2ad;
+  border-color: #715325;
+  background: #281f13;
+}
+.sq-previsao p, .sq-caixa h3 { margin: 0; }
+.sq-caixa h3 { color: var(--os-text, #f4f4f5); font-size: 15px; }
+.sq-resumo { color: var(--os-text, #f4f4f5); font-weight: 600; }
+.sq-previsao[data-estado=ambar] .sq-resumo { color: #ffcf75; }
+.sq-acoes, .sq-check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sq-acoes button[hidden] { display: none; }
+.sq-check input { accent-color: var(--os-red, #fa443a); }
