@@ -450,19 +450,26 @@
       '<input name="pct" type="range" min="0" max="100" step="5" value="' + pct + '"' + (auto || ativo ? " disabled" : "") + '></label>' +
       '<label>De onde vêm as imagens<select name="origem"' + (auto || ativo ? " disabled" : "") + '>' +
       ORIGENS_IMG.map(([v, t]) => '<option value="' + v + '"' + ((mi.origem_imagens || "usuario_e_ia") === v ? " selected" : "") + '>' + esc(t) + '</option>').join("") +
-      '</select></label>' + (ativo ? "" : enviar(rotulo)) + statusForm + '</form>';
+      '</select></label><div data-sp-previsao></div>' + (ativo ? "" : enviar(rotulo)) + statusForm + '</form>';
   }
-  function ligarMistura(f, salvar) {
+  function ligarMistura(f, salvar, contexto = null) {
+    const ativo = f.elements.auto.disabled;
+    const dados = () => ({ imagens_pct: f.elements.auto.checked ? null : Number(f.elements.pct.value),
+      origem_imagens: f.elements.origem.value });
     const atualizarCampos = () => {
       const auto = f.elements.auto.checked, pct = Number(f.elements.pct.value);
-      f.elements.pct.disabled = auto; f.elements.origem.disabled = auto;
+      f.elements.pct.disabled = auto || ativo; f.elements.origem.disabled = auto || ativo;
       f.elements.saida.value = auto ? "automático" : pct + "% imagens · " + (100 - pct) + "% vídeo";
     };
     f.elements.auto.addEventListener("change", atualizarCampos);
     f.elements.pct.addEventListener("input", atualizarCampos);
     atualizarCampos();
-    agir(f, async () => salvar({ imagens_pct: f.elements.auto.checked ? null : Number(f.elements.pct.value),
-      origem_imagens: f.elements.origem.value }), () => {});
+    agir(f, async () => salvar(dados()), () => {});
+    if (contexto) window.StudioQualidade?.montarPrevisao($("[data-sp-previsao]", f), {
+      obterDados: () => ({ ...contexto, ...dados() }), observarEm: f,
+      aoProduzirAgora: contexto.episodio && !ativo ? () => f.requestSubmit() : undefined,
+      aoPlanejar: contexto.episodio && !ativo ? () => salvar({ ...dados(), apos_reset: true }) : undefined,
+    });
   }
   window.StudioMistura = { formMistura, ligarMistura };
 
@@ -528,6 +535,7 @@
           'data-sp-selecionar' + (ativo || rr.erro ? ' disabled' : ''))) +
         card("Vídeo × imagens", formMistura(m?.mistura || {}, ativo, c)) +
         card("Suas imagens", '<div data-sp-suas><p class="sp-nota">Carregando…</p></div>') +
+        '<div data-sp-trilha></div>' +
         '<div class="sp-divisao">' + card("Fontes e acervo",
           (fontes.length ? '<p class="sp-nota">' + esc(fontes.join(" · ")) + '</p>' :
             resposta(cfg, "Sem fontes configuradas", "Configure bancos ou importe clipes, trilhas e efeitos.", cfgLink)) +
@@ -540,10 +548,11 @@
           (!selecao.length ? aviso("Aguardando mídia") : "")) + '</div>');
       const fm = $("[data-sp-mistura]", s);
       if (fm) ligarMistura(fm, async (v) => {
-        await api("episodio/" + encodeURIComponent(nome) + "/mistura", v);
-        toast("Mistura salva neste vídeo — refazendo mídia, montagem e render");
+        const resposta = await api("episodio/" + encodeURIComponent(nome) + "/mistura", v);
+        toast(resposta.iniciar_em ? "Produção agendada após o reset da cota" : "Mistura salva neste vídeo — refazendo mídia, montagem e render");
         await atualizar();
-      });
+      }, { episodio: nome });
+      if (!ativo) window.StudioTrilhas?.episodio($("[data-sp-trilha]", s), nome);
       ligacao(s, "[data-sp-selecionar]", (bot) => recarregar(bot, async () => {
         const r = await api("studio/midia", { episodio: nome, acao: "gerar" });
         if (!r?.trabalho && r?.comando?.[0] === "produzir") {

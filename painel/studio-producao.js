@@ -28,7 +28,11 @@
     const h = Math.floor(seg / 3600), m = Math.floor((seg % 3600) / 60), s = seg % 60;
     return h ? `${h}h ${String(m).padStart(2, "0")}min` : m ? `${m}min ${String(s).padStart(2, "0")}s` : `${s}s`;
   }
-  const tempoVideo = (seg) => seg == null ? "—" : `${Math.floor(seg / 60)}:${String(Math.round(seg % 60)).padStart(2, "0")}`;
+  function tempoVideo(seg) {
+    if (seg == null || !Number.isFinite(Number(seg))) return "—";
+    const s = Math.max(0, Math.floor(seg));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
   const decorrido = (t) => {
     if (!t?.inicio) return null;
     const fim = t.fim && !["rodando", "na_fila"].includes(t.status) ? data(t.fim) : new Date();
@@ -72,7 +76,7 @@
   function stepper(d) {
     const t = d.trabalho, rodando = t && ["rodando", "na_fila"].includes(t.status);
     const atual = rodando ? passoDe(t.etapa) : -1;
-    return `<ol class="pp-passos">${PASSOS.map((p, i) => {
+    const passos = PASSOS.map((p, i) => {
       const feitas = p.etapas.filter((e) => d.etapas[e]?.status === "ok").length;
       const erro = p.etapas.some((e) => d.etapas[e]?.status === "erro") && !(rodando && i === atual);
       let cls = "", sub = "Pendente";
@@ -86,7 +90,12 @@
       } else if (atual > i) { cls = "feito"; sub = "Etapa anterior"; }
       const marca = cls === "feito" ? "✓" : cls === "erro" ? "!" : String(i + 1);
       return `<li class="${cls}"><span class="pp-bola">${marca}</span><b>${p.nome}</b><small>${sub}</small></li>`;
-    }).join("")}</ol>`;
+    }).join("");
+    const yt = d.youtube;
+    const fase = yt?.progresso?.fase;
+    const publicar = d.video && yt?.ok && window.StudioPublicar
+      ? `<li class="${fase === "erro" ? "erro" : yt.progresso?.ativo || fase === "processando" ? "agora" : fase === "concluido" ? "feito" : ""}"><span class="pp-bola">8</span><b>Publicação</b><small>${esc(StudioPublicar.textoProgresso(yt))}</small></li>` : "";
+    return '<ol class="pp-passos">' + passos + publicar + "</ol>";
   }
 
   function painel(d) {
@@ -95,7 +104,11 @@
     const passo = PASSOS[i];
     let titulo, desc;
     if (!t) { titulo = "Sem produção registrada"; desc = "Este episódio não passou pela fila do painel nesta sessão."; }
-    else if (t.status === "na_fila") { titulo = "Na fila"; desc = "Começa assim que o trabalho atual terminar."; }
+    else if (t.status === "na_fila") {
+      titulo = t.iniciar_em ? "Produção agendada" : "Na fila";
+      const horario = t.iniciar_em && new Date(t.iniciar_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+      desc = horario ? "A fila libera esta produção em " + horario + " (horário de Brasília)." : "Começa assim que o trabalho atual terminar.";
+    }
     else if (rodando && passo) { titulo = passo.titulo; desc = passo.desc; }
     else if (rodando) { titulo = "Preparando"; desc = "Abrindo o episódio e conferindo o que já está pronto."; }
     else if (t.status === "ok") { titulo = "Vídeo entregue"; desc = "Tudo pronto: assista, escolha a thumbnail e copie título, descrição e tags."; }
@@ -109,11 +122,18 @@
       p = { atual: k, total: passo.etapas.length, msg: fazendo };
     }
     const pct = p && p.total ? Math.round((100 * p.atual) / p.total) : pctEtapa(t);
-    const contador = p ? `${p.atual} de ${p.total}` : rodando ? "…" : t?.status === "ok" ? "concluído" : "—";
+    const exportando = p?.fase === "exportacao";
+    const contador = p ? (exportando ? tempoVideo(p.atual) + " de " + tempoVideo(p.total) : `${p.atual} de ${p.total}`) : rodando ? "…" : t?.status === "ok" ? "concluído" : "—";
+    if (exportando) {
+      titulo = "Exportação em andamento";
+      desc = "O FFmpeg está codificando imagem, som e legendas.";
+    } else if (p?.fase === "takes") {
+      titulo = "Renderizando takes";
+    }
     const previa = d.previa
       ? (d.previa.tipo === "imagem" ? `<img src="${esc(d.previa.url)}" alt="Prévia">`
         : `<video src="${esc(d.previa.url)}" ${rodando ? "autoplay muted loop" : "controls"} playsinline preload="metadata"></video>`)
-      : `<div class="pp-previa-vazia">${rodando ? "A prévia aparece quando as primeiras imagens chegarem" : "Sem prévia"}</div>`;
+      : `<div class="pp-previa-vazia">${exportando ? "Exportando vídeo" : rodando ? "A prévia aparece quando as primeiras imagens chegarem" : "Sem prévia"}</div>`;
     return `<h2 class="pp-h">${esc(titulo)}</h2><p class="pp-dim">${esc(desc)}</p>
       ${stepper(d)}
       <div class="pp-meio">
@@ -123,9 +143,9 @@
           <div><small>Nesta etapa</small><b>${esc(contador)}</b></div>
           ${d.mistura?.clipes_s ? `<div><small>Imagens × vídeo</small><b>${Math.round(d.mistura.imagens_pct)}% · ${Math.round(100 - d.mistura.imagens_pct)}%</b></div>` : ""}
         </div>
-        <div class="pp-previa" data-rotulo="${rodando ? "● AO VIVO" : "PRÉVIA"}">${previa}</div>
+        <div class="pp-previa" data-rotulo="${exportando ? "EXPORTANDO" : rodando ? "● AO VIVO" : "PRÉVIA"}">${previa}</div>
       </div>
-      <div class="pp-linha-prog"><span>${esc(p?.msg || (rodando ? "trabalhando…" : ""))}</span><b>${p ? `${p.atual} / ${p.total}` : ""}</b></div>
+      <div class="pp-linha-prog"><span>${esc(p?.msg || (rodando ? "trabalhando…" : ""))}</span><b>${p ? (exportando ? pct + "%" : `${p.atual} / ${p.total}`) : ""}</b></div>
       <div class="pp-barra ${rodando && !p ? "indeterminada" : ""}"><i style="width:${rodando && !p ? 30 : pct}%"></i></div>
       <p class="pp-dim pp-nota">${rodando ? "Pode deixar esta página aberta. Quando o vídeo for entregue, os arquivos aparecem aqui." :
         t?.status === "ok" ? `<a href="#/video/${encodeURIComponent(d.nome)}">Abrir o vídeo, thumbnails, título e descrição →</a>` : ""}</p>`;
@@ -139,7 +159,7 @@
 
   function arquivos(d) {
     if (!d.arquivos.length) return '<p class="pp-dim">Os arquivos aparecem aqui quando a produção entregar.</p>';
-    return `<ul class="pp-arquivos">${d.arquivos.map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nome)}</a><small>${a.mb} MB</small></li>`).join("")}</ul>`;
+    return `<ul class="pp-arquivos">${d.arquivos.map((a) => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nome)}</a><small>${a.mb} MB</small></li>`).join("")}</ul>${d.video ? '<div data-pp-publicar></div>' : ""}`;
   }
 
   function corpo(d) {
@@ -152,6 +172,7 @@
         ${d.thumbnail ? `<img class="pp-thumb" src="${esc(d.thumbnail)}" alt="">` : ""}</header>
       <div class="pp-caixa">
         <nav class="pp-abas">${abas.map(([k, r]) => `<button type="button" data-pp-aba="${k}" class="${aba === k ? "ativa" : ""}">${r}</button>`).join("")}
+          ${d.tem_timeline ? `<a href="#/edicao/${encodeURIComponent(d.nome)}">Editar timeline</a>` : ""}
           <a href="#/video/${encodeURIComponent(d.nome)}">Tags e descrição</a></nav>
         <div class="pp-conteudo">${conteudo}</div>
       </div>
@@ -182,12 +203,20 @@
       } else {
         try {
           const d = await api("acompanhar/" + encodeURIComponent(nome));
+          if (aba === "acompanhamento" && d.youtube && window.StudioPublicar) {
+            d.youtube = await StudioPublicar.consultarProcessamento(nome, d.youtube);
+          }
           // só redesenha se algo mudou (evita reiniciar a prévia de vídeo a cada segundo)
           const assinatura = JSON.stringify([aba, d.trabalho?.status, d.trabalho?.etapa, d.trabalho?.progresso, d.previa?.url,
-            Object.keys(d.etapas).length, d.duracao_video_s, aba === "diagnostico" ? d.linhas.length : 0, d.arquivos.length]);
+            Object.keys(d.etapas).length, d.duracao_video_s, aba === "diagnostico" ? d.linhas.length : 0, d.arquivos.length,
+            aba === "acompanhamento" ? d.youtube : null]);
           if (assinatura !== ultimo) {
             ultimo = assinatura;
             det.innerHTML = corpo(d);
+            const publicar = $("[data-pp-publicar]", det);
+            if (publicar && window.StudioPublicar) StudioPublicar.montar(publicar, nome, {
+              entregue: !["na_fila", "rodando", "erro", "cancelado"].includes(d.trabalho?.status),
+            }).catch((e) => { publicar.textContent = e.message; });
             $$("[data-pp-aba]", det).forEach((b) => b.addEventListener("click", () => { aba = b.dataset.ppAba; ultimo = ""; passo(); }));
             $("[data-pp-parar]", det)?.addEventListener("click", async (e) => {
               if (!confirm("Parar esta produção? O que já foi feito fica salvo e dá para continuar depois.")) return;

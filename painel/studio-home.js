@@ -81,7 +81,7 @@
   const rel = (rota) => `#/${rota}`;
   const heading = (name, symbol, extra = "", sub = "") => `<div class="os-panel-title"><div class="os-panel-title-inner">${icon(symbol)}<div><h2>${name}</h2>${sub ? `<p>${sub}</p>` : ""}</div></div>${extra}</div>`;
   const flags = new Set(["produzindo","incompleto","na_fila"]);
-  const navRoute = (route, param) => ({novo:"videos",video:"videos",bibliotecas:"midia"}[route] || route);
+  const navRoute = (route, param) => ({novo:"videos",video:"videos",edicao:"videos",bibliotecas:"midia"}[route] || route);
   function mount() {
     const nav = document.querySelector("#os-nav");
     document.querySelector(".os-skip").addEventListener("click",(event)=>{event.preventDefault();document.querySelector("#conteudo").focus();});
