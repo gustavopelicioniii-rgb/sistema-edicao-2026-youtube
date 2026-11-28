@@ -1,0 +1,84 @@
+.st-painel {
+  --st-bg: #15161a;
+  --st-line: #303138;
+  --st-muted: #b0b1ba;
+  --st-accent: #fa443a;
+  color: #f7f7f9;
+  display: grid;
+  gap: 16px;
+}
+
+.st-painel [hidden] { display: none; }
+.st-painel h2, .st-painel h3, .st-painel p { margin: 0; }
+.st-painel h2 { font-size: 24px; }
+.st-painel h3 { font-size: 16px; }
+.st-cabecalho p, .st-painel small, .st-vazio, .st-painel details p { color: var(--st-muted); }
+.st-cabecalho p { margin-top: 5px; }
+.st-colunas { display: grid; grid-template-columns: minmax(285px, 0.85fr) minmax(0, 1.35fr); gap: 14px; align-items: start; }
+.st-cartao { background: var(--st-bg); border: 1px solid var(--st-line); border-radius: 10px; padding: 16px; min-width: 0; display: grid; gap: 14px; }
+.st-cartao form { display: grid; gap: 12px; }
+.st-form-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.st-largo { grid-column: 1 / -1; }
+.st-painel label { display: grid; align-content: start; gap: 6px; font-size: 13px; }
+.st-painel input:not([type=checkbox]), .st-painel select, .st-painel textarea {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #3c3d44;
+  background: #0e0f12;
+  color: inherit;
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+}
+.st-painel textarea { resize: vertical; }
+.st-painel button {
+  color: inherit;
+  background: #24252b;
+  border: 1px solid #3c3d44;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.st-painel button:hover:not(:disabled) { background: #34353e; }
+.st-painel .st-primario { background: var(--st-accent); color: #140707; border-color: var(--st-accent); font-weight: 700; justify-self: start; }
+.st-painel .st-primario:hover:not(:disabled) { background: #ff736b; }
+.st-painel button:disabled { cursor: default; opacity: .48; }
+.st-painel :focus-visible { outline: 2px solid #ff756c; outline-offset: 3px; }
+.st-painel a { color: #fbb0a9; text-underline-offset: 3px; }
+.st-painel .st-drop { padding: 14px; border: 1px dashed #5c5e69; border-radius: 8px; cursor: pointer; }
+.st-painel .st-drop.st-arrastando { border-color: var(--st-accent); background: #2c191c; }
+.st-painel .st-drop input { margin-top: 3px; font-size: 12px; }
+.st-arquivo, .st-status { color: var(--st-muted); font-size: 13px; overflow-wrap: anywhere; }
+.st-arquivo:empty, .st-status:empty { display: none; }
+.st-painel .st-erro { color: #ff9d95; }
+.st-cabecalho-lista { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.st-faixas { list-style: none; padding: 0; margin: 0; display: grid; }
+.st-faixas li { padding: 12px 0; border-top: 1px solid var(--st-line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: start; }
+.st-faixa-nome, .st-faixa-dados { min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.st-faixa-dados { color: var(--st-muted); font-size: 12px; }
+.st-faixa-dados span:first-child { color: #e4e5ea; }
+.st-selo { justify-self: end; text-align: right; font-size: 11px; padding: 4px 7px; border-radius: 4px; color: #ffd492; background: #302719; }
+.st-selo.st-sim { color: #a0eebd; background: #173025; }
+.st-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.st-aplicar { justify-content: flex-start; }
+.st-aplicar span { margin-right: auto; }
+.st-player { display: grid; gap: 7px; padding: 12px; border: 1px solid var(--st-line); border-left: 3px solid var(--st-accent); border-radius: 6px; }
+.st-player audio { width: 100%; height: 36px; }
+.st-painel details { border-top: 1px solid var(--st-line); padding-top: 12px; font-size: 13px; }
+.st-painel summary { cursor: pointer; }
+.st-painel details p { margin-top: 8px; }
+.st-painel fieldset { margin: 0; border: 1px solid var(--st-line); border-radius: 6px; }
+.st-checks { display: flex; gap: 7px 14px; flex-wrap: wrap; }
+.st-checks label { display: flex; align-items: center; }
+.st-checks input { accent-color: var(--st-accent); }
+
+@media (max-width: 850px) {
+  .st-colunas { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 450px) {
+  .st-form-campos, .st-faixas li { grid-template-columns: minmax(0, 1fr); }
+  .st-largo { grid-column: auto; }
+  .st-selo { justify-self: start; text-align: left; }
+  .st-acoes { justify-content: flex-start; }
+}
