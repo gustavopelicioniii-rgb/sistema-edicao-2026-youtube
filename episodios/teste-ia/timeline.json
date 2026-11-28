@@ -1,0 +1,984 @@
+{
+  "versao": 1,
+  "episodio": "teste-ia",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 114.231,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [
+    {
+      "arquivo": "musicas/01_teste-sintetico-pad.wav",
+      "inicio": 0.0,
+      "fim": 40.3,
+      "entrada": 0.0,
+      "volume_db": -24,
+      "ducking": true,
+      "fade_s": 1.5
+    },
+    {
+      "arquivo": "musicas/01_teste-sintetico-pad.wav",
+      "inicio": 40.3,
+      "fim": 80.6,
+      "entrada": 0.0,
+      "volume_db": -24,
+      "ducking": true,
+      "fade_s": 1.5
+    },
+    {
+      "arquivo": "musicas/01_teste-sintetico-pad.wav",
+      "inicio": 80.6,
+      "fim": 114.231,
+      "entrada": 0.0,
+      "volume_db": -24,
+      "ducking": true,
+      "fade_s": 1.5
+    }
+  ],
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 3.18,
+      "paragrafo": 1,
+      "fonte": "ia_86455acc74",
+      "entrada": 2.16,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.3084,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_48624ea9cd",
+          "entrada": 2.16,
+          "score": 0.302
+        },
+        {
+          "fonte": "ia_8c36ac57b9",
+          "entrada": 2.16,
+          "score": 0.2988
+        },
+        {
+          "fonte": "ia_ac44d94363",
+          "entrada": 2.16,
+          "score": 0.2856
+        }
+      ],
+      "saida": 5.34,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 3.18,
+      "fim": 4.83,
+      "paragrafo": 1,
+      "fonte": "ia_48624ea9cd",
+      "entrada": 2.925,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.302,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_8c36ac57b9",
+          "entrada": 2.925,
+          "score": 0.2988
+        },
+        {
+          "fonte": "ia_ac44d94363",
+          "entrada": 2.925,
+          "score": 0.2856
+        },
+        {
+          "fonte": "ia_a2c222dd16",
+          "entrada": 2.925,
+          "score": 0.2815
+        }
+      ],
+      "saida": 4.575,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.83,
+      "fim": 9.98,
+      "paragrafo": 1,
+      "fonte": "ia_8c36ac57b9",
+      "entrada": 1.175,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.2988,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_ac44d94363",
+          "entrada": 1.175,
+          "score": 0.2856
+        },
+        {
+          "fonte": "ia_a2c222dd16",
+          "entrada": 1.175,
+          "score": 0.2815
+        }
+      ],
+      "saida": 6.325,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 9.98,
+      "fim": 12.56,
+      "paragrafo": 1,
+      "fonte": "ia_ac44d94363",
+      "entrada": 2.46,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.2856,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_a2c222dd16",
+          "entrada": 2.46,
+          "score": 0.2815
+        }
+      ],
+      "saida": 5.04,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 12.56,
+      "fim": 16.76,
+      "paragrafo": 1,
+      "fonte": "ia_a2c222dd16",
+      "entrada": 1.65,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.2815,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 5.85,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 16.76,
+      "fim": 18.4,
+      "paragrafo": 1,
+      "fonte": "ia_86455acc74",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.3084,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_48624ea9cd",
+          "entrada": 0.0,
+          "score": 0.302
+        },
+        {
+          "fonte": "ia_8c36ac57b9",
+          "entrada": 0.0,
+          "score": 0.2988
+        },
+        {
+          "fonte": "ia_ac44d94363",
+          "entrada": 0.0,
+          "score": 0.2856
+        }
+      ],
+      "saida": 1.64,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 18.4,
+      "fim": 23.74,
+      "paragrafo": 1,
+      "fonte": "ia_48624ea9cd",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.302,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_8c36ac57b9",
+          "entrada": 0.0,
+          "score": 0.2988
+        },
+        {
+          "fonte": "ia_ac44d94363",
+          "entrada": 0.0,
+          "score": 0.2856
+        },
+        {
+          "fonte": "ia_a2c222dd16",
+          "entrada": 0.0,
+          "score": 0.2815
+        }
+      ],
+      "saida": 5.34,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 23.74,
+      "fim": 25.899,
+      "paragrafo": 1,
+      "fonte": "ia_8c36ac57b9",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck demolition show",
+      "confianca": 0.2988,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_ac44d94363",
+          "entrada": 0.0,
+          "score": 0.2856
+        },
+        {
+          "fonte": "ia_a2c222dd16",
+          "entrada": 0.0,
+          "score": 0.2815
+        }
+      ],
+      "saida": 2.159,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 25.899,
+      "fim": 28.899,
+      "paragrafo": 2,
+      "props": {
+        "principal": "Raízes no Rodeo",
+        "sobrescrito": "Parte 1"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_dddeb6b639",
+          "entrada": 2.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 28.899,
+      "fim": 31.78,
+      "paragrafo": 2,
+      "fonte": "ia_5ca368445d",
+      "entrada": 2.309,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.3327,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_61868f4ec3",
+          "entrada": 2.309,
+          "score": 0.322
+        },
+        {
+          "fonte": "ia_91004df215",
+          "entrada": 2.309,
+          "score": 0.2793
+        },
+        {
+          "fonte": "ia_047f70345d",
+          "entrada": 2.309,
+          "score": 0.2782
+        }
+      ],
+      "saida": 5.19,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 31.78,
+      "fim": 33.44,
+      "paragrafo": 2,
+      "fonte": "ia_61868f4ec3",
+      "entrada": 2.92,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.322,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_91004df215",
+          "entrada": 2.92,
+          "score": 0.2793
+        },
+        {
+          "fonte": "ia_047f70345d",
+          "entrada": 2.92,
+          "score": 0.2782
+        }
+      ],
+      "saida": 4.58,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 33.44,
+      "fim": 38.56,
+      "paragrafo": 2,
+      "fonte": "ia_91004df215",
+      "entrada": 1.19,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.2793,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_047f70345d",
+          "entrada": 1.19,
+          "score": 0.2782
+        }
+      ],
+      "saida": 6.31,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 38.56,
+      "fim": 40.94,
+      "paragrafo": 2,
+      "fonte": "ia_047f70345d",
+      "entrada": 2.56,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.2782,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 4.94,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 40.94,
+      "fim": 45.1,
+      "paragrafo": 2,
+      "fonte": "ia_dddeb6b639",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.3377,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_5ca368445d",
+          "entrada": 0.0,
+          "score": 0.3327
+        },
+        {
+          "fonte": "ia_61868f4ec3",
+          "entrada": 0.0,
+          "score": 0.322
+        },
+        {
+          "fonte": "ia_91004df215",
+          "entrada": 0.0,
+          "score": 0.2793
+        }
+      ],
+      "saida": 4.16,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 45.1,
+      "fim": 46.78,
+      "paragrafo": 2,
+      "fonte": "ia_5ca368445d",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.3327,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_61868f4ec3",
+          "entrada": 0.0,
+          "score": 0.322
+        },
+        {
+          "fonte": "ia_91004df215",
+          "entrada": 0.0,
+          "score": 0.2793
+        },
+        {
+          "fonte": "ia_047f70345d",
+          "entrada": 0.0,
+          "score": 0.2782
+        }
+      ],
+      "saida": 1.68,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 46.78,
+      "fim": 51.766,
+      "paragrafo": 2,
+      "fonte": "ia_61868f4ec3",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "vintage rodeo trucks",
+      "confianca": 0.322,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_91004df215",
+          "entrada": 0.0,
+          "score": 0.2793
+        },
+        {
+          "fonte": "ia_047f70345d",
+          "entrada": 0.0,
+          "score": 0.2782
+        }
+      ],
+      "saida": 4.986,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 51.766,
+      "fim": 54.766,
+      "paragrafo": 3,
+      "props": {
+        "principal": "A Era da Competição",
+        "sobrescrito": "Parte 2"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_cd4788ff67",
+          "entrada": 2.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 54.766,
+      "fim": 57.68,
+      "paragrafo": 3,
+      "fonte": "ia_2167bd0476",
+      "entrada": 2.293,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.2971,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_85c11c5b2e",
+          "entrada": 2.293,
+          "score": 0.2728
+        },
+        {
+          "fonte": "ia_fa2d034274",
+          "entrada": 2.293,
+          "score": 0.2715
+        }
+      ],
+      "saida": 5.207,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 57.68,
+      "fim": 59.32,
+      "paragrafo": 3,
+      "fonte": "ia_85c11c5b2e",
+      "entrada": 2.93,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.2728,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_fa2d034274",
+          "entrada": 2.93,
+          "score": 0.2715
+        }
+      ],
+      "saida": 4.57,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 59.32,
+      "fim": 64.42,
+      "paragrafo": 3,
+      "fonte": "ia_fa2d034274",
+      "entrada": 1.2,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.2715,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 6.3,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 64.42,
+      "fim": 66.94,
+      "paragrafo": 3,
+      "fonte": "ia_cd4788ff67",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.3229,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_2167bd0476",
+          "entrada": 0.0,
+          "score": 0.2971
+        },
+        {
+          "fonte": "ia_85c11c5b2e",
+          "entrada": 0.0,
+          "score": 0.2728
+        },
+        {
+          "fonte": "ia_fa2d034274",
+          "entrada": 0.0,
+          "score": 0.2715
+        }
+      ],
+      "saida": 2.52,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 66.94,
+      "fim": 71.04,
+      "paragrafo": 3,
+      "fonte": "ia_2167bd0476",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.2971,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_85c11c5b2e",
+          "entrada": 0.0,
+          "score": 0.2728
+        },
+        {
+          "fonte": "ia_fa2d034274",
+          "entrada": 0.0,
+          "score": 0.2715
+        }
+      ],
+      "saida": 4.1,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 71.04,
+      "fim": 72.74,
+      "paragrafo": 3,
+      "fonte": "ia_85c11c5b2e",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.2728,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_fa2d034274",
+          "entrada": 0.0,
+          "score": 0.2715
+        }
+      ],
+      "saida": 1.7,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 72.74,
+      "fim": 74.495,
+      "paragrafo": 3,
+      "fonte": "ia_fa2d034274",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck competition 1980s",
+      "confianca": 0.2715,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 1.755,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "m003",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 74.495,
+      "fim": 77.495,
+      "paragrafo": 4,
+      "props": {
+        "principal": "O Público Americano",
+        "sobrescrito": "Parte 3"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_8cf42bcccf",
+          "entrada": 2.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 77.495,
+      "fim": 80.55,
+      "paragrafo": 4,
+      "fonte": "ia_89258fc4da",
+      "entrada": 2.223,
+      "selecao": "clip",
+      "busca": "monster truck crowd reaction",
+      "confianca": 0.3113,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_9b8d3a062f",
+          "entrada": 2.223,
+          "score": 0.3087
+        },
+        {
+          "fonte": "ia_7e6a983da6",
+          "entrada": 2.223,
+          "score": 0.2826
+        }
+      ],
+      "saida": 5.278,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 80.55,
+      "fim": 82.0,
+      "paragrafo": 4,
+      "fonte": "ia_9b8d3a062f",
+      "entrada": 3.025,
+      "selecao": "clip",
+      "busca": "monster truck crowd reaction",
+      "confianca": 0.3087,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_7e6a983da6",
+          "entrada": 3.025,
+          "score": 0.2826
+        }
+      ],
+      "saida": 4.475,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 82.0,
+      "fim": 87.02,
+      "paragrafo": 4,
+      "fonte": "ia_7e6a983da6",
+      "entrada": 1.24,
+      "selecao": "clip",
+      "busca": "monster truck crowd reaction",
+      "confianca": 0.2826,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 6.26,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 87.02,
+      "fim": 89.4,
+      "paragrafo": 4,
+      "fonte": "ia_8cf42bcccf",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck crowd reaction",
+      "confianca": 0.3216,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_89258fc4da",
+          "entrada": 0.0,
+          "score": 0.3113
+        },
+        {
+          "fonte": "ia_9b8d3a062f",
+          "entrada": 0.0,
+          "score": 0.3087
+        },
+        {
+          "fonte": "ia_7e6a983da6",
+          "entrada": 0.0,
+          "score": 0.2826
+        }
+      ],
+      "saida": 2.38,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 89.4,
+      "fim": 93.54,
+      "paragrafo": 4,
+      "fonte": "ia_89258fc4da",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck crowd reaction",
+      "confianca": 0.3113,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_9b8d3a062f",
+          "entrada": 0.0,
+          "score": 0.3087
+        },
+        {
+          "fonte": "ia_7e6a983da6",
+          "entrada": 0.0,
+          "score": 0.2826
+        }
+      ],
+      "saida": 4.14,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 93.54,
+      "fim": 95.819,
+      "paragrafo": 4,
+      "fonte": "ia_9b8d3a062f",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck crowd reaction",
+      "confianca": 0.3087,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_7e6a983da6",
+          "entrada": 0.0,
+          "score": 0.2826
+        }
+      ],
+      "saida": 2.279,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "m004",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 95.819,
+      "fim": 98.819,
+      "paragrafo": 5,
+      "props": {
+        "principal": "Conclusão",
+        "sobrescrito": "Parte 4"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_f4cbd20628",
+          "entrada": 2.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 98.819,
+      "fim": 101.78,
+      "paragrafo": 5,
+      "fonte": "ia_53b5c56df9",
+      "entrada": 2.27,
+      "selecao": "clip",
+      "busca": "monster truck show final",
+      "confianca": 0.3397,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_14c83366a2",
+          "entrada": 2.27,
+          "score": 0.3341
+        }
+      ],
+      "saida": 5.231,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 101.78,
+      "fim": 103.82,
+      "paragrafo": 5,
+      "fonte": "ia_14c83366a2",
+      "entrada": 2.73,
+      "selecao": "clip",
+      "busca": "monster truck show final",
+      "confianca": 0.3341,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 4.77,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 103.82,
+      "fim": 108.98,
+      "paragrafo": 5,
+      "fonte": "ia_f4cbd20628",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck show final",
+      "confianca": 0.3668,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_53b5c56df9",
+          "entrada": 0.0,
+          "score": 0.3397
+        },
+        {
+          "fonte": "ia_14c83366a2",
+          "entrada": 0.0,
+          "score": 0.3341
+        }
+      ],
+      "saida": 5.16,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 108.98,
+      "fim": 111.4,
+      "paragrafo": 5,
+      "fonte": "ia_53b5c56df9",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck show final",
+      "confianca": 0.3397,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_14c83366a2",
+          "entrada": 0.0,
+          "score": 0.3341
+        }
+      ],
+      "saida": 2.42,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v033",
+      "tipo": "clipe",
+      "inicio": 111.4,
+      "fim": 114.231,
+      "paragrafo": 5,
+      "fonte": "ia_14c83366a2",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck show final",
+      "confianca": 0.3341,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 2.831,
+      "movimento": "zoom_out"
+    }
+  ],
+  "para_revisar": [],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

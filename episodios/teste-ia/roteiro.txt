@@ -1,0 +1,33 @@
+// Roteiro gerado por 'fv roteiro' (ollama/gemma3:4b) em 2026-11-27 16:01.
+// Tema: Por que os monster trucks fazem tanto sucesso nos Estados Unidos
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: ia_86455acc74, ia_ac44d94363, ia_a2c222dd16, ia_48624ea9cd, ia_8c36ac57b9
+@busca: monster truck demolition show
+Já se perguntou por que os monster trucks são tão absurdamente populares nos Estados Unidos? 🤯 É mais do que apenas um show de carros destruindo coisas. A resposta está enraizada em uma cultura que ama o drama, a força bruta e a celebração da individualidade. Mas, por que essa obsessão começou? É como se um sonho americano de velocidade e poder estivesse sendo realizado em quatro rodas gigantes. Vamos desvendar essa história.
+
+@titulo: Raízes no Rodeo ; sobrescrito=Parte 1
+// fv midia
+@fontes: ia_61868f4ec3, ia_dddeb6b639, ia_5ca368445d, ia_047f70345d, ia_91004df215
+@busca: vintage rodeo trucks
+A história começa no final do século XIX com os rodeios americanos. As competições de cavalos eram o principal evento, mas a necessidade de atrair público levou à introdução de veículos pesados. Inicialmente, eram apenas caminhões e tratores modificados, mas logo evoluíram para os monstruosos veículos que conhecemos hoje. Era uma forma de adicionar um elemento de 'caos controlado' à experiência do rodeio. Isso despertou um interesse enorme do público.
+
+@titulo: A Era da Competição ; sobrescrito=Parte 2
+// fv midia
+@fontes: ia_cd4788ff67, ia_2167bd0476, ia_fa2d034274, ia_85c11c5b2e
+@busca: monster truck competition 1980s
+Nos anos 70 e 80, os 'monster trucks' como os conhecemos realmente se consolidaram. A competição se tornou mais profissionalizada, com equipes dedicadas e veículos projetados especificamente para destruir o máximo de objetos possível. A ideia era criar um espetáculo visualmente impactante, um verdadeiro teste de força e habilidade. Era uma demonstração de controle sobre uma máquina colossal.
+
+@titulo: O Público Americano ; sobrescrito=Parte 3
+// fv midia
+@fontes: ia_9b8d3a062f, ia_8cf42bcccf, ia_7e6a983da6, ia_89258fc4da
+@busca: monster truck crowd reaction
+O sucesso dos monster trucks nos EUA não se deve apenas aos veículos em si, mas também ao público que os apoia. Os americanos apreciam a emoção, o risco e a sensação de estar assistindo a algo realmente único. É uma cultura que celebra o 'fora da curva', o que faz dos monster trucks um símbolo poderoso. É como se estivessem vivendo uma aventura, mesmo que seja apenas por alguns minutos.
+
+@titulo: Conclusão ; sobrescrito=Parte 4
+// fv midia
+@fontes: ia_f4cbd20628, ia_53b5c56df9, ia_14c83366a2
+@busca: monster truck show final
+Então, da próxima vez que você vir um monster truck em ação, lembre-se: não é apenas um show de destruição. É uma celebração da cultura americana, da força bruta e da busca por adrenalina. E você, o que acha disso? Gostaria de ver um monster truck perto de você? Deixe seu comentário e me diga!

@@ -1,0 +1,2 @@
+qa1=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/piloto-doc/fontes/amostra_sintetica_a.mp4
+qa2=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/piloto-doc/fontes/amostra_sintetica_b.mp4

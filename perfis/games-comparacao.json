@@ -1,0 +1,45 @@
+{
+  "_comentario": "Perfil de exemplo: canal de games em pt-BR, cortes rápidos, comparação lado a lado. Nenhum nome de jogo aqui: rótulos vêm do roteiro/timeline.",
+  "idioma": "pt",
+  "formato": "horizontal",
+  "identidade": {
+    "cor_primaria": "#ff2bd6",
+    "cor_secundaria": "#22e4ff",
+    "cor_fundo": "#0b0614",
+    "cor_texto": "#ffffff",
+    "fonte_titulo": "Arial Black",
+    "fonte_texto": "Arial",
+    "estilo": "neon"
+  },
+  "ritmo": {
+    "take_medio_s": 2.2,
+    "take_min_s": 1.1,
+    "take_max_s": 3.4,
+    "transicao": "corte",
+    "respiro_final_s": 0.6
+  },
+  "legendas": {
+    "ativas": true,
+    "modo": "palavra",
+    "fonte": "Arial Black",
+    "tamanho": 62,
+    "maiusculas": true,
+    "cor": "#ffffff",
+    "cor_destaque": "#ffe600",
+    "contorno": "#000000",
+    "espessura_contorno": 5,
+    "margem_vertical": 110,
+    "max_caracteres": 26,
+    "max_linhas": 1
+  },
+  "audio": {
+    "trilha_db": -14,
+    "ducking_intensidade": 5
+  },
+  "motion": {
+    "comparacao": { "duracao_padrao_s": 6.5, "rotulos_padrao": ["Antes", "Depois"] }
+  },
+  "selecao": {
+    "luminancia_minima": 22
+  }
+}

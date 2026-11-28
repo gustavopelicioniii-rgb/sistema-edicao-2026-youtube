@@ -1,0 +1,326 @@
+{
+  "versao": 1,
+  "episodio": "corte-teste-yt",
+  "perfil": "cortes-conversa",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 40.3,
+  "base_da_duracao": "narracao",
+  "sincronizado": {
+    "fonte": "corte",
+    "origem": {
+      "fonte": "yt",
+      "de": 0.0,
+      "ate": 40.0,
+      "url": null,
+      "titulo": null
+    }
+  },
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json",
+    "texto_do_roteiro": false
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 4.8,
+      "fonte": "corte",
+      "entrada": 0.0,
+      "saida": 4.8,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 1,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 4.8,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.4758
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 0.0,
+          "dur": 4.8
+        }
+      }
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 4.8,
+      "fim": 11.4,
+      "fonte": "corte",
+      "entrada": 4.8,
+      "saida": 11.4,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 1,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 6.6,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.5644
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 4.8,
+          "dur": 6.6
+        }
+      }
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 11.4,
+      "fim": 14.867,
+      "fonte": "corte",
+      "entrada": 11.4,
+      "saida": 14.867,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 3,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 3.467,
+            "cx": null,
+            "rosto": null,
+            "motivo": "só rostos pequenos (gráfico/miniatura)"
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 11.4,
+          "dur": 3.467
+        }
+      }
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 14.867,
+      "fim": 19.567,
+      "fonte": "corte",
+      "entrada": 14.867,
+      "saida": 19.567,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 1,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 4.7,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.4796
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 14.867,
+          "dur": 4.7
+        }
+      }
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 19.567,
+      "fim": 24.4,
+      "fonte": "corte",
+      "entrada": 19.567,
+      "saida": 24.4,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 1,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 4.833,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.4715
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 19.567,
+          "dur": 4.833
+        }
+      }
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 24.4,
+      "fim": 29.5,
+      "fonte": "corte",
+      "entrada": 24.4,
+      "saida": 29.5,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 0,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 5.1,
+            "cx": null,
+            "rosto": null,
+            "motivo": "sem rosto"
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 24.4,
+          "dur": 5.1
+        }
+      }
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 29.5,
+      "fim": 37.967,
+      "fonte": "corte",
+      "entrada": 29.5,
+      "saida": 37.967,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 1,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 8.467,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.4774
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 29.5,
+          "dur": 8.467
+        }
+      }
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 37.967,
+      "fim": 39.6,
+      "fonte": "corte",
+      "entrada": 37.967,
+      "saida": 39.6,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 1,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 1.633,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.5797
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 37.967,
+          "dur": 1.633
+        }
+      }
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 39.6,
+      "fim": 40.3,
+      "fonte": "corte",
+      "entrada": 39.6,
+      "saida": 40.0,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 0,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 0.7,
+            "cx": null,
+            "rosto": null,
+            "motivo": "sem rosto"
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 39.6,
+          "dur": 0.7
+        }
+      }
+    }
+  ],
+  "para_revisar": [],
+  "_ajuda": "Corte sincronizado: não mude 'entrada' dos clipes (vídeo e fala sairiam de sincronia). Para corrigir o enquadramento vertical, rode 'fv enquadrar' e edite item.enquadramento.trechos (cx = centro horizontal 0–1; marque \"origem\": \"manual\")."
+}

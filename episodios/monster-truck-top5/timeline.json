@@ -1,0 +1,4749 @@
+{
+  "versao": 1,
+  "episodio": "monster-truck-top5",
+  "perfil": "compilacao-acao",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 616.964,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "audio_fontes": {
+    "volume_db": -12,
+    "ducking": true
+  },
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 3.48,
+      "paragrafo": 1,
+      "fonte": "jly7yoocwjy_251_275",
+      "entrada": 13.26,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3829,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 1.26,
+          "score": 0.3789
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 0.937,
+          "score": 0.3724
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 61.703,
+          "score": 0.3713
+        }
+      ],
+      "saida": 16.74
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 3.48,
+      "fim": 6.06,
+      "paragrafo": 1,
+      "fonte": "jly7yoocwjy_251_275",
+      "entrada": 1.71,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3789,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 1.387,
+          "score": 0.3724
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 62.153,
+          "score": 0.3713
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 1.71,
+          "score": 0.364
+        }
+      ],
+      "saida": 4.29
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 6.06,
+      "fim": 10.52,
+      "paragrafo": 1,
+      "fonte": "afugaoaahec_2926_2950",
+      "entrada": 0.447,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3724,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 61.213,
+          "score": 0.3713
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 0.77,
+          "score": 0.364
+        },
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 0.236,
+          "score": 0.3635
+        }
+      ],
+      "saida": 4.907
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 10.52,
+      "fim": 13.58,
+      "paragrafo": 1,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 61.913,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3713,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 1.47,
+          "score": 0.364
+        },
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 0.936,
+          "score": 0.3635
+        },
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 19.47,
+          "score": 0.3595
+        }
+      ],
+      "saida": 64.973
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 13.58,
+      "fim": 17.32,
+      "paragrafo": 1,
+      "fonte": "afugaoaahec_2133_2157",
+      "entrada": 1.13,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.364,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 0.596,
+          "score": 0.3635
+        },
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 19.13,
+          "score": 0.3595
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 6.702,
+          "score": 0.3586
+        }
+      ],
+      "saida": 4.87
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 17.32,
+      "fim": 20.68,
+      "paragrafo": 1,
+      "fonte": "5_ff4hpkyn8_970_994",
+      "entrada": 0.787,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3635,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 19.32,
+          "score": 0.3595
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 6.892,
+          "score": 0.3586
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 13.769,
+          "score": 0.358
+        }
+      ],
+      "saida": 4.147
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 20.68,
+      "fim": 23.23,
+      "paragrafo": 1,
+      "fonte": "jly7yoocwjy_251_275",
+      "entrada": 19.725,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3595,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 7.296,
+          "score": 0.3586
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 14.174,
+          "score": 0.358
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 6.525,
+          "score": 0.3569
+        }
+      ],
+      "saida": 22.275
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 23.23,
+      "fim": 27.62,
+      "paragrafo": 1,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 6.377,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3586,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 13.254,
+          "score": 0.358
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 5.605,
+          "score": 0.3569
+        },
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 6.805,
+          "score": 0.3564
+        }
+      ],
+      "saida": 10.767
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 27.62,
+      "fim": 30.86,
+      "paragrafo": 1,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 13.829,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.358,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 6.18,
+          "score": 0.3569
+        },
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 7.38,
+          "score": 0.3564
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 6.131,
+          "score": 0.356
+        }
+      ],
+      "saida": 17.069
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 30.86,
+      "fim": 34.68,
+      "paragrafo": 1,
+      "fonte": "afugaoaahec_1484_1508",
+      "entrada": 5.89,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3569,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 7.09,
+          "score": 0.3564
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 5.84,
+          "score": 0.356
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 4.923,
+          "score": 0.3552
+        }
+      ],
+      "saida": 9.71
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 34.68,
+      "fim": 36.68,
+      "paragrafo": 1,
+      "fonte": "jly7yoocwjy_251_275",
+      "entrada": 8.0,
+      "selecao": "clip",
+      "busca": "monster truck jumping over crushed cars",
+      "confianca": 0.3564,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 6.75,
+          "score": 0.356
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 5.833,
+          "score": 0.3552
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 1.972,
+          "score": 0.3542
+        }
+      ],
+      "saida": 10.0
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 36.68,
+      "fim": 39.94,
+      "paragrafo": 2,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 15.054,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.3024,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 5.595,
+          "score": 0.2815
+        },
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 0.778,
+          "score": 0.2727
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 57.129,
+          "score": 0.2724
+        }
+      ],
+      "saida": 18.314
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 39.94,
+      "fim": 42.22,
+      "paragrafo": 2,
+      "fonte": "5_ff4hpkyn8_0_22",
+      "entrada": 6.084,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.2815,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 1.268,
+          "score": 0.2727
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 57.619,
+          "score": 0.2724
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 13.146,
+          "score": 0.2628
+        }
+      ],
+      "saida": 8.364
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 42.22,
+      "fim": 46.92,
+      "paragrafo": 2,
+      "fonte": "5_ff4hpkyn8_0_22",
+      "entrada": 0.058,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.2727,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 57.024,
+          "score": 0.2724
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 11.936,
+          "score": 0.2628
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 34.1,
+          "score": 0.2614
+        }
+      ],
+      "saida": 4.758
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 46.92,
+      "fim": 50.02,
+      "paragrafo": 2,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 57.209,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.2724,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 12.736,
+          "score": 0.2628
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 34.1,
+          "score": 0.2614
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 29.879,
+          "score": 0.2602
+        }
+      ],
+      "saida": 60.309
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 50.02,
+      "fim": 53.88,
+      "paragrafo": 2,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 12.356,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.2628,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 34.1,
+          "score": 0.2614
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 29.498,
+          "score": 0.2602
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 21.103,
+          "score": 0.2598
+        }
+      ],
+      "saida": 16.216
+    },
+    {
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 53.88,
+      "fim": 57.28,
+      "paragrafo": 2,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 34.1,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.2614,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 29.729,
+          "score": 0.2602
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 21.333,
+          "score": 0.2598
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 19.3,
+          "score": 0.2576
+        }
+      ],
+      "saida": 37.5
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 57.28,
+      "fim": 59.9,
+      "paragrafo": 2,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 30.119,
+      "selecao": "clip",
+      "busca": "crowd cheering in the stands",
+      "confianca": 0.2602,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 21.723,
+          "score": 0.2598
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 19.69,
+          "score": 0.2576
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 35.833,
+          "score": 0.2559
+        }
+      ],
+      "saida": 32.739
+    },
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 59.9,
+      "fim": 63.1,
+      "paragrafo": 3,
+      "props": {
+        "principal": "Monster Jam Syracuse 2022",
+        "sobrescrito": "5º lugar · 34 milhões de views"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "5_ff4hpkyn8_1294_1318",
+          "entrada": 0.408
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 63.1,
+      "fim": 66.44,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_188_212",
+      "entrada": 0.941,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.281
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 66.44,
+      "fim": 68.92,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_36_60",
+      "entrada": 1.76,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.24
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 68.92,
+      "fim": 73.6,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_74_98",
+      "entrada": 0.085,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.765
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 73.6,
+      "fim": 76.4,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_188_212",
+      "entrada": 6.433,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 9.233
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 76.4,
+      "fim": 80.2,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_36_60",
+      "entrada": 7.1,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 10.9
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 80.2,
+      "fim": 83.6,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_74_98",
+      "entrada": 5.544,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 8.944
+    },
+    {
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 83.6,
+      "fim": 85.88,
+      "paragrafo": 3,
+      "fonte": "5_ff4hpkyn8_970_994",
+      "entrada": 6.26,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 8.54
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 85.88,
+      "fim": 89.3,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_188_212",
+      "entrada": 11.346,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.3588,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 10.321,
+          "score": 0.3587
+        },
+        {
+          "fonte": "5_ff4hpkyn8_1294_1318",
+          "entrada": 10.227,
+          "score": 0.3558
+        },
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 15.108,
+          "score": 0.3553
+        }
+      ],
+      "saida": 14.766
+    },
+    {
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 89.3,
+      "fim": 91.96,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_74_98",
+      "entrada": 10.701,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.3587,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_1294_1318",
+          "entrada": 10.608,
+          "score": 0.3558
+        },
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 15.489,
+          "score": 0.3553
+        },
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 20.276,
+          "score": 0.347
+        }
+      ],
+      "saida": 13.361
+    },
+    {
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 91.96,
+      "fim": 96.64,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_1294_1318",
+      "entrada": 9.597,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.3558,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 14.478,
+          "score": 0.3553
+        },
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 19.266,
+          "score": 0.347
+        },
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 18.976,
+          "score": 0.3367
+        }
+      ],
+      "saida": 14.277
+    },
+    {
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 96.64,
+      "fim": 99.7,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_74_98",
+      "entrada": 15.288,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.3553,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_74_98",
+          "entrada": 20.076,
+          "score": 0.347
+        },
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 19.786,
+          "score": 0.3367
+        },
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 0.52,
+          "score": 0.3362
+        }
+      ],
+      "saida": 18.348
+    },
+    {
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 99.7,
+      "fim": 103.58,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_74_98",
+      "entrada": 19.666,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.347,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 19.377,
+          "score": 0.3367
+        },
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 0.11,
+          "score": 0.3362
+        },
+        {
+          "fonte": "5_ff4hpkyn8_36_60",
+          "entrada": 13.06,
+          "score": 0.3319
+        }
+      ],
+      "saida": 23.546
+    },
+    {
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 103.58,
+      "fim": 106.92,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_970_994",
+      "entrada": 19.646,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.3367,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 0.38,
+          "score": 0.3362
+        },
+        {
+          "fonte": "5_ff4hpkyn8_36_60",
+          "entrada": 13.33,
+          "score": 0.3319
+        },
+        {
+          "fonte": "5_ff4hpkyn8_188_212",
+          "entrada": 18.163,
+          "score": 0.3304
+        }
+      ],
+      "saida": 22.986
+    },
+    {
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 106.92,
+      "fim": 108.74,
+      "paragrafo": 4,
+      "fonte": "5_ff4hpkyn8_646_670",
+      "entrada": 1.14,
+      "selecao": "clip",
+      "busca": "monster truck flying off a ramp in a stadium",
+      "confianca": 0.3362,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_36_60",
+          "entrada": 14.09,
+          "score": 0.3319
+        },
+        {
+          "fonte": "5_ff4hpkyn8_188_212",
+          "entrada": 18.924,
+          "score": 0.3304
+        },
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 15.903,
+          "score": 0.3303
+        }
+      ],
+      "saida": 2.96
+    },
+    {
+      "id": "v033",
+      "tipo": "clipe",
+      "inicio": 108.74,
+      "fim": 112.5,
+      "paragrafo": 5,
+      "fonte": "5_ff4hpkyn8_36_60",
+      "entrada": 13.12,
+      "selecao": "clip",
+      "busca": "shark shaped monster truck",
+      "confianca": 0.3006,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 19.724,
+          "score": 0.2975
+        },
+        {
+          "fonte": "5_ff4hpkyn8_188_212",
+          "entrada": 17.953,
+          "score": 0.2965
+        },
+        {
+          "fonte": "5_ff4hpkyn8_1294_1318",
+          "entrada": 19.707,
+          "score": 0.2932
+        }
+      ],
+      "saida": 16.88
+    },
+    {
+      "id": "v034",
+      "tipo": "clipe",
+      "inicio": 112.5,
+      "fim": 115.12,
+      "paragrafo": 5,
+      "fonte": "5_ff4hpkyn8_646_670",
+      "entrada": 20.294,
+      "selecao": "clip",
+      "busca": "shark shaped monster truck",
+      "confianca": 0.2975,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_188_212",
+          "entrada": 18.523,
+          "score": 0.2965
+        },
+        {
+          "fonte": "5_ff4hpkyn8_1294_1318",
+          "entrada": 20.277,
+          "score": 0.2932
+        },
+        {
+          "fonte": "5_ff4hpkyn8_36_60",
+          "entrada": 19.69,
+          "score": 0.2926
+        }
+      ],
+      "saida": 22.914
+    },
+    {
+      "id": "v035",
+      "tipo": "clipe",
+      "inicio": 115.12,
+      "fim": 119.54,
+      "paragrafo": 5,
+      "fonte": "5_ff4hpkyn8_188_212",
+      "entrada": 17.623,
+      "selecao": "clip",
+      "busca": "shark shaped monster truck",
+      "confianca": 0.2965,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_1294_1318",
+          "entrada": 19.378,
+          "score": 0.2932
+        },
+        {
+          "fonte": "5_ff4hpkyn8_36_60",
+          "entrada": 18.79,
+          "score": 0.2926
+        },
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 10.123,
+          "score": 0.2898
+        }
+      ],
+      "saida": 22.043
+    },
+    {
+      "id": "v036",
+      "tipo": "clipe",
+      "inicio": 119.54,
+      "fim": 122.7,
+      "paragrafo": 5,
+      "fonte": "5_ff4hpkyn8_1294_1318",
+      "entrada": 20.008,
+      "selecao": "clip",
+      "busca": "shark shaped monster truck",
+      "confianca": 0.2932,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_36_60",
+          "entrada": 19.42,
+          "score": 0.2926
+        },
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 10.754,
+          "score": 0.2898
+        },
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 16.695,
+          "score": 0.2825
+        }
+      ],
+      "saida": 23.168
+    },
+    {
+      "id": "v037",
+      "tipo": "clipe",
+      "inicio": 122.7,
+      "fim": 126.3,
+      "paragrafo": 5,
+      "fonte": "5_ff4hpkyn8_36_60",
+      "entrada": 19.2,
+      "selecao": "clip",
+      "busca": "shark shaped monster truck",
+      "confianca": 0.2926,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_970_994",
+          "entrada": 10.534,
+          "score": 0.2898
+        },
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 16.475,
+          "score": 0.2825
+        },
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 5.429,
+          "score": 0.2752
+        }
+      ],
+      "saida": 22.8
+    },
+    {
+      "id": "v038",
+      "tipo": "clipe",
+      "inicio": 126.3,
+      "fim": 128.16,
+      "paragrafo": 5,
+      "fonte": "5_ff4hpkyn8_970_994",
+      "entrada": 11.404,
+      "selecao": "clip",
+      "busca": "shark shaped monster truck",
+      "confianca": 0.2898,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 17.345,
+          "score": 0.2825
+        },
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 6.299,
+          "score": 0.2752
+        },
+        {
+          "fonte": "5_ff4hpkyn8_646_670",
+          "entrada": 15.883,
+          "score": 0.2746
+        }
+      ],
+      "saida": 13.264
+    },
+    {
+      "id": "v039",
+      "tipo": "clipe",
+      "inicio": 128.16,
+      "fim": 131.56,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_1294_1318",
+      "entrada": 5.412,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 8.812
+    },
+    {
+      "id": "v040",
+      "tipo": "clipe",
+      "inicio": 131.56,
+      "fim": 134.38,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_646_670",
+      "entrada": 5.819,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 8.639
+    },
+    {
+      "id": "v041",
+      "tipo": "clipe",
+      "inicio": 134.38,
+      "fim": 138.8,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_646_670",
+      "entrada": 9.811,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 14.231
+    },
+    {
+      "id": "v042",
+      "tipo": "clipe",
+      "inicio": 138.8,
+      "fim": 141.96,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_1294_1318",
+      "entrada": 15.183,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 18.343
+    },
+    {
+      "id": "v043",
+      "tipo": "clipe",
+      "inicio": 141.96,
+      "fim": 145.8,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_646_670",
+      "entrada": 14.892,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 18.732
+    },
+    {
+      "id": "v044",
+      "tipo": "clipe",
+      "inicio": 145.8,
+      "fim": 149.2,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_0_22",
+      "entrada": 16.575,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 19.975
+    },
+    {
+      "id": "v045",
+      "tipo": "clipe",
+      "inicio": 149.2,
+      "fim": 151.7,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_970_994",
+      "entrada": 17.117,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 19.617
+    },
+    {
+      "id": "v046",
+      "tipo": "clipe",
+      "inicio": 151.7,
+      "fim": 154.96,
+      "paragrafo": 6,
+      "fonte": "5_ff4hpkyn8_970_994",
+      "entrada": 18.25,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 21.51
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 154.96,
+      "fim": 158.16,
+      "paragrafo": 7,
+      "props": {
+        "principal": "Evansville Summer Smash 2022",
+        "sobrescrito": "4º lugar · 47,6 milhões de views"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 37.034
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v047",
+      "tipo": "clipe",
+      "inicio": 158.16,
+      "fim": 161.52,
+      "paragrafo": 7,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 42.898,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 46.258
+    },
+    {
+      "id": "v048",
+      "tipo": "clipe",
+      "inicio": 161.52,
+      "fim": 164.06,
+      "paragrafo": 7,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 21.763,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 24.303
+    },
+    {
+      "id": "v049",
+      "tipo": "clipe",
+      "inicio": 164.06,
+      "fim": 168.56,
+      "paragrafo": 7,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 49.374,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 53.874
+    },
+    {
+      "id": "v050",
+      "tipo": "clipe",
+      "inicio": 168.56,
+      "fim": 171.64,
+      "paragrafo": 7,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 30.077,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 33.157
+    },
+    {
+      "id": "v051",
+      "tipo": "clipe",
+      "inicio": 171.64,
+      "fim": 175.9,
+      "paragrafo": 7,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 55.078,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 59.338
+    },
+    {
+      "id": "v052",
+      "tipo": "clipe",
+      "inicio": 175.9,
+      "fim": 180.52,
+      "paragrafo": 7,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 38.467,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 43.087
+    },
+    {
+      "id": "v053",
+      "tipo": "clipe",
+      "inicio": 180.52,
+      "fim": 183.66,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 5.664,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.3592,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 55.75,
+          "score": 0.3539
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 7.346,
+          "score": 0.3519
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 0.841,
+          "score": 0.3498
+        }
+      ],
+      "saida": 8.804
+    },
+    {
+      "id": "v054",
+      "tipo": "clipe",
+      "inicio": 183.66,
+      "fim": 186.12,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 56.09,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.3539,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 7.685,
+          "score": 0.3519
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 1.181,
+          "score": 0.3498
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 10.826,
+          "score": 0.3473
+        }
+      ],
+      "saida": 58.55
+    },
+    {
+      "id": "v055",
+      "tipo": "clipe",
+      "inicio": 186.12,
+      "fim": 190.44,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 6.756,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.3519,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 0.251,
+          "score": 0.3498
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 9.896,
+          "score": 0.3473
+        },
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 0.84,
+          "score": 0.3432
+        }
+      ],
+      "saida": 11.076
+    },
+    {
+      "id": "v056",
+      "tipo": "clipe",
+      "inicio": 190.44,
+      "fim": 193.24,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 1.011,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.3498,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 10.656,
+          "score": 0.3473
+        },
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 1.6,
+          "score": 0.3432
+        },
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 7.6,
+          "score": 0.333
+        }
+      ],
+      "saida": 3.811
+    },
+    {
+      "id": "v057",
+      "tipo": "clipe",
+      "inicio": 193.24,
+      "fim": 197.46,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 9.946,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.3473,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 0.89,
+          "score": 0.3432
+        },
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 6.89,
+          "score": 0.333
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 18.693,
+          "score": 0.3329
+        }
+      ],
+      "saida": 14.166
+    },
+    {
+      "id": "v058",
+      "tipo": "clipe",
+      "inicio": 197.46,
+      "fim": 201.08,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_3395_3419",
+      "entrada": 1.19,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.3432,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 7.19,
+          "score": 0.333
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 18.993,
+          "score": 0.3329
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 19.19,
+          "score": 0.3322
+        }
+      ],
+      "saida": 4.81
+    },
+    {
+      "id": "v059",
+      "tipo": "clipe",
+      "inicio": 201.08,
+      "fim": 204.26,
+      "paragrafo": 8,
+      "fonte": "afugaoaahec_3395_3419",
+      "entrada": 7.41,
+      "selecao": "clip",
+      "busca": "monster trucks lined up on a dirt track",
+      "confianca": 0.333,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 19.213,
+          "score": 0.3329
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 19.41,
+          "score": 0.3322
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 20.81,
+          "score": 0.3298
+        }
+      ],
+      "saida": 10.59
+    },
+    {
+      "id": "v060",
+      "tipo": "clipe",
+      "inicio": 204.26,
+      "fim": 207.52,
+      "paragrafo": 9,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 44.967,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 48.227
+    },
+    {
+      "id": "v061",
+      "tipo": "clipe",
+      "inicio": 207.52,
+      "fim": 209.82,
+      "paragrafo": 9,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 50.809,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 53.109
+    },
+    {
+      "id": "v062",
+      "tipo": "clipe",
+      "inicio": 209.82,
+      "fim": 214.08,
+      "paragrafo": 9,
+      "fonte": "afugaoaahec_1484_1508",
+      "entrada": 0.47,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.73
+    },
+    {
+      "id": "v063",
+      "tipo": "clipe",
+      "inicio": 214.08,
+      "fim": 217.4,
+      "paragrafo": 9,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 1.312,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.632
+    },
+    {
+      "id": "v064",
+      "tipo": "clipe",
+      "inicio": 217.4,
+      "fim": 221.31,
+      "paragrafo": 9,
+      "fonte": "afugaoaahec_8_30",
+      "entrada": 0.795,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.705
+    },
+    {
+      "id": "v065",
+      "tipo": "clipe",
+      "inicio": 221.31,
+      "fim": 223.12,
+      "paragrafo": 9,
+      "fonte": "afugaoaahec_2133_2157",
+      "entrada": 8.095,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 9.905
+    },
+    {
+      "id": "v066",
+      "tipo": "clipe",
+      "inicio": 223.12,
+      "fim": 226.62,
+      "paragrafo": 10,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 19.053,
+      "selecao": "clip",
+      "busca": "monster truck driving over a row of yellow cars",
+      "confianca": 0.3613,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 15.129,
+          "score": 0.3572
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 16.99,
+          "score": 0.353
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 13.25,
+          "score": 0.3513
+        }
+      ],
+      "saida": 22.553
+    },
+    {
+      "id": "v067",
+      "tipo": "clipe",
+      "inicio": 226.62,
+      "fim": 229.5,
+      "paragrafo": 10,
+      "fonte": "afugaoaahec_691_715",
+      "entrada": 15.439,
+      "selecao": "clip",
+      "busca": "monster truck driving over a row of yellow cars",
+      "confianca": 0.3572,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 17.3,
+          "score": 0.353
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 13.56,
+          "score": 0.3513
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 19.56,
+          "score": 0.3493
+        }
+      ],
+      "saida": 18.319
+    },
+    {
+      "id": "v068",
+      "tipo": "clipe",
+      "inicio": 229.5,
+      "fim": 233.98,
+      "paragrafo": 10,
+      "fonte": "afugaoaahec_2926_2950",
+      "entrada": 16.5,
+      "selecao": "clip",
+      "busca": "monster truck driving over a row of yellow cars",
+      "confianca": 0.353,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 12.76,
+          "score": 0.3513
+        },
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 18.76,
+          "score": 0.3493
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 20.8,
+          "score": 0.3469
+        }
+      ],
+      "saida": 20.98
+    },
+    {
+      "id": "v069",
+      "tipo": "clipe",
+      "inicio": 233.98,
+      "fim": 237.08,
+      "paragrafo": 10,
+      "fonte": "afugaoaahec_2133_2157",
+      "entrada": 13.45,
+      "selecao": "clip",
+      "busca": "monster truck driving over a row of yellow cars",
+      "confianca": 0.3513,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2133_2157",
+          "entrada": 19.45,
+          "score": 0.3493
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 20.85,
+          "score": 0.3469
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 16.65,
+          "score": 0.3443
+        }
+      ],
+      "saida": 16.55
+    },
+    {
+      "id": "v070",
+      "tipo": "clipe",
+      "inicio": 237.08,
+      "fim": 242.44,
+      "paragrafo": 10,
+      "fonte": "afugaoaahec_2133_2157",
+      "entrada": 18.32,
+      "selecao": "clip",
+      "busca": "monster truck driving over a row of yellow cars",
+      "confianca": 0.3493,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 20.8,
+          "score": 0.3469
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 15.6,
+          "score": 0.3443
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 2.62,
+          "score": 0.3413
+        }
+      ],
+      "saida": 23.68
+    },
+    {
+      "id": "v071",
+      "tipo": "clipe",
+      "inicio": 242.44,
+      "fim": 245.84,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_3395_3419",
+      "entrada": 19.3,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.3571,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 30.99,
+          "score": 0.3482
+        },
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 13.3,
+          "score": 0.342
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 11.686,
+          "score": 0.339
+        }
+      ],
+      "saida": 22.7
+    },
+    {
+      "id": "v072",
+      "tipo": "clipe",
+      "inicio": 245.84,
+      "fim": 248.32,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 31.451,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.3482,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_3395_3419",
+          "entrada": 13.76,
+          "score": 0.342
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 12.146,
+          "score": 0.339
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 25.507,
+          "score": 0.3354
+        }
+      ],
+      "saida": 33.931
+    },
+    {
+      "id": "v073",
+      "tipo": "clipe",
+      "inicio": 248.32,
+      "fim": 252.92,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_3395_3419",
+      "entrada": 12.7,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.342,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 11.086,
+          "score": 0.339
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 24.447,
+          "score": 0.3354
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 5.732,
+          "score": 0.333
+        }
+      ],
+      "saida": 17.3
+    },
+    {
+      "id": "v074",
+      "tipo": "clipe",
+      "inicio": 252.92,
+      "fim": 256.06,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_2926_2950",
+      "entrada": 11.816,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.339,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 25.177,
+          "score": 0.3354
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 6.461,
+          "score": 0.333
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 21.417,
+          "score": 0.332
+        }
+      ],
+      "saida": 14.956
+    },
+    {
+      "id": "v075",
+      "tipo": "clipe",
+      "inicio": 256.06,
+      "fim": 260.16,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 24.697,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.3354,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 5.981,
+          "score": 0.333
+        },
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 21.417,
+          "score": 0.332
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 20.8,
+          "score": 0.3279
+        }
+      ],
+      "saida": 28.797
+    },
+    {
+      "id": "v076",
+      "tipo": "clipe",
+      "inicio": 260.16,
+      "fim": 263.66,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_2926_2950",
+      "entrada": 6.282,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.333,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2926_2950",
+          "entrada": 21.417,
+          "score": 0.332
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 20.8,
+          "score": 0.3279
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 11.25,
+          "score": 0.3199
+        }
+      ],
+      "saida": 9.782
+    },
+    {
+      "id": "v077",
+      "tipo": "clipe",
+      "inicio": 263.66,
+      "fim": 266.2,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_2926_2950",
+      "entrada": 21.439,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.332,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 21.13,
+          "score": 0.3279
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 11.73,
+          "score": 0.3199
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 13.589,
+          "score": 0.3198
+        }
+      ],
+      "saida": 23.979
+    },
+    {
+      "id": "v078",
+      "tipo": "clipe",
+      "inicio": 266.2,
+      "fim": 268.96,
+      "paragrafo": 11,
+      "fonte": "afugaoaahec_1484_1508",
+      "entrada": 21.02,
+      "selecao": "clip",
+      "busca": "monster truck jumping at night",
+      "confianca": 0.3279,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 11.62,
+          "score": 0.3199
+        },
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 13.479,
+          "score": 0.3198
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 16.82,
+          "score": 0.3119
+        }
+      ],
+      "saida": 23.78
+    },
+    {
+      "id": "m003",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 268.96,
+      "fim": 272.16,
+      "paragrafo": 12,
+      "props": {
+        "principal": "Megasaurus",
+        "sobrescrito": "3º lugar · 50,9 milhões de views"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 1.056
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v079",
+      "tipo": "clipe",
+      "inicio": 272.16,
+      "fim": 275.72,
+      "paragrafo": 12,
+      "fonte": "jly7yoocwjy_486_501",
+      "entrada": 5.693,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 9.253
+    },
+    {
+      "id": "v080",
+      "tipo": "clipe",
+      "inicio": 275.72,
+      "fim": 278.44,
+      "paragrafo": 12,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 11.557,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 14.277
+    },
+    {
+      "id": "v081",
+      "tipo": "clipe",
+      "inicio": 278.44,
+      "fim": 283.12,
+      "paragrafo": 12,
+      "fonte": "jly7yoocwjy_186_210",
+      "entrada": 12.66,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 17.34
+    },
+    {
+      "id": "v082",
+      "tipo": "clipe",
+      "inicio": 283.12,
+      "fim": 286.32,
+      "paragrafo": 12,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 5.234,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 8.434
+    },
+    {
+      "id": "v083",
+      "tipo": "clipe",
+      "inicio": 286.32,
+      "fim": 290.06,
+      "paragrafo": 12,
+      "fonte": "jly7yoocwjy_486_501",
+      "entrada": 10.586,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 14.326
+    },
+    {
+      "id": "v084",
+      "tipo": "clipe",
+      "inicio": 290.06,
+      "fim": 293.12,
+      "paragrafo": 12,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 18.47,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 21.53
+    },
+    {
+      "id": "v085",
+      "tipo": "clipe",
+      "inicio": 293.12,
+      "fim": 296.84,
+      "paragrafo": 13,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 16.224,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 19.944
+    },
+    {
+      "id": "v086",
+      "tipo": "clipe",
+      "inicio": 296.84,
+      "fim": 299.1,
+      "paragrafo": 13,
+      "fonte": "jly7yoocwjy_186_210",
+      "entrada": 19.87,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 22.13
+    },
+    {
+      "id": "v087",
+      "tipo": "clipe",
+      "inicio": 299.1,
+      "fim": 303.52,
+      "paragrafo": 13,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 8.922,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 13.342
+    },
+    {
+      "id": "v088",
+      "tipo": "clipe",
+      "inicio": 303.52,
+      "fim": 306.54,
+      "paragrafo": 13,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 24.204,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 27.224
+    },
+    {
+      "id": "v089",
+      "tipo": "clipe",
+      "inicio": 306.54,
+      "fim": 310.46,
+      "paragrafo": 13,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 14.104,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 18.024
+    },
+    {
+      "id": "v090",
+      "tipo": "clipe",
+      "inicio": 310.46,
+      "fim": 315.08,
+      "paragrafo": 13,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 19.68,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 24.3
+    },
+    {
+      "id": "v091",
+      "tipo": "clipe",
+      "inicio": 315.08,
+      "fim": 318.76,
+      "paragrafo": 14,
+      "fonte": "jly7yoocwjy_486_501",
+      "entrada": 0.651,
+      "selecao": "clip",
+      "busca": "robot dinosaur breathing fire",
+      "confianca": 0.3409,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 48.426,
+          "score": 0.3157
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 53.493,
+          "score": 0.3129
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 5.91,
+          "score": 0.3116
+        }
+      ],
+      "saida": 4.331
+    },
+    {
+      "id": "v092",
+      "tipo": "clipe",
+      "inicio": 318.76,
+      "fim": 321.5,
+      "paragrafo": 14,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 48.896,
+      "selecao": "clip",
+      "busca": "robot dinosaur breathing fire",
+      "confianca": 0.3157,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 53.963,
+          "score": 0.3129
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 6.38,
+          "score": 0.3116
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 26.546,
+          "score": 0.3095
+        }
+      ],
+      "saida": 51.636
+    },
+    {
+      "id": "v093",
+      "tipo": "clipe",
+      "inicio": 321.5,
+      "fim": 325.92,
+      "paragrafo": 14,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 53.123,
+      "selecao": "clip",
+      "busca": "robot dinosaur breathing fire",
+      "confianca": 0.3129,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 5.54,
+          "score": 0.3116
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 25.706,
+          "score": 0.3095
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 0.373,
+          "score": 0.3056
+        }
+      ],
+      "saida": 57.543
+    },
+    {
+      "id": "v094",
+      "tipo": "clipe",
+      "inicio": 325.92,
+      "fim": 329.04,
+      "paragrafo": 14,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 6.19,
+      "selecao": "clip",
+      "busca": "robot dinosaur breathing fire",
+      "confianca": 0.3116,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 26.356,
+          "score": 0.3095
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 1.023,
+          "score": 0.3056
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 58.84,
+          "score": 0.3011
+        }
+      ],
+      "saida": 9.31
+    },
+    {
+      "id": "v095",
+      "tipo": "clipe",
+      "inicio": 329.04,
+      "fim": 332.92,
+      "paragrafo": 14,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 25.977,
+      "selecao": "clip",
+      "busca": "robot dinosaur breathing fire",
+      "confianca": 0.3095,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 0.644,
+          "score": 0.3056
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 58.46,
+          "score": 0.3011
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 37.829,
+          "score": 0.3007
+        }
+      ],
+      "saida": 29.857
+    },
+    {
+      "id": "v096",
+      "tipo": "clipe",
+      "inicio": 332.92,
+      "fim": 336.18,
+      "paragrafo": 14,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 0.954,
+      "selecao": "clip",
+      "busca": "robot dinosaur breathing fire",
+      "confianca": 0.3056,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 58.77,
+          "score": 0.3011
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 38.139,
+          "score": 0.3007
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 63.837,
+          "score": 0.2923
+        }
+      ],
+      "saida": 4.214
+    },
+    {
+      "id": "v097",
+      "tipo": "clipe",
+      "inicio": 336.18,
+      "fim": 339.4,
+      "paragrafo": 15,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 58.79,
+      "selecao": "clip",
+      "busca": "robot dinosaur lifting a red car with its jaws",
+      "confianca": 0.3267,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 63.857,
+          "score": 0.3246
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 38.16,
+          "score": 0.3168
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 35.533,
+          "score": 0.3153
+        }
+      ],
+      "saida": 62.01
+    },
+    {
+      "id": "v098",
+      "tipo": "clipe",
+      "inicio": 339.4,
+      "fim": 341.96,
+      "paragrafo": 15,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 64.186,
+      "selecao": "clip",
+      "busca": "robot dinosaur lifting a red car with its jaws",
+      "confianca": 0.3246,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 38.489,
+          "score": 0.3168
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 35.863,
+          "score": 0.3153
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 20.667,
+          "score": 0.3098
+        }
+      ],
+      "saida": 66.746
+    },
+    {
+      "id": "v099",
+      "tipo": "clipe",
+      "inicio": 341.96,
+      "fim": 346.68,
+      "paragrafo": 15,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 37.409,
+      "selecao": "clip",
+      "busca": "robot dinosaur lifting a red car with its jaws",
+      "confianca": 0.3168,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 34.783,
+          "score": 0.3153
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 20.667,
+          "score": 0.3098
+        },
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 0.64,
+          "score": 0.2929
+        }
+      ],
+      "saida": 42.129
+    },
+    {
+      "id": "v100",
+      "tipo": "clipe",
+      "inicio": 346.68,
+      "fim": 349.5,
+      "paragrafo": 15,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 35.733,
+      "selecao": "clip",
+      "busca": "robot dinosaur lifting a red car with its jaws",
+      "confianca": 0.3153,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 20.667,
+          "score": 0.3098
+        },
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 1.59,
+          "score": 0.2929
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 1.447,
+          "score": 0.2913
+        }
+      ],
+      "saida": 38.553
+    },
+    {
+      "id": "v101",
+      "tipo": "clipe",
+      "inicio": 349.5,
+      "fim": 353.14,
+      "paragrafo": 15,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 20.667,
+      "selecao": "clip",
+      "busca": "robot dinosaur lifting a red car with its jaws",
+      "confianca": 0.3098,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 1.18,
+          "score": 0.2929
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 1.037,
+          "score": 0.2913
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 32.023,
+          "score": 0.2892
+        }
+      ],
+      "saida": 24.307
+    },
+    {
+      "id": "v102",
+      "tipo": "clipe",
+      "inicio": 353.14,
+      "fim": 355.02,
+      "paragrafo": 15,
+      "fonte": "jly7yoocwjy_186_210",
+      "entrada": 2.06,
+      "selecao": "clip",
+      "busca": "robot dinosaur lifting a red car with its jaws",
+      "confianca": 0.2929,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 1.917,
+          "score": 0.2913
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 32.903,
+          "score": 0.2892
+        },
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 8.06,
+          "score": 0.2808
+        }
+      ],
+      "saida": 3.94
+    },
+    {
+      "id": "v103",
+      "tipo": "clipe",
+      "inicio": 355.02,
+      "fim": 358.26,
+      "paragrafo": 16,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 32.223,
+      "selecao": "clip",
+      "busca": "robot dinosaur tearing a car apart",
+      "confianca": 0.293,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 43.613,
+          "score": 0.2902
+        },
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 1.237,
+          "score": 0.2877
+        },
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 7.38,
+          "score": 0.2769
+        }
+      ],
+      "saida": 35.463
+    },
+    {
+      "id": "v104",
+      "tipo": "clipe",
+      "inicio": 358.26,
+      "fim": 360.8,
+      "paragrafo": 16,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 43.963,
+      "selecao": "clip",
+      "busca": "robot dinosaur tearing a car apart",
+      "confianca": 0.2902,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_0_40",
+          "entrada": 1.587,
+          "score": 0.2877
+        },
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 7.73,
+          "score": 0.2769
+        }
+      ],
+      "saida": 46.503
+    },
+    {
+      "id": "v105",
+      "tipo": "clipe",
+      "inicio": 360.8,
+      "fim": 365.52,
+      "paragrafo": 16,
+      "fonte": "jly7yoocwjy_0_40",
+      "entrada": 0.497,
+      "selecao": "clip",
+      "busca": "robot dinosaur tearing a car apart",
+      "confianca": 0.2877,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_186_210",
+          "entrada": 6.64,
+          "score": 0.2769
+        }
+      ],
+      "saida": 5.217
+    },
+    {
+      "id": "v106",
+      "tipo": "clipe",
+      "inicio": 365.52,
+      "fim": 368.76,
+      "paragrafo": 16,
+      "fonte": "jly7yoocwjy_186_210",
+      "entrada": 7.38,
+      "selecao": "clip",
+      "busca": "robot dinosaur tearing a car apart",
+      "confianca": 0.2769,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 10.62
+    },
+    {
+      "id": "v107",
+      "tipo": "clipe",
+      "inicio": 368.76,
+      "fim": 371.02,
+      "paragrafo": 16,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "robot dinosaur tearing a car apart",
+      "confianca": 0.3521,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 2.26
+    },
+    {
+      "id": "v108",
+      "tipo": "clipe",
+      "inicio": 371.02,
+      "fim": 374.54,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 8.922,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3542,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 0.0,
+          "score": 0.3503
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 4.745,
+          "score": 0.3496
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 0.0,
+          "score": 0.3469
+        }
+      ],
+      "saida": 12.442
+    },
+    {
+      "id": "v109",
+      "tipo": "clipe",
+      "inicio": 374.54,
+      "fim": 376.94,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3503,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 4.745,
+          "score": 0.3496
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 0.0,
+          "score": 0.3469
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 19.027,
+          "score": 0.3464
+        }
+      ],
+      "saida": 2.4
+    },
+    {
+      "id": "v110",
+      "tipo": "clipe",
+      "inicio": 376.94,
+      "fim": 381.32,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 4.745,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3496,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 0.0,
+          "score": 0.3469
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 19.027,
+          "score": 0.3464
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 5.167,
+          "score": 0.3414
+        }
+      ],
+      "saida": 9.125
+    },
+    {
+      "id": "v111",
+      "tipo": "clipe",
+      "inicio": 381.32,
+      "fim": 384.38,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3469,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 19.027,
+          "score": 0.3464
+        },
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 5.167,
+          "score": 0.3414
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 0.567,
+          "score": 0.3319
+        }
+      ],
+      "saida": 3.06
+    },
+    {
+      "id": "v112",
+      "tipo": "clipe",
+      "inicio": 384.38,
+      "fim": 388.52,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 19.027,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3464,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_142_165",
+          "entrada": 5.167,
+          "score": 0.3414
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 0.567,
+          "score": 0.3319
+        },
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 6.0,
+          "score": 0.3298
+        }
+      ],
+      "saida": 23.167
+    },
+    {
+      "id": "v113",
+      "tipo": "clipe",
+      "inicio": 388.52,
+      "fim": 391.94,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_142_165",
+      "entrada": 5.167,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3414,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 0.567,
+          "score": 0.3319
+        },
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 6.0,
+          "score": 0.3298
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 52.8,
+          "score": 0.3282
+        }
+      ],
+      "saida": 8.587
+    },
+    {
+      "id": "v114",
+      "tipo": "clipe",
+      "inicio": 391.94,
+      "fim": 394.54,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_352_420",
+      "entrada": 0.567,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3319,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_251_275",
+          "entrada": 6.0,
+          "score": 0.3298
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 52.8,
+          "score": 0.3282
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 13.1,
+          "score": 0.3281
+        }
+      ],
+      "saida": 3.167
+    },
+    {
+      "id": "v115",
+      "tipo": "clipe",
+      "inicio": 394.54,
+      "fim": 398.92,
+      "paragrafo": 17,
+      "fonte": "jly7yoocwjy_251_275",
+      "entrada": 6.0,
+      "selecao": "clip",
+      "busca": "robot dinosaur standing over a destroyed car",
+      "confianca": 0.3298,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 52.8,
+          "score": 0.3282
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 13.1,
+          "score": 0.3281
+        },
+        {
+          "fonte": "jly7yoocwjy_352_420",
+          "entrada": 47.733,
+          "score": 0.3268
+        }
+      ],
+      "saida": 10.38
+    },
+    {
+      "id": "m004",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 398.92,
+      "fim": 402.12,
+      "paragrafo": 18,
+      "props": {
+        "principal": "Maximum Destruction",
+        "sobrescrito": "2º lugar · 52,1 milhões de views"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 34.547
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v116",
+      "tipo": "clipe",
+      "inicio": 402.12,
+      "fim": 405.18,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_172_220",
+      "entrada": 38.777,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 41.837
+    },
+    {
+      "id": "v117",
+      "tipo": "clipe",
+      "inicio": 405.18,
+      "fim": 407.84,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 40.379,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 43.039
+    },
+    {
+      "id": "v118",
+      "tipo": "clipe",
+      "inicio": 407.84,
+      "fim": 412.32,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 45.029,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 49.509
+    },
+    {
+      "id": "v119",
+      "tipo": "clipe",
+      "inicio": 412.32,
+      "fim": 415.38,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_0_36",
+      "entrada": 1.041,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.101
+    },
+    {
+      "id": "v120",
+      "tipo": "clipe",
+      "inicio": 415.38,
+      "fim": 419.56,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_140_164",
+      "entrada": 0.312,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.492
+    },
+    {
+      "id": "v121",
+      "tipo": "clipe",
+      "inicio": 419.56,
+      "fim": 422.92,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_172_220",
+      "entrada": 1.036,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.396
+    },
+    {
+      "id": "v122",
+      "tipo": "clipe",
+      "inicio": 422.92,
+      "fim": 426.2,
+      "paragrafo": 18,
+      "fonte": "yhzf6v6vles_224_247",
+      "entrada": 1.242,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.522
+    },
+    {
+      "id": "v123",
+      "tipo": "clipe",
+      "inicio": 426.2,
+      "fim": 429.6,
+      "paragrafo": 19,
+      "fonte": "yhzf6v6vles_224_247",
+      "entrada": 6.946,
+      "selecao": "clip",
+      "busca": "truck rolling over in the mud",
+      "confianca": 0.3431,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 6.015,
+          "score": 0.3345
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 6.641,
+          "score": 0.334
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 21.444,
+          "score": 0.3326
+        }
+      ],
+      "saida": 10.346
+    },
+    {
+      "id": "v124",
+      "tipo": "clipe",
+      "inicio": 429.6,
+      "fim": 432.16,
+      "paragrafo": 19,
+      "fonte": "yhzf6v6vles_0_36",
+      "entrada": 6.435,
+      "selecao": "clip",
+      "busca": "truck rolling over in the mud",
+      "confianca": 0.3345,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 7.061,
+          "score": 0.334
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 21.864,
+          "score": 0.3326
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 29.306,
+          "score": 0.3261
+        }
+      ],
+      "saida": 8.995
+    },
+    {
+      "id": "v125",
+      "tipo": "clipe",
+      "inicio": 432.16,
+      "fim": 436.58,
+      "paragrafo": 19,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 6.132,
+      "selecao": "clip",
+      "busca": "truck rolling over in the mud",
+      "confianca": 0.334,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 20.935,
+          "score": 0.3326
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 28.377,
+          "score": 0.3261
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 14.607,
+          "score": 0.3249
+        }
+      ],
+      "saida": 10.552
+    },
+    {
+      "id": "v126",
+      "tipo": "clipe",
+      "inicio": 436.58,
+      "fim": 439.4,
+      "paragrafo": 19,
+      "fonte": "yhzf6v6vles_0_36",
+      "entrada": 21.735,
+      "selecao": "clip",
+      "busca": "truck rolling over in the mud",
+      "confianca": 0.3326,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 29.177,
+          "score": 0.3261
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 15.407,
+          "score": 0.3249
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.606,
+          "score": 0.3227
+        }
+      ],
+      "saida": 24.555
+    },
+    {
+      "id": "v127",
+      "tipo": "clipe",
+      "inicio": 439.4,
+      "fim": 441.68,
+      "paragrafo": 19,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 29.446,
+      "selecao": "clip",
+      "busca": "truck rolling over in the mud",
+      "confianca": 0.3261,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 15.676,
+          "score": 0.3249
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.876,
+          "score": 0.3227
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 23.309,
+          "score": 0.3224
+        }
+      ],
+      "saida": 31.726
+    },
+    {
+      "id": "v128",
+      "tipo": "clipe",
+      "inicio": 441.68,
+      "fim": 445.12,
+      "paragrafo": 20,
+      "fonte": "yhzf6v6vles_172_220",
+      "entrada": 28.163,
+      "selecao": "clip",
+      "busca": "red jeep flipping over in a dirt trench",
+      "confianca": 0.3293,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 1.061,
+          "score": 0.327
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 11.139,
+          "score": 0.322
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 33.448,
+          "score": 0.3219
+        }
+      ],
+      "saida": 31.603
+    },
+    {
+      "id": "v129",
+      "tipo": "clipe",
+      "inicio": 445.12,
+      "fim": 447.86,
+      "paragrafo": 20,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 1.41,
+      "selecao": "clip",
+      "busca": "red jeep flipping over in a dirt trench",
+      "confianca": 0.327,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 11.488,
+          "score": 0.322
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 33.798,
+          "score": 0.3219
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 5.837,
+          "score": 0.3205
+        }
+      ],
+      "saida": 4.15
+    },
+    {
+      "id": "v130",
+      "tipo": "clipe",
+      "inicio": 447.86,
+      "fim": 452.28,
+      "paragrafo": 20,
+      "fonte": "yhzf6v6vles_0_36",
+      "entrada": 10.649,
+      "selecao": "clip",
+      "busca": "red jeep flipping over in a dirt trench",
+      "confianca": 0.322,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 32.959,
+          "score": 0.3219
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 4.998,
+          "score": 0.3205
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 15.792,
+          "score": 0.3185
+        }
+      ],
+      "saida": 15.069
+    },
+    {
+      "id": "v131",
+      "tipo": "clipe",
+      "inicio": 452.28,
+      "fim": 455.46,
+      "paragrafo": 20,
+      "fonte": "yhzf6v6vles_172_220",
+      "entrada": 33.578,
+      "selecao": "clip",
+      "busca": "red jeep flipping over in a dirt trench",
+      "confianca": 0.3219,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 5.617,
+          "score": 0.3205
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 16.411,
+          "score": 0.3185
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.426,
+          "score": 0.3095
+        }
+      ],
+      "saida": 36.758
+    },
+    {
+      "id": "v132",
+      "tipo": "clipe",
+      "inicio": 455.46,
+      "fim": 459.44,
+      "paragrafo": 20,
+      "fonte": "yhzf6v6vles_140_164",
+      "entrada": 5.217,
+      "selecao": "clip",
+      "busca": "red jeep flipping over in a dirt trench",
+      "confianca": 0.3205,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 16.011,
+          "score": 0.3185
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.026,
+          "score": 0.3095
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 11.592,
+          "score": 0.3073
+        }
+      ],
+      "saida": 9.197
+    },
+    {
+      "id": "v133",
+      "tipo": "clipe",
+      "inicio": 459.44,
+      "fim": 463.96,
+      "paragrafo": 20,
+      "fonte": "yhzf6v6vles_0_36",
+      "entrada": 15.742,
+      "selecao": "clip",
+      "busca": "red jeep flipping over in a dirt trench",
+      "confianca": 0.3185,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 16.756,
+          "score": 0.3095
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 11.323,
+          "score": 0.3073
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 17.204,
+          "score": 0.3065
+        }
+      ],
+      "saida": 20.262
+    },
+    {
+      "id": "v134",
+      "tipo": "clipe",
+      "inicio": 463.96,
+      "fim": 467.36,
+      "paragrafo": 21,
+      "fonte": "yhzf6v6vles_140_164",
+      "entrada": 10.312,
+      "selecao": "clip",
+      "busca": "lifted truck jumping high over a dirt hill",
+      "confianca": 0.3396,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 12.202,
+          "score": 0.3367
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 15.116,
+          "score": 0.3271
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 11.882,
+          "score": 0.3269
+        }
+      ],
+      "saida": 13.712
+    },
+    {
+      "id": "v135",
+      "tipo": "clipe",
+      "inicio": 467.36,
+      "fim": 470.06,
+      "paragrafo": 21,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 12.553,
+      "selecao": "clip",
+      "busca": "lifted truck jumping high over a dirt hill",
+      "confianca": 0.3367,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 15.467,
+          "score": 0.3271
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 12.233,
+          "score": 0.3269
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 20.272,
+          "score": 0.3265
+        }
+      ],
+      "saida": 15.253
+    },
+    {
+      "id": "v136",
+      "tipo": "clipe",
+      "inicio": 470.06,
+      "fim": 474.48,
+      "paragrafo": 21,
+      "fonte": "yhzf6v6vles_140_164",
+      "entrada": 14.606,
+      "selecao": "clip",
+      "busca": "lifted truck jumping high over a dirt hill",
+      "confianca": 0.3271,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 11.372,
+          "score": 0.3269
+        },
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 19.411,
+          "score": 0.3265
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 16.806,
+          "score": 0.3183
+        }
+      ],
+      "saida": 19.026
+    },
+    {
+      "id": "v137",
+      "tipo": "clipe",
+      "inicio": 474.48,
+      "fim": 477.82,
+      "paragrafo": 21,
+      "fonte": "yhzf6v6vles_172_220",
+      "entrada": 11.913,
+      "selecao": "clip",
+      "busca": "lifted truck jumping high over a dirt hill",
+      "confianca": 0.3269,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_140_164",
+          "entrada": 19.952,
+          "score": 0.3265
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.346,
+          "score": 0.3183
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 17.794,
+          "score": 0.3125
+        }
+      ],
+      "saida": 15.253
+    },
+    {
+      "id": "v138",
+      "tipo": "clipe",
+      "inicio": 477.82,
+      "fim": 482.28,
+      "paragrafo": 21,
+      "fonte": "yhzf6v6vles_140_164",
+      "entrada": 19.392,
+      "selecao": "clip",
+      "busca": "lifted truck jumping high over a dirt hill",
+      "confianca": 0.3265,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 16.786,
+          "score": 0.3183
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 17.234,
+          "score": 0.3125
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 22.795,
+          "score": 0.3073
+        }
+      ],
+      "saida": 23.852
+    },
+    {
+      "id": "m005",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 482.28,
+      "fim": 485.48,
+      "paragrafo": 22,
+      "props": {
+        "principal": "Monster Mutt Dalmatian",
+        "sobrescrito": "1º lugar · 59,3 milhões de views"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 19.638
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v139",
+      "tipo": "clipe",
+      "inicio": 485.48,
+      "fim": 488.7,
+      "paragrafo": 22,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 27.036,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 30.256
+    },
+    {
+      "id": "v140",
+      "tipo": "clipe",
+      "inicio": 488.7,
+      "fim": 491.42,
+      "paragrafo": 22,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 33.959,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 36.679
+    },
+    {
+      "id": "v141",
+      "tipo": "clipe",
+      "inicio": 491.42,
+      "fim": 495.98,
+      "paragrafo": 22,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 41.881,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 46.441
+    },
+    {
+      "id": "v142",
+      "tipo": "clipe",
+      "inicio": 495.98,
+      "fim": 499.34,
+      "paragrafo": 22,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 47.261,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 50.621
+    },
+    {
+      "id": "v143",
+      "tipo": "clipe",
+      "inicio": 499.34,
+      "fim": 502.8,
+      "paragrafo": 22,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 51.731,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 55.191
+    },
+    {
+      "id": "v144",
+      "tipo": "clipe",
+      "inicio": 502.8,
+      "fim": 506.14,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 79.465,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.3055,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 73.568,
+          "score": 0.3037
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 38.154,
+          "score": 0.2946
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 0.866,
+          "score": 0.2908
+        }
+      ],
+      "saida": 82.805
+    },
+    {
+      "id": "v145",
+      "tipo": "clipe",
+      "inicio": 506.14,
+      "fim": 508.96,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 73.828,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.3037,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 38.414,
+          "score": 0.2946
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 1.126,
+          "score": 0.2908
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 67.93,
+          "score": 0.2895
+        }
+      ],
+      "saida": 76.648
+    },
+    {
+      "id": "v146",
+      "tipo": "clipe",
+      "inicio": 508.96,
+      "fim": 513.18,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 38.005,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.2946,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 0.426,
+          "score": 0.2908
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 67.231,
+          "score": 0.2895
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 9.643,
+          "score": 0.2559
+        }
+      ],
+      "saida": 42.225
+    },
+    {
+      "id": "v147",
+      "tipo": "clipe",
+      "inicio": 513.18,
+      "fim": 516.16,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 1.046,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.2908,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 67.85,
+          "score": 0.2895
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 9.871,
+          "score": 0.2559
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 5.867,
+          "score": 0.212
+        }
+      ],
+      "saida": 4.026
+    },
+    {
+      "id": "v148",
+      "tipo": "clipe",
+      "inicio": 516.16,
+      "fim": 520.1,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 67.37,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.2895,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 9.643,
+          "score": 0.2559
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 5.387,
+          "score": 0.212
+        }
+      ],
+      "saida": 71.31
+    },
+    {
+      "id": "v149",
+      "tipo": "clipe",
+      "inicio": 520.1,
+      "fim": 523.64,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 9.643,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.2559,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 5.588,
+          "score": 0.212
+        }
+      ],
+      "saida": 13.183
+    },
+    {
+      "id": "v150",
+      "tipo": "clipe",
+      "inicio": 523.64,
+      "fim": 526.04,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 6.158,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.212,
+      "revisar": true,
+      "motivo": "score CLIP 0.212 abaixo do limiar 0.24: candidato para revisão",
+      "candidatos": [],
+      "saida": 8.558
+    },
+    {
+      "id": "v151",
+      "tipo": "clipe",
+      "inicio": 526.04,
+      "fim": 529.52,
+      "paragrafo": 23,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 55.722,
+      "selecao": "clip",
+      "busca": "white monster truck with black spots",
+      "confianca": 0.1867,
+      "revisar": true,
+      "motivo": "score CLIP 0.1867 abaixo do limiar 0.24: candidato para revisão",
+      "candidatos": [],
+      "saida": 59.202
+    },
+    {
+      "id": "v152",
+      "tipo": "clipe",
+      "inicio": 529.52,
+      "fim": 533.06,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 60.494,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.373,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 66.392,
+          "score": 0.3525
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 78.186,
+          "score": 0.3463
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 41.642,
+          "score": 0.3381
+        }
+      ],
+      "saida": 64.034
+    },
+    {
+      "id": "v153",
+      "tipo": "clipe",
+      "inicio": 533.06,
+      "fim": 535.46,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 66.392,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.3525,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 78.186,
+          "score": 0.3463
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 41.642,
+          "score": 0.3381
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 13.08,
+          "score": 0.3362
+        }
+      ],
+      "saida": 68.792
+    },
+    {
+      "id": "v154",
+      "tipo": "clipe",
+      "inicio": 535.46,
+      "fim": 539.68,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 78.186,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.3463,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 41.642,
+          "score": 0.3381
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 13.08,
+          "score": 0.3362
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 32.633,
+          "score": 0.3358
+        }
+      ],
+      "saida": 82.406
+    },
+    {
+      "id": "v155",
+      "tipo": "clipe",
+      "inicio": 539.68,
+      "fim": 542.74,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 41.642,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.3381,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 13.08,
+          "score": 0.3362
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 32.633,
+          "score": 0.3358
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 17.818,
+          "score": 0.3305
+        }
+      ],
+      "saida": 44.702
+    },
+    {
+      "id": "v156",
+      "tipo": "clipe",
+      "inicio": 542.74,
+      "fim": 546.52,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 13.08,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.3362,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 32.633,
+          "score": 0.3358
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 17.818,
+          "score": 0.3305
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 38.005,
+          "score": 0.3244
+        }
+      ],
+      "saida": 16.86
+    },
+    {
+      "id": "v157",
+      "tipo": "clipe",
+      "inicio": 546.52,
+      "fim": 549.8,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 32.633,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.3358,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 17.818,
+          "score": 0.3305
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 38.005,
+          "score": 0.3244
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 46.68,
+          "score": 0.3237
+        }
+      ],
+      "saida": 35.913
+    },
+    {
+      "id": "v158",
+      "tipo": "clipe",
+      "inicio": 549.8,
+      "fim": 552.18,
+      "paragrafo": 24,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 17.818,
+      "selecao": "clip",
+      "busca": "monster truck jumping high in a stadium",
+      "confianca": 0.3305,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 38.005,
+          "score": 0.3244
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 46.68,
+          "score": 0.3237
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 24.658,
+          "score": 0.3213
+        }
+      ],
+      "saida": 20.198
+    },
+    {
+      "id": "v159",
+      "tipo": "clipe",
+      "inicio": 552.18,
+      "fim": 555.56,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 72.289,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.3349,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 38.005,
+          "score": 0.3302
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 51.201,
+          "score": 0.3271
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 46.68,
+          "score": 0.3257
+        }
+      ],
+      "saida": 75.669
+    },
+    {
+      "id": "v160",
+      "tipo": "clipe",
+      "inicio": 555.56,
+      "fim": 558.06,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 38.005,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.3302,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 51.201,
+          "score": 0.3271
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 46.68,
+          "score": 0.3257
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 9.643,
+          "score": 0.3131
+        }
+      ],
+      "saida": 40.505
+    },
+    {
+      "id": "v161",
+      "tipo": "clipe",
+      "inicio": 558.06,
+      "fim": 562.56,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 51.201,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.3271,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 46.68,
+          "score": 0.3257
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 9.643,
+          "score": 0.3131
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 0.0,
+          "score": 0.3125
+        }
+      ],
+      "saida": 55.701
+    },
+    {
+      "id": "v162",
+      "tipo": "clipe",
+      "inicio": 562.56,
+      "fim": 565.84,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 46.68,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.3257,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 9.643,
+          "score": 0.3131
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 0.0,
+          "score": 0.3125
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 24.658,
+          "score": 0.2973
+        }
+      ],
+      "saida": 49.96
+    },
+    {
+      "id": "v163",
+      "tipo": "clipe",
+      "inicio": 565.84,
+      "fim": 569.8,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 9.643,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.3131,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 0.0,
+          "score": 0.3125
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 24.658,
+          "score": 0.2973
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 5.072,
+          "score": 0.2408
+        }
+      ],
+      "saida": 13.603
+    },
+    {
+      "id": "v164",
+      "tipo": "clipe",
+      "inicio": 569.8,
+      "fim": 573.24,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.3125,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 24.658,
+          "score": 0.2973
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 5.072,
+          "score": 0.2408
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 55.722,
+          "score": 0.1903
+        }
+      ],
+      "saida": 3.44
+    },
+    {
+      "id": "v165",
+      "tipo": "clipe",
+      "inicio": 573.24,
+      "fim": 576.32,
+      "paragrafo": 25,
+      "fonte": "f7esgog_b0e_0_97",
+      "entrada": 24.658,
+      "selecao": "clip",
+      "busca": "monster truck with a bent front tire",
+      "confianca": 0.2973,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 5.072,
+          "score": 0.2408
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 55.722,
+          "score": 0.1903
+        },
+        {
+          "fonte": "f7esgog_b0e_0_97",
+          "entrada": 57.024,
+          "score": 0.1875
+        }
+      ],
+      "saida": 27.738
+    },
+    {
+      "id": "v166",
+      "tipo": "clipe",
+      "inicio": 576.32,
+      "fim": 579.74,
+      "paragrafo": 26,
+      "fonte": "afugaoaahec_1484_1508",
+      "entrada": 16.49,
+      "selecao": "clip",
+      "busca": "monster truck landing a big jump",
+      "confianca": 0.3413,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_2476_2536",
+          "entrada": 13.149,
+          "score": 0.3247
+        },
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 11.29,
+          "score": 0.3244
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 3.59,
+          "score": 0.3241
+        }
+      ],
+      "saida": 19.91
+    },
+    {
+      "id": "v167",
+      "tipo": "clipe",
+      "inicio": 579.74,
+      "fim": 582.28,
+      "paragrafo": 26,
+      "fonte": "afugaoaahec_2476_2536",
+      "entrada": 13.589,
+      "selecao": "clip",
+      "busca": "monster truck landing a big jump",
+      "confianca": 0.3247,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_1484_1508",
+          "entrada": 11.73,
+          "score": 0.3244
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 4.03,
+          "score": 0.3241
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.746,
+          "score": 0.3189
+        }
+      ],
+      "saida": 16.129
+    },
+    {
+      "id": "v168",
+      "tipo": "clipe",
+      "inicio": 582.28,
+      "fim": 586.8,
+      "paragrafo": 26,
+      "fonte": "afugaoaahec_1484_1508",
+      "entrada": 10.74,
+      "selecao": "clip",
+      "busca": "monster truck landing a big jump",
+      "confianca": 0.3244,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 3.04,
+          "score": 0.3241
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 16.756,
+          "score": 0.3189
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 22.765,
+          "score": 0.3168
+        }
+      ],
+      "saida": 15.26
+    },
+    {
+      "id": "v169",
+      "tipo": "clipe",
+      "inicio": 586.8,
+      "fim": 589.78,
+      "paragrafo": 26,
+      "fonte": "afugaoaahec_691_715",
+      "entrada": 3.81,
+      "selecao": "clip",
+      "busca": "monster truck landing a big jump",
+      "confianca": 0.3241,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 17.526,
+          "score": 0.3189
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 23.535,
+          "score": 0.3168
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 17.973,
+          "score": 0.3144
+        }
+      ],
+      "saida": 6.79
+    },
+    {
+      "id": "v170",
+      "tipo": "clipe",
+      "inicio": 589.78,
+      "fim": 595.24,
+      "paragrafo": 26,
+      "fonte": "yhzf6v6vles_172_220",
+      "entrada": 16.299,
+      "selecao": "clip",
+      "busca": "monster truck landing a big jump",
+      "confianca": 0.3189,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 22.295,
+          "score": 0.3168
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 16.733,
+          "score": 0.3144
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 9.317,
+          "score": 0.3117
+        }
+      ],
+      "saida": 21.759
+    },
+    {
+      "id": "v171",
+      "tipo": "clipe",
+      "inicio": 595.24,
+      "fim": 598.74,
+      "paragrafo": 27,
+      "fonte": "yhzf6v6vles_224_247",
+      "entrada": 12.66,
+      "selecao": "clip",
+      "busca": "monster truck crushing cars",
+      "confianca": 0.3323,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 17.713,
+          "score": 0.3169
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 10.088,
+          "score": 0.3159
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 25.833,
+          "score": 0.3118
+        }
+      ],
+      "saida": 16.16
+    },
+    {
+      "id": "v172",
+      "tipo": "clipe",
+      "inicio": 598.74,
+      "fim": 601.29,
+      "paragrafo": 27,
+      "fonte": "yhzf6v6vles_84_134",
+      "entrada": 18.189,
+      "selecao": "clip",
+      "busca": "monster truck crushing cars",
+      "confianca": 0.3169,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 10.563,
+          "score": 0.3159
+        },
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 26.208,
+          "score": 0.3118
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 20.425,
+          "score": 0.3036
+        }
+      ],
+      "saida": 20.739
+    },
+    {
+      "id": "v173",
+      "tipo": "clipe",
+      "inicio": 601.29,
+      "fim": 605.54,
+      "paragrafo": 27,
+      "fonte": "afugaoaahec_691_715",
+      "entrada": 9.713,
+      "selecao": "clip",
+      "busca": "monster truck crushing cars",
+      "confianca": 0.3159,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_330_390",
+          "entrada": 25.833,
+          "score": 0.3118
+        },
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 19.575,
+          "score": 0.3036
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 26.163,
+          "score": 0.2915
+        }
+      ],
+      "saida": 13.963
+    },
+    {
+      "id": "v174",
+      "tipo": "clipe",
+      "inicio": 605.54,
+      "fim": 608.6,
+      "paragrafo": 27,
+      "fonte": "afugaoaahec_330_390",
+      "entrada": 25.953,
+      "selecao": "clip",
+      "busca": "monster truck crushing cars",
+      "confianca": 0.3118,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "afugaoaahec_691_715",
+          "entrada": 20.17,
+          "score": 0.3036
+        },
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 26.758,
+          "score": 0.2915
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 23.495,
+          "score": 0.2882
+        }
+      ],
+      "saida": 29.013
+    },
+    {
+      "id": "v175",
+      "tipo": "clipe",
+      "inicio": 608.6,
+      "fim": 612.72,
+      "paragrafo": 27,
+      "fonte": "afugaoaahec_691_715",
+      "entrada": 19.64,
+      "selecao": "clip",
+      "busca": "monster truck crushing cars",
+      "confianca": 0.3036,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_0_36",
+          "entrada": 26.228,
+          "score": 0.2915
+        },
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 22.965,
+          "score": 0.2882
+        },
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 11.05,
+          "score": 0.2725
+        }
+      ],
+      "saida": 23.76
+    },
+    {
+      "id": "v176",
+      "tipo": "clipe",
+      "inicio": 612.72,
+      "fim": 616.964,
+      "paragrafo": 27,
+      "fonte": "yhzf6v6vles_0_36",
+      "entrada": 26.166,
+      "selecao": "clip",
+      "busca": "monster truck crushing cars",
+      "confianca": 0.2915,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "yhzf6v6vles_84_134",
+          "entrada": 22.903,
+          "score": 0.2882
+        },
+        {
+          "fonte": "5_ff4hpkyn8_0_22",
+          "entrada": 11.05,
+          "score": 0.2725
+        },
+        {
+          "fonte": "yhzf6v6vles_172_220",
+          "entrada": 22.327,
+          "score": 0.2723
+        }
+      ],
+      "saida": 30.41
+    }
+  ],
+  "para_revisar": [
+    "v150",
+    "v151"
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

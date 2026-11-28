@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+motion/node_modules/
+motion/build/
+# caches e mídia gerada por episódio
+episodios/*/trabalho/
+episodios/*/fontes/baixados/
+episodios/*/saida/
+*.tmp
+*.part
+modelos/
+# estúdio de 1 clique
+.env
+referencias/
+acervo/
+acervo_indice/
+trilhas/
+efeitos/
+episodios/*/fontes/px_*
+episodios/*/fontes/pb_*
+imagens_ia_cache/
+painel_entradas/
+studio_dados/
+painel/canal-*
+
+# Estado privado e arquivos gerados localmente
+.claude/
+*.pyc
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+episodios/*/narracao.wav
+episodios/*/fontes/*.mp4
+episodios/*/fontes/imagens/
+episodios/*/musicas/

@@ -1,0 +1,61 @@
+{
+  "ganchos": [],
+  "paragrafos": [
+    {
+      "capitulo": "",
+      "texto": "O farol é uma das construções mais antigas a serviço dos navegantes. Durante séculos, uma luz no alto de uma torre separou a viagem segura do naufrágio.",
+      "busca": "Ancient lighthouse beam of light",
+      "busca_alternativa": "Coastal beacon illumination"
+    },
+    {
+      "capitulo": "Evolução da Luz",
+      "texto": "Os primeiros faróis usavam fogueiras de lenha. Depois vieram as lamparinas a óleo e, por fim, as lâmpadas elétricas, que alcançam dezenas de quilômetros.",
+      "busca": "Oil lamp light projection distance",
+      "busca_alternativa": "Early lighting technology advancement"
+    },
+    {
+      "capitulo": "A Lente e o Ritmo",
+      "texto": "O segredo está na lente. Ela concentra a luz num feixe estreito e forte, e cada farol pisca num ritmo próprio, como uma assinatura.",
+      "busca": "Lens light focusing pattern",
+      "busca_alternativa": "Distinct signal pulse lighthouse"
+    },
+    {
+      "capitulo": "Faróis Atuais",
+      "texto": "Hoje o GPS guia a maioria das embarcações, mas muitos faróis continuam acesos. Se você gostou, inscreva-se no canal.",
+      "busca": "Modern lighthouse beacon operation",
+      "busca_alternativa": "Persistent navigation landmark signal"
+    }
+  ],
+  "titulos": [
+    "Faróis: História da Luz",
+    "A Evolução dos Faróis",
+    "O Segredo da Lente",
+    "Faróis Hoje e Sempre"
+  ],
+  "descricao": "Descubra a fascinante história dos faróis, desde suas origens humildes com fogueiras de lenha até as tecnologias modernas que os mantêm brilhando. Explore como o design inteligente da lente permitiu que esses faróis concentrassem a luz em feixes poderosos, guiando os navegantes através de águas perigosas por séculos. Apesar do advento do GPS, muitos faróis continuam a funcionar, representando um testemunho da engenhosidade humana e da importância da navegação tradicional.  Acompanhe a evolução da iluminação e entenda o papel crucial que os faróis desempenham na segurança marítima.  Este vídeo oferece uma visão geral da história e da tecnologia por trás desses marcos icônicos.",
+  "tags": [
+    "farol",
+    "navegação",
+    "história",
+    "mar",
+    "luz",
+    "engenharia",
+    "GPS",
+    "naufrágio",
+    "lente",
+    "iluminação"
+  ],
+  "thumbnail": {
+    "texto": "*Farol* Luminoso",
+    "busca": "Bright lighthouse beam night"
+  },
+  "_gerado": {
+    "provedor": "ollama",
+    "modelo": "gemma3:4b",
+    "data": "2026-11-28 08:16",
+    "tema": "O farol é uma das construções mais antigas a serviço dos navegantes.",
+    "texto_do_usuario": true,
+    "palavras": 94,
+    "duracao_estimada_min": 0.5
+  }
+}

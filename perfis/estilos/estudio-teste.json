@@ -1,0 +1,90 @@
+{
+  "ritmo": {
+    "planos": 53,
+    "mediana_s": 3.0,
+    "p15_s": 1.27,
+    "p85_s": 7.01,
+    "cortes_por_minuto": 14.8
+  },
+  "paleta": [
+    {
+      "cor": "#5c5662",
+      "peso": 0.258,
+      "h": 136,
+      "s": 34,
+      "v": 98
+    },
+    {
+      "cor": "#8d756d",
+      "peso": 0.2089,
+      "h": 7,
+      "s": 60,
+      "v": 141
+    },
+    {
+      "cor": "#373236",
+      "peso": 0.1795,
+      "h": 150,
+      "s": 19,
+      "v": 54
+    },
+    {
+      "cor": "#c29e95",
+      "peso": 0.1391,
+      "h": 7,
+      "s": 59,
+      "v": 193
+    },
+    {
+      "cor": "#7884c5",
+      "peso": 0.1219,
+      "h": 115,
+      "s": 99,
+      "v": 196
+    },
+    {
+      "cor": "#ded6e1",
+      "peso": 0.0926,
+      "h": 141,
+      "s": 11,
+      "v": 224
+    }
+  ],
+  "saturacao_media": 73.2,
+  "movimento": {
+    "zoom_out": 8,
+    "zoom_in": 5,
+    "deriva": 11,
+    "estatico": 16
+  },
+  "palavras_por_minuto": [
+    184.7
+  ],
+  "duracoes_s": [
+    221
+  ],
+  "por_referencia": [
+    {
+      "id": "jW7NHKzDSj4",
+      "url": "https://www.youtube.com/watch?v=jW7NHKzDSj4",
+      "titulo": "Why Was BIGFOOT Banned From Monster Jam? The Real Story 🤯",
+      "canal": "Motor Facts",
+      "views": 93775,
+      "duracao": 221,
+      "ppm": 184.7,
+      "fonte_ppm": "faster-whisper",
+      "gancho_mediana_s": 1.37,
+      "analisado_ate_s": 220.5,
+      "movimento": {
+        "zoom_out": 8,
+        "zoom_in": 5,
+        "deriva": 11,
+        "estatico": 16
+      },
+      "planos": 53,
+      "capitulos": 0,
+      "saturacao": 73.2,
+      "brilho": 142.8
+    }
+  ]
+}

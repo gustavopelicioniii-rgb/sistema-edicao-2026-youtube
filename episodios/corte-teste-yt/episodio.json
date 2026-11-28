@@ -1,0 +1,15 @@
+{
+  "perfil": "cortes-conversa",
+  "titulo": "corte-teste-yt",
+  "sobrescrever_perfil": {},
+  "sincronizado": {
+    "fonte": "corte",
+    "origem": {
+      "fonte": "yt",
+      "de": 0.0,
+      "ate": 40.0,
+      "url": null,
+      "titulo": null
+    }
+  }
+}

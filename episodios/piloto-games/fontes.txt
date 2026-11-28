@@ -1,0 +1,5 @@
+# Trailers oficiais já presentes no projeto (referenciados, não copiados).
+# Identificação vem de gta6-remotion/assets-manifest.json.
+t1=../../../gta6-remotion/public/assets/trailers/t1.mp4
+t2=../../../gta6-remotion/public/assets/trailers/t2.mp4
+lt=../../../gta6-remotion/public/assets/trailers/lt.mp4

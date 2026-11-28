@@ -1,0 +1,27 @@
+// Roteiro gerado por 'fv roteiro' (ollama/gemma3:4b) em 2026-11-28 08:16.
+// Tema: O farol é uma das construções mais antigas a serviço dos navegantes.
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: pb_1917, pb_22059
+@busca: Ancient lighthouse beam of light
+O farol é uma das construções mais antigas a serviço dos navegantes. Durante séculos, uma luz no alto de uma torre separou a viagem segura do naufrágio.
+
+@titulo: Evolução da Luz ; sobrescrito=Parte 1
+// fv midia
+@fontes: pb_11414, pb_2818
+@busca: Oil lamp light projection distance
+Os primeiros faróis usavam fogueiras de lenha. Depois vieram as lamparinas a óleo e, por fim, as lâmpadas elétricas, que alcançam dezenas de quilômetros.
+
+@titulo: A Lente e o Ritmo ; sobrescrito=Parte 2
+// fv midia
+@fontes: pb_110879, pb_679
+@busca: Lens light focusing pattern
+O segredo está na lente. Ela concentra a luz num feixe estreito e forte, e cada farol pisca num ritmo próprio, como uma assinatura.
+
+@titulo: Faróis Atuais ; sobrescrito=Parte 3
+// fv midia
+@fontes: pb_373058, pb_347987
+@busca: Modern lighthouse beacon operation
+Hoje o GPS guia a maioria das embarcações, mas muitos faróis continuam acesos. Se você gostou, inscreva-se no canal.

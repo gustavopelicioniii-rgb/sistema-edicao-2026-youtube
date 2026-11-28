@@ -1,0 +1,180 @@
+{
+  "_comentario": "Valores padrão herdados por todos os perfis. Um perfil só precisa declarar o que muda.",
+  "idioma": "en",
+  "formato": "horizontal",
+  "fps": 30,
+  "identidade": {
+    "cor_primaria": "#ffffff",
+    "cor_secundaria": "#9a9a9a",
+    "cor_fundo": "#000000",
+    "cor_texto": "#ffffff",
+    "fonte_titulo": "Arial",
+    "fonte_texto": "Arial",
+    "estilo": "sobrio"
+  },
+  "ritmo": {
+    "take_medio_s": 3.5,
+    "take_min_s": 1.5,
+    "take_max_s": 6.0,
+    "variacao": [1.0, 0.8, 1.25, 0.9, 1.1],
+    "alinhar_cortes_a_palavras": true,
+    "transicao": "corte",
+    "transicao_s": 0.0,
+    "respiro_final_s": 0.8,
+    "palavras_por_segundo_sem_narracao": 2.5
+  },
+  "legendas": {
+    "ativas": true,
+    "modo": "bloco",
+    "fonte": "Arial",
+    "tamanho": 54,
+    "negrito": true,
+    "maiusculas": false,
+    "cor": "#ffffff",
+    "cor_destaque": "#ffffff",
+    "contorno": "#000000",
+    "espessura_contorno": 3,
+    "sombra": 1,
+    "fundo_caixa": false,
+    "posicao": "inferior",
+    "margem_vertical": 70,
+    "max_caracteres": 42,
+    "max_linhas": 2
+  },
+  "audio": {
+    "narracao_db": 0,
+    "trilha_db": -20,
+    "ducking": true,
+    "ducking_intensidade": 6,
+    "fade_trilha_s": 1.5,
+    "audio_das_fontes_db": null,
+    "loudness_lufs": -14
+  },
+  "motion": {
+    "comparacao": { "template": "Comparacao", "duracao_padrao_s": 6, "rotulos_padrao": ["A", "B"] },
+    "data": { "template": "CartaoData", "duracao_padrao_s": 3.5 },
+    "titulo": { "template": "CartaoTitulo", "duracao_padrao_s": 3.0 }
+  },
+  "selecao": {
+    "clip_limiar": 0.25,
+    "luminancia_minima": 16,
+    "cena_limiar": 27,
+    "cena_min_s": 0.6,
+    "plano_max_s": 6.0,
+    "ignorar_inicio_s": 0,
+    "ignorar_fim_s": 0
+  },
+  "efeitos": {
+    "_comentario": "movimentos em rodízio por clipe: nenhum | zoom_in | zoom_out | punch | deriva_esq | deriva_dir; velocidade 1.0 = normal; flash_apos_motion = clarão branco no 1º clipe depois de um cartão",
+    "movimentos": [],
+    "velocidade": 1.0,
+    "zoom": 1.12,
+    "flash_apos_motion": false,
+    "flash_s": 0.25
+  },
+  "vertical": {
+    "enquadramento": "fundo_desfocado",
+    "_enquadramentos": "fundo_desfocado | corte_central | rosto_falante (segue o rosto de quem fala)",
+    "rosto": {
+      "amostras_por_s": 10,
+      "limiar_deteccao": 0.7,
+      "rosto_min_largura": 0.06,
+      "janela_s": 0.5,
+      "min_troca_s": 0.8,
+      "margem_troca": 1.35,
+      "min_plano_s": 1.2,
+      "silencio_db_abaixo": 18,
+      "transicao": "corte",
+      "transicao_s": 0.3,
+      "sem_rosto": "fundo_desfocado"
+    }
+  },
+  "whisper": {
+    "modelo": "small",
+    "dispositivo": "auto"
+  },
+  "exportacao": {
+    "crf": 20,
+    "preset": "medium",
+    "audio_kbps": 192
+  },
+  "estudio": {
+    "_comentario": "Usado por fv roteiro/narrar/midia/thumbnail/publicacao/produzir. 'fv canal' preenche nicho, guia, ritmo e cores a partir de vídeos de referência.",
+    "nicho": "",
+    "publico": "",
+    "tom": "narrativo, claro e curioso",
+    "guia": {},
+    "duracao_alvo_min": 8,
+    "palavras_por_minuto": 150,
+    "cartoes_capitulo": true,
+    "shorts": {
+      "_comentario": "Etapa shorts (método yt-shorts): trechos de parágrafos inteiros, 20 a 58 s, ranqueados pela nota do gancho. 0 desliga (a etapa renderiza a versão vertical inteira uma vez).",
+      "quantidade": 2,
+      "min_s": 20,
+      "max_s": 58
+    },
+    "monetizado": true,
+    "trilhas": ["trilhas"],
+    "llm": {
+      "_provedores": "auto (Claude pela API se houver ANTHROPIC_API_KEY; senão o Claude Code instalado, no seu plano; senão Ollama) | claude | claude-code | ollama | manual",
+      "claude_code_modelo": "",
+      "provedor": "ollama",
+      "modelo": "claude-opus-5-5",
+      "esforco": "medium",
+      "ollama_modelo": "gemma3:4b"
+    },
+    "voz": {
+      "_provedores": "piper (local, grátis) | windows (provisória) | elevenlabs (ELEVENLABS_API_KEY + elevenlabs_voz)",
+      "provedor": "piper",
+      "piper_modelo": "",
+      "velocidade": 1.0,
+      "ajustar_ao_ritmo": true,
+      "windows_voz": "Daniel",
+      "elevenlabs_voz": "",
+      "elevenlabs_modelo": "eleven_multilingual_v2",
+      "pausa_frase_s": 0.2,
+      "pausa_paragrafo_s": 0.5
+    },
+    "midia": {
+      "_provedores": "pexels (PEXELS_API_KEY) | pixabay (PIXABAY_API_KEY) | acervo (pastas locais, escolhidas por CLIP) | ia (imagens da Cloudflare Workers AI: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN; por último, só completa o que faltou)",
+      "provedores": ["pexels", "pixabay", "acervo", "ia"],
+      "mistura": {
+        "_comentario": "imagens_pct: 0 a 100 = parte do tempo de tela em imagens (null = automático: vídeo primeiro, IA só completa). origem_imagens: usuario_e_ia | usuario | ia",
+        "imagens_pct": null,
+        "origem_imagens": "usuario_e_ia"
+      },
+      "ia": {
+        "_comentario": "FLUX.1 schnell (Apache 2.0): ~58 neurons por imagem com 4 passos; a cota grátis é de 10.000 neurons/dia (zera 00:00 UTC). 'estilo' vazio = fotográfico documental.",
+        "modelo": "@cf/black-forest-labs/flux-1-schnell",
+        "passos": 4,
+        "estilo": "",
+        "limite_diario_neurons": 9500
+      },
+      "acervo": ["acervo"],
+      "clipes_por_take": 0.5,
+      "min_por_paragrafo": 2,
+      "max_por_paragrafo": 6,
+      "duracao_min_s": 4,
+      "duracao_max_s": 45,
+      "altura_alvo": 1080,
+      "max_mb": 200
+    },
+    "thumbnail": {
+      "_ia": "com chaves da Cloudflare, a última variante usa um fundo gerado por IA (false desliga)",
+      "ia": true,
+      "ia_passos": 6,
+      "variantes": 3,
+      "fonte": "Impact",
+      "maiusculas": true,
+      "cor_texto": "#ffffff",
+      "cor_destaque": "",
+      "contorno": "#000000"
+    },
+    "publicacao": {
+      "_categoria": "27 Educação | 24 Entretenimento | 28 Ciência e tecnologia | 22 Pessoas e blogs",
+      "categoria_youtube": "27",
+      "creditos_midia": true,
+      "rodape": ""
+    }
+  }
+}

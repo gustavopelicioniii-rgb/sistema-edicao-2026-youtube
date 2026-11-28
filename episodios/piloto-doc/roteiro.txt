@@ -1,0 +1,10 @@
+// PILOTO COM MÍDIA DE TESTE: narração TTS (voz Zira do Windows), vídeo e trilha sintéticos.
+// Linhas com @ são diretivas e valem para o parágrafo seguinte. Linhas com // são comentários.
+@titulo: Apollo 11 ; sobrescrito=Test pilot ; duracao=3.5
+On July sixteenth, nineteen sixty-nine, a Saturn Five rocket lifted off from Florida, carrying three astronauts toward the Moon.
+
+@data: July 20, 1969 | The lunar module lands on the Moon ; sobrescrito=Four days later
+Four days later, the lunar module Eagle touched down on the Sea of Tranquility.
+
+@busca: a bright fractal pattern
+Hours later, Neil Armstrong became the first person to walk on the lunar surface.

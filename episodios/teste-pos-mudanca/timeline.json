@@ -1,0 +1,420 @@
+{
+  "versao": 1,
+  "episodio": "teste-pos-mudanca",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 35.29,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 3.02,
+      "paragrafo": 1,
+      "fonte": "pb_22059",
+      "entrada": 5.274,
+      "selecao": "clip",
+      "busca": "Ancient lighthouse beam of light",
+      "confianca": 0.2874,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_22059",
+          "entrada": 0.751,
+          "score": 0.2778
+        },
+        {
+          "fonte": "pb_1917",
+          "entrada": 1.234,
+          "score": 0.273
+        },
+        {
+          "fonte": "pb_1917",
+          "entrada": 6.723,
+          "score": 0.2703
+        }
+      ],
+      "saida": 8.294,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 3.02,
+      "fim": 4.52,
+      "paragrafo": 1,
+      "fonte": "pb_22059",
+      "entrada": 1.511,
+      "selecao": "clip",
+      "busca": "Ancient lighthouse beam of light",
+      "confianca": 0.2778,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_1917",
+          "entrada": 1.995,
+          "score": 0.273
+        },
+        {
+          "fonte": "pb_1917",
+          "entrada": 7.483,
+          "score": 0.2703
+        },
+        {
+          "fonte": "pb_1917",
+          "entrada": 18.46,
+          "score": 0.2483
+        }
+      ],
+      "saida": 3.011,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.52,
+      "fim": 9.658,
+      "paragrafo": 1,
+      "fonte": "pb_1917",
+      "entrada": 0.175,
+      "selecao": "clip",
+      "busca": "Ancient lighthouse beam of light",
+      "confianca": 0.273,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_1917",
+          "entrada": 5.664,
+          "score": 0.2703
+        },
+        {
+          "fonte": "pb_1917",
+          "entrada": 16.642,
+          "score": 0.2483
+        },
+        {
+          "fonte": "pb_1917",
+          "entrada": 11.152,
+          "score": 0.2375
+        }
+      ],
+      "saida": 5.313,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 9.658,
+      "fim": 12.658,
+      "paragrafo": 2,
+      "props": {
+        "principal": "Evolução da Luz",
+        "sobrescrito": "Parte 1"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "pb_2818",
+          "entrada": 15.767
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 12.658,
+      "fim": 15.38,
+      "paragrafo": 2,
+      "fonte": "pb_2818",
+      "entrada": 10.973,
+      "selecao": "clip",
+      "busca": "Oil lamp light projection distance",
+      "confianca": 0.2579,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_2818",
+          "entrada": 1.105,
+          "score": 0.2561
+        },
+        {
+          "fonte": "pb_11414",
+          "entrada": 6.148,
+          "score": 0.2505
+        },
+        {
+          "fonte": "pb_2818",
+          "entrada": 6.039,
+          "score": 0.2464
+        }
+      ],
+      "saida": 13.695,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 15.38,
+      "fim": 17.06,
+      "paragrafo": 2,
+      "fonte": "pb_2818",
+      "entrada": 1.627,
+      "selecao": "clip",
+      "busca": "Oil lamp light projection distance",
+      "confianca": 0.2561,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_11414",
+          "entrada": 6.669,
+          "score": 0.2505
+        },
+        {
+          "fonte": "pb_2818",
+          "entrada": 6.56,
+          "score": 0.2464
+        },
+        {
+          "fonte": "pb_11414",
+          "entrada": 1.663,
+          "score": 0.2195
+        }
+      ],
+      "saida": 3.307,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 17.06,
+      "fim": 18.705,
+      "paragrafo": 2,
+      "fonte": "pb_11414",
+      "entrada": 6.687,
+      "selecao": "clip",
+      "busca": "Oil lamp light projection distance",
+      "confianca": 0.2505,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_2818",
+          "entrada": 6.578,
+          "score": 0.2464
+        },
+        {
+          "fonte": "pb_11414",
+          "entrada": 1.681,
+          "score": 0.2195
+        },
+        {
+          "fonte": "pb_11414",
+          "entrada": 11.693,
+          "score": 0.2184
+        }
+      ],
+      "saida": 8.332,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 18.705,
+      "fim": 21.705,
+      "paragrafo": 3,
+      "props": {
+        "principal": "A Lente e o Ritmo",
+        "sobrescrito": "Parte 2"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "pb_679",
+          "entrada": 1.086
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 21.705,
+      "fim": 24.42,
+      "paragrafo": 3,
+      "fonte": "pb_110879",
+      "entrada": 11.017,
+      "selecao": "clip",
+      "busca": "Lens light focusing pattern",
+      "confianca": 0.2358,
+      "revisar": true,
+      "motivo": "score CLIP 0.2358 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "pb_110879",
+          "entrada": 15.967,
+          "score": 0.2291
+        },
+        {
+          "fonte": "pb_110879",
+          "entrada": 1.117,
+          "score": 0.2263
+        },
+        {
+          "fonte": "pb_110879",
+          "entrada": 6.067,
+          "score": 0.223
+        }
+      ],
+      "saida": 13.732,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 24.42,
+      "fim": 26.65,
+      "paragrafo": 3,
+      "fonte": "pb_110879",
+      "entrada": 16.21,
+      "selecao": "clip",
+      "busca": "Lens light focusing pattern",
+      "confianca": 0.2291,
+      "revisar": true,
+      "motivo": "score CLIP 0.2291 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "pb_110879",
+          "entrada": 1.36,
+          "score": 0.2263
+        },
+        {
+          "fonte": "pb_110879",
+          "entrada": 6.31,
+          "score": 0.223
+        }
+      ],
+      "saida": 18.44,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "m003",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 26.65,
+      "fim": 29.65,
+      "paragrafo": 4,
+      "props": {
+        "principal": "Faróis Atuais",
+        "sobrescrito": "Parte 3"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "pb_347987",
+          "entrada": 6.934
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 29.65,
+      "fim": 32.7,
+      "paragrafo": 4,
+      "fonte": "us_e0daba601d",
+      "entrada": 2.225,
+      "selecao": "clip",
+      "busca": "Modern lighthouse beacon operation",
+      "confianca": 0.296,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_347987",
+          "entrada": 1.286,
+          "score": 0.3234
+        },
+        {
+          "fonte": "pb_373058",
+          "entrada": 6.005,
+          "score": 0.3153
+        },
+        {
+          "fonte": "pb_347987",
+          "entrada": 12.531,
+          "score": 0.304
+        }
+      ],
+      "saida": 5.275,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 32.7,
+      "fim": 35.29,
+      "paragrafo": 4,
+      "fonte": "pb_347987",
+      "entrada": 1.516,
+      "selecao": "clip",
+      "busca": "Modern lighthouse beacon operation",
+      "confianca": 0.3234,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_373058",
+          "entrada": 6.235,
+          "score": 0.3153
+        },
+        {
+          "fonte": "pb_347987",
+          "entrada": 12.761,
+          "score": 0.304
+        },
+        {
+          "fonte": "pb_347987",
+          "entrada": 18.383,
+          "score": 0.2974
+        }
+      ],
+      "saida": 4.106,
+      "movimento": "nenhum"
+    }
+  ],
+  "mistura": {
+    "alvo_imagens_pct": null,
+    "origem_imagens": null,
+    "imagens_pct": 11.6,
+    "imagens_s": 3.05,
+    "clipes_s": 26.29
+  },
+  "para_revisar": [
+    "v007",
+    "v008"
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

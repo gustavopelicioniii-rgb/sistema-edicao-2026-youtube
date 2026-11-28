@@ -1,0 +1,18 @@
+# Versões validadas em 2026-11-18 (Windows 11, Python 3.12.10, CPU sem CUDA)
+# torch/torchvision vêm do índice CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+torchvision==0.29.2
+faster-whisper==1.2.1
+ctranslate2==4.9.0
+scenedetect==0.7.3
+opencv-python==5.1.0.95
+numpy==2.5.4
+pillow
+# estúdio de 1 clique (validados em 2026-11-27)
+anthropic==2.14.0
+piper-tts==1.8.0
+ftfy
+regex
+tqdm
+# CLIP (openai/CLIP) não está no PyPI:
+# pip install git+https://github.com/openai/CLIP.git

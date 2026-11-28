@@ -1,0 +1,128 @@
+// Remodelagem pt-BR de "ASMR Car Restoration! Abandoned Lamborghini Aventador SVJ Roadster Rebuilt from Scrap to New"
+// (Car Restoration POV, 45 min, sem fala). Fontes: título/metadados do vídeo e o que aparece nos quadros.
+// Capítulos (cortes do original): e01 ferro-velho e guincho · e02 chegada e lavagem · e03 limpeza, rodas e motor sujo
+// e04 funilaria e carbono · e05 preparação e primer · e06 pintura · e07 motor V12 · e08 escape, freios e suspensão
+// e09 rodas e bancos · e10 elétrica e faróis · e11 adesivos e acabamento · e12 interior e detalhes · e13 revelação · e14 rodando
+
+@fontes: e01
+@busca: muddy red sports car abandoned in a junkyard
+Isso aqui é uma Lamborghini Aventador SVJ Roadster. E ela foi encontrada assim: largada num ferro-velho, coberta de lama, de folhas e de musgo, no meio de carro queimado e pilha de pneu. Hoje você vai ver ela sair dessa sucata e voltar a andar. Do zero ao novo, etapa por etapa.
+
+@titulo: O resgate ; sobrescrito=Etapa 1 ; duracao=3
+@fontes: e01
+@busca: hand touching a damaged dirty car body panel
+Antes de qualquer coisa, a inspeção. A lateral está amassada, a frente arrancada, e a sujeira já virou uma crosta em cima da pintura. O carro não anda. Então ele sobe na rampa de um caminhão guincho e sai do ferro-velho preso com cinta.
+
+@fontes: e01
+@busca: car loaded on a tow truck trailer
+Repara no tamanho da pancada. Tem peça solta, roda torta e vidro trincado. Mas a carroceria de fibra de carbono ainda está lá. E é isso que faz valer a pena tentar.
+
+@titulo: Desmontagem e lavagem ; sobrescrito=Etapa 2 ; duracao=3
+@fontes: e02
+@busca: mechanic in a workshop working on a dirty red car
+Na oficina, o primeiro passo é desmontar o que está quebrado. Para-choque, peças da lateral e tudo que estiver solto sai do carro. Só depois vem a água.
+
+@fontes: e02
+@busca: pressure washer spraying foam on a car
+Lavadora de alta pressão em cima de meses de lama. E aqui começa a aparecer a cor de verdade dessa Lamborghini: um vermelho bem forte, que estava escondido debaixo da sujeira.
+
+@titulo: Rodas, freios e o motor ; sobrescrito=Etapa 3 ; duracao=3
+@fontes: e03
+@busca: red brake caliper and wheel hub without the wheel
+As rodas saem, e aparecem as pinças de freio vermelhas e a suspensão, tudo coberto de poeira. Cada peça é limpa à mão, com pano e escova.
+
+@fontes: e03
+@busca: dirty engine covers being wiped with a cloth
+E lá atrás está o coração do carro. Um motor V12, com as tampas vermelhas tomadas de terra. Guarda essa imagem, porque daqui a pouco você vai ver como ele ficou.
+
+@titulo: Funilaria e fibra de carbono ; sobrescrito=Etapa 4 ; duracao=3
+@fontes: e04
+@busca: gloved hands applying resin to a carbon fiber part
+Agora vem a parte delicada. As peças de fibra de carbono que racharam recebem resina, camada por camada, até a trama ficar inteira de novo.
+
+@fontes: e04
+@busca: body filler on a red car door being sanded
+Na lataria, massa nos amassados, lixa, e mais massa. O objetivo é deixar a superfície lisa como se nada tivesse acontecido. E as portas tesoura, aquelas que abrem para cima, também passam pelo mesmo processo.
+
+@titulo: Preparação e primer ; sobrescrito=Etapa 5 ; duracao=3
+@fontes: e05
+@busca: masking tape and paper on a red car before painting
+Antes da tinta, tudo o que não vai ser pintado é protegido com fita e papel. Faróis, vidros, borrachas. Um erro aqui e a tinta vai parar onde não deve.
+
+@fontes: e05
+@busca: grey primer on a car hood in a workshop
+Depois, o primer cinza. Ele cobre os reparos e prepara a base para a cor. Por alguns minutos, essa Lamborghini fica completamente cinza.
+
+@titulo: Pintura ; sobrescrito=Etapa 6 ; duracao=3
+@fontes: e06
+@busca: spray gun painting a car glossy red
+E chega o momento mais satisfatório do vídeo. Pistola de pintura, demão por demão, e o vermelho volta a brilhar. Olha o reflexo das luzes da oficina na lataria.
+
+@fontes: e06
+@busca: hand touching glossy freshly painted red car
+Do lado do farol, o contraste fica claro: o que já foi pintado brilha como espelho. É aqui que dá para sentir que o carro está voltando.
+
+@titulo: O motor V12 ; sobrescrito=Etapa 7 ; duracao=3
+@fontes: e07
+@busca: mechanic removing spark plugs from a V12 engine
+Hora de cuidar do motor. Velas e bobinas saem uma por uma, e as tampas do V12 são limpas até o vermelho aparecer de novo.
+
+@comparar: ANTES | DEPOIS ; esquerda=e03@0.5 ; direita=e11@306.3 ; titulo=O motor V12 ; duracao=5.5
+@fontes: e07
+@busca: car radiator removed in a workshop
+Olha essa diferença. Do lado esquerdo, como o motor chegou. Do lado direito, depois da limpeza. O radiador também sai para ser limpo, e as mangueiras são conferidas.
+
+@titulo: Escape, freios e suspensão ; sobrescrito=Etapa 8 ; duracao=3
+@fontes: e08
+@busca: drilled brake disc and red caliper being installed
+Depois vem a parte que ninguém vê, mas que faz o carro andar e parar. As ponteiras do escapamento são polidas, os discos de freio perfurados voltam para o lugar e os amortecedores vermelhos são montados.
+
+@fontes: e08
+@busca: mechanic tightening suspension with a wrench
+Cada parafuso é apertado com a ferramenta certa. Na restauração, pressa é inimiga do resultado.
+
+@titulo: Rodas e bancos ; sobrescrito=Etapa 9 ; duracao=3
+@fontes: e09
+@busca: black alloy wheel being cleaned and mounted
+As rodas pretas voltam limpas e brilhando, e são presas de novo no carro.
+
+@comparar: ANTES | DEPOIS ; esquerda=e09@62.5 ; direita=e10@49.3 ; titulo=O interior ; duracao=5.5
+@fontes: e09, e10
+@busca: black leather seats with red stitching
+E o interior? Chegou com terra no assoalho e nos bancos. Os bancos de couro preto, com costura vermelha, são escovados e limpos até ficarem assim.
+
+@titulo: Elétrica e faróis ; sobrescrito=Etapa 10 ; duracao=3
+@fontes: e10
+@busca: hands plugging electrical connectors and checking fuses
+Na parte elétrica, fusível por fusível, conector por conector. Um multímetro confere a bateria, e o chicote do farol é ligado de novo.
+
+@fontes: e10
+@busca: new headlight installed on a red sports car
+Os faróis entram no lugar, e o carro começa a ganhar a cara que tinha quando saiu da fábrica.
+
+@titulo: Adesivos e acabamento ; sobrescrito=Etapa 11 ; duracao=3
+@fontes: e11
+@busca: applying a black SVJ decal on a red car
+E agora o detalhe que dá nome ao carro. O adesivo SVJ é aplicado na lateral, com calma, sem bolha. O emblema volta para a frente.
+
+@fontes: e11
+@busca: wheel alignment equipment on a car wheel
+As tampas do motor são parafusadas, os fluidos completados e as rodas passam pelo alinhamento. Depois, polimento em toda a lataria.
+
+@fontes: e12
+@busca: microfiber cloth wiping a shiny red car
+Os últimos detalhes. Painel, portas, escapamento. Pano de microfibra em cada canto até não sobrar nenhuma marca.
+
+@titulo: A revelação ; sobrescrito=Etapa 12 ; duracao=3
+@fontes: e13
+@busca: car cover being pulled off a red supercar
+Uma capa por cima, e então ela sai. Essa é a mesma Lamborghini que estava no ferro-velho.
+
+@comparar: ANTES | DEPOIS ; esquerda=e01@14 ; direita=e13@70 ; titulo=Do ferro-velho à estrada ; duracao=6
+@fontes: e14
+@busca: red supercar driving on a road at sunset
+Do lado esquerdo, como ela foi encontrada. Do lado direito, como ela terminou. E ela não ficou só para foto: volta para a estrada, de capota aberta, no pôr do sol.
+
+@fontes: e14
+@busca: taillights of a red supercar at dusk
+E aí, valeu a pena salvar essa Lamborghini? Me conta nos comentários. E se você curte restauração, se inscreve no canal, porque tem muito mais carro saindo da sucata por aqui.

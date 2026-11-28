@@ -1,0 +1,16 @@
+// Piloto games: trecho inicial do roteiro de gta6-guia (texto como entregue), cortado onde termina narracao.wav.
+// Fontes: trailers oficiais t1 (Trailer 1), t2 (Trailer 2), lt (Trailer de lançamento) — ver fontes.txt.
+// Diretivas (@) valem para o parágrafo seguinte. Rótulos da comparação vêm daqui, não do template.
+@busca: police car with flashing lights at night
+Imagina o seu primeiro golpe em GTA Seis. Dá tudo certo. Você despista a polícia, conta o dinheiro e já parte pro próximo trabalho. É aí que eu pararia. Porque ganhar dinheiro nesse jogo é uma coisa. Chegar em casa com ele é outra.
+
+E isso muda mais do que parece. Quando você liga o console pela primeira vez, é fácil pensar que já sabe como jogar.
+
+@comparar: Trailer 1 | Trailer 2 ; esquerda=t1@11.3 ; direita=t2@45 ; titulo=Leonida em dois trailers ; duracao=5.5
+Afinal, você passou anos dirigindo em Los Santos, improvisando em missão e pegando o primeiro carro que aparecia. Só que alguns dos atalhos que funcionavam lá podem virar as piores decisões da sua primeira noite em Leonida.
+
+@busca: a man and a woman standing together
+Então eu montei este guia na ordem em que eu gostaria de receber essas informações. Primeiro, o que deixar pronto antes de abrir o jogo. Depois, quem são Jason e Lucia, pra onde vale olhar quando o mapa abrir e por que o carro, o dinheiro e a polícia não são assuntos separados. E mais pro fim eu volto numa pergunta que parece simples, mas não é: quanto mede o mapa de GTA Seis? Guarda essa pergunta. Tem uma diferença enorme entre ver o mapa e conseguir medir o mapa.
+
+@titulo: Antes de abrir o jogo ; sobrescrito=Capítulo 1 ; duracao=3
+Vamos começar pelo problema que dá pra resolver sem nem entrar em Vice City. Espaço no console.

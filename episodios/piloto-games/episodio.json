@@ -1,0 +1,54 @@
+{
+  "perfil": "games-comparacao",
+  "titulo": "Piloto games (trecho de 78 s do guia GTA 6)",
+  "sobrescrever_perfil": {},
+  "excluir": {
+    "_comentario": "Faixas (s) com cartelas de classificação/logos dos trailers — conferidas na folha de planos",
+    "t1": [
+      [
+        0,
+        2.6
+      ],
+      [
+        39,
+        41
+      ],
+      [
+        79,
+        91
+      ]
+    ],
+    "t2": [
+      [
+        0,
+        1
+      ],
+      [
+        70,
+        77
+      ],
+      [
+        156,
+        167
+      ]
+    ],
+    "lt": [
+      [
+        0,
+        1
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        23,
+        26.5
+      ],
+      [
+        75.5,
+        90
+      ]
+    ]
+  }
+}

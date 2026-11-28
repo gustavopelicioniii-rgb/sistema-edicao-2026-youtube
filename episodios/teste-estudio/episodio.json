@@ -1,0 +1,24 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "teste do estúdio",
+  "sobrescrever_perfil": {
+    "_comentario": "TESTE: sem chaves de API; acervo = clipes do episódio monster-truck-top5, trilha sintética do piloto-doc",
+    "estudio": {
+      "midia": {
+        "provedores": [
+          "acervo"
+        ],
+        "acervo": [
+          "episodios/monster-truck-top5/fontes/baixados"
+        ]
+      },
+      "trilhas": [
+        "episodios/piloto-doc/musicas"
+      ]
+    }
+  },
+  "estudio": {
+    "tema": "Por que os monster trucks fazem tanto sucesso nos Estados Unidos",
+    "duracao_min": 1.5
+  }
+}

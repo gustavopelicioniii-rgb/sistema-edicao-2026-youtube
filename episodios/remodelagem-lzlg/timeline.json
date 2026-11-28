@@ -1,0 +1,3957 @@
+{
+  "versao": 1,
+  "episodio": "remodelagem-lzlg",
+  "perfil": "compilacao-acao",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 340.51,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "audio_fontes": {
+    "volume_db": -9,
+    "ducking": true
+  },
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 2.78,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 14.5,
+      "selecao": "manual",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3607,
+      "revisar": false,
+      "motivo": "trocado manualmente",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 125.604,
+          "score": 0.3491
+        },
+        {
+          "fonte": "e01",
+          "entrada": 144.162,
+          "score": 0.3409
+        },
+        {
+          "fonte": "e01",
+          "entrada": 67.5,
+          "score": 0.3398
+        }
+      ],
+      "saida": 17.28,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 2.78,
+      "fim": 4.78,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 126.15,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3491,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 144.709,
+          "score": 0.3409
+        },
+        {
+          "fonte": "e01",
+          "entrada": 67.5,
+          "score": 0.3398
+        },
+        {
+          "fonte": "e01",
+          "entrada": 116.15,
+          "score": 0.3389
+        }
+      ],
+      "saida": 128.95,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.78,
+      "fim": 8.58,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 143.448,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3409,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 67.5,
+          "score": 0.3398
+        },
+        {
+          "fonte": "e01",
+          "entrada": 115.05,
+          "score": 0.3389
+        },
+        {
+          "fonte": "e01",
+          "entrada": 90.383,
+          "score": 0.3385
+        }
+      ],
+      "saida": 148.768,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 8.58,
+      "fim": 10.9,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 67.5,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3398,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 115.926,
+          "score": 0.3389
+        },
+        {
+          "fonte": "e01",
+          "entrada": 90.468,
+          "score": 0.3385
+        },
+        {
+          "fonte": "e01",
+          "entrada": 120.926,
+          "score": 0.3307
+        }
+      ],
+      "saida": 70.748,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 10.9,
+      "fim": 14.02,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 115.366,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3389,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 90.383,
+          "score": 0.3385
+        },
+        {
+          "fonte": "e01",
+          "entrada": 120.366,
+          "score": 0.3307
+        },
+        {
+          "fonte": "e01",
+          "entrada": 170.05,
+          "score": 0.3292
+        }
+      ],
+      "saida": 119.734,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 14.02,
+      "fim": 15.74,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 90.887,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3385,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 121.346,
+          "score": 0.3307
+        },
+        {
+          "fonte": "e01",
+          "entrada": 170.613,
+          "score": 0.3292
+        },
+        {
+          "fonte": "e01",
+          "entrada": 11.346,
+          "score": 0.3255
+        }
+      ],
+      "saida": 93.295,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 15.74,
+      "fim": 18.62,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 120.534,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3307,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 170.05,
+          "score": 0.3292
+        },
+        {
+          "fonte": "e01",
+          "entrada": 10.534,
+          "score": 0.3255
+        },
+        {
+          "fonte": "e01",
+          "entrada": 30.534,
+          "score": 0.3208
+        }
+      ],
+      "saida": 124.566,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 18.62,
+      "fim": 20.38,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 170.585,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3292,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 11.318,
+          "score": 0.3255
+        },
+        {
+          "fonte": "e01",
+          "entrada": 31.318,
+          "score": 0.3208
+        },
+        {
+          "fonte": "e01",
+          "entrada": 131.293,
+          "score": 0.3201
+        }
+      ],
+      "saida": 173.049,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 20.38,
+      "fim": 22.12,
+      "paragrafo": 1,
+      "fonte": "e01",
+      "entrada": 11.332,
+      "selecao": "clip",
+      "busca": "muddy red sports car abandoned in a junkyard",
+      "confianca": 0.3255,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 31.332,
+          "score": 0.3208
+        },
+        {
+          "fonte": "e01",
+          "entrada": 131.307,
+          "score": 0.3201
+        },
+        {
+          "fonte": "e01",
+          "entrada": 186.332,
+          "score": 0.3196
+        }
+      ],
+      "saida": 13.768,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 22.12,
+      "fim": 25.12,
+      "paragrafo": 2,
+      "props": {
+        "principal": "O resgate",
+        "sobrescrito": "Etapa 1"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e01",
+          "entrada": 36.05
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 25.12,
+      "fim": 27.96,
+      "paragrafo": 2,
+      "fonte": "e01",
+      "entrada": 110.562,
+      "selecao": "clip",
+      "busca": "hand touching a damaged dirty car body panel",
+      "confianca": 0.347,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 55.562,
+          "score": 0.3193
+        },
+        {
+          "fonte": "e01",
+          "entrada": 75.662,
+          "score": 0.3143
+        },
+        {
+          "fonte": "e01",
+          "entrada": 140.05,
+          "score": 0.3122
+        }
+      ],
+      "saida": 114.538,
+      "movimento": "zoom_out",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 27.96,
+      "fim": 29.84,
+      "paragrafo": 2,
+      "fonte": "e01",
+      "entrada": 56.234,
+      "selecao": "clip",
+      "busca": "hand touching a damaged dirty car body panel",
+      "confianca": 0.3193,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 76.334,
+          "score": 0.3143
+        },
+        {
+          "fonte": "e01",
+          "entrada": 140.05,
+          "score": 0.3122
+        },
+        {
+          "fonte": "e01",
+          "entrada": 155.709,
+          "score": 0.31
+        }
+      ],
+      "saida": 58.866,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 29.84,
+      "fim": 33.52,
+      "paragrafo": 2,
+      "fonte": "e01",
+      "entrada": 75.333,
+      "selecao": "clip",
+      "busca": "hand touching a damaged dirty car body panel",
+      "confianca": 0.3143,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 140.05,
+          "score": 0.3122
+        },
+        {
+          "fonte": "e01",
+          "entrada": 154.449,
+          "score": 0.31
+        },
+        {
+          "fonte": "e01",
+          "entrada": 135.0,
+          "score": 0.3073
+        }
+      ],
+      "saida": 80.485,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 33.52,
+      "fim": 35.88,
+      "paragrafo": 2,
+      "fonte": "e01",
+      "entrada": 140.05,
+      "selecao": "clip",
+      "busca": "hand touching a damaged dirty car body panel",
+      "confianca": 0.3122,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 155.373,
+          "score": 0.31
+        },
+        {
+          "fonte": "e01",
+          "entrada": 135.873,
+          "score": 0.3073
+        },
+        {
+          "fonte": "e01",
+          "entrada": 150.54,
+          "score": 0.3038
+        }
+      ],
+      "saida": 143.354,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 35.88,
+      "fim": 39.18,
+      "paragrafo": 2,
+      "fonte": "e01",
+      "entrada": 154.715,
+      "selecao": "clip",
+      "busca": "hand touching a damaged dirty car body panel",
+      "confianca": 0.31,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 135.215,
+          "score": 0.3073
+        },
+        {
+          "fonte": "e01",
+          "entrada": 150.383,
+          "score": 0.3038
+        },
+        {
+          "fonte": "e01",
+          "entrada": 80.615,
+          "score": 0.2987
+        }
+      ],
+      "saida": 159.335,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 39.18,
+      "fim": 40.9,
+      "paragrafo": 2,
+      "fonte": "e01",
+      "entrada": 136.321,
+      "selecao": "clip",
+      "busca": "hand touching a damaged dirty car body panel",
+      "confianca": 0.3073,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 150.988,
+          "score": 0.3038
+        },
+        {
+          "fonte": "e01",
+          "entrada": 81.721,
+          "score": 0.2987
+        },
+        {
+          "fonte": "e01",
+          "entrada": 178.3,
+          "score": 0.2968
+        }
+      ],
+      "saida": 138.729,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 40.9,
+      "fim": 43.64,
+      "paragrafo": 3,
+      "fonte": "e01",
+      "entrada": 185.632,
+      "selecao": "clip",
+      "busca": "car loaded on a tow truck trailer",
+      "confianca": 0.3329,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 195.632,
+          "score": 0.2925
+        },
+        {
+          "fonte": "e01",
+          "entrada": 190.632,
+          "score": 0.2816
+        },
+        {
+          "fonte": "e01",
+          "entrada": 130.607,
+          "score": 0.2757
+        }
+      ],
+      "saida": 189.468,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 43.64,
+      "fim": 45.4,
+      "paragrafo": 3,
+      "fonte": "e01",
+      "entrada": 196.318,
+      "selecao": "clip",
+      "busca": "car loaded on a tow truck trailer",
+      "confianca": 0.2925,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 191.318,
+          "score": 0.2816
+        },
+        {
+          "fonte": "e01",
+          "entrada": 131.293,
+          "score": 0.2757
+        },
+        {
+          "fonte": "e01",
+          "entrada": 174.709,
+          "score": 0.2719
+        }
+      ],
+      "saida": 198.782,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 45.4,
+      "fim": 48.96,
+      "paragrafo": 3,
+      "fonte": "e01",
+      "entrada": 190.058,
+      "selecao": "clip",
+      "busca": "car loaded on a tow truck trailer",
+      "confianca": 0.2816,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 130.05,
+          "score": 0.2757
+        },
+        {
+          "fonte": "e01",
+          "entrada": 173.583,
+          "score": 0.2719
+        },
+        {
+          "fonte": "e01",
+          "entrada": 164.283,
+          "score": 0.2718
+        }
+      ],
+      "saida": 195.042,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 48.96,
+      "fim": 51.34,
+      "paragrafo": 3,
+      "fonte": "e01",
+      "entrada": 130.859,
+      "selecao": "clip",
+      "busca": "car loaded on a tow truck trailer",
+      "confianca": 0.2757,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 174.275,
+          "score": 0.2719
+        },
+        {
+          "fonte": "e01",
+          "entrada": 165.109,
+          "score": 0.2718
+        },
+        {
+          "fonte": "e01",
+          "entrada": 150.526,
+          "score": 0.2714
+        }
+      ],
+      "saida": 134.191,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 51.34,
+      "fim": 55.26,
+      "paragrafo": 3,
+      "fonte": "e01",
+      "entrada": 173.583,
+      "selecao": "clip",
+      "busca": "car loaded on a tow truck trailer",
+      "confianca": 0.2719,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e01",
+          "entrada": 164.031,
+          "score": 0.2718
+        },
+        {
+          "fonte": "e01",
+          "entrada": 150.383,
+          "score": 0.2714
+        },
+        {
+          "fonte": "e01",
+          "entrada": 203.5,
+          "score": 0.2654
+        }
+      ],
+      "saida": 179.071,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 55.26,
+      "fim": 58.26,
+      "paragrafo": 4,
+      "props": {
+        "principal": "Desmontagem e lavagem",
+        "sobrescrito": "Etapa 2"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e02",
+          "entrada": 97.55
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 58.26,
+      "fim": 61.38,
+      "paragrafo": 4,
+      "fonte": "e02",
+      "entrada": 51.866,
+      "selecao": "clip",
+      "busca": "mechanic in a workshop working on a dirty red car",
+      "confianca": 0.3156,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 19.0,
+          "score": 0.3088
+        },
+        {
+          "fonte": "e02",
+          "entrada": 91.866,
+          "score": 0.3086
+        },
+        {
+          "fonte": "e02",
+          "entrada": 40.199,
+          "score": 0.3077
+        }
+      ],
+      "saida": 56.234,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 61.38,
+      "fim": 63.38,
+      "paragrafo": 4,
+      "fonte": "e02",
+      "entrada": 19.308,
+      "selecao": "clip",
+      "busca": "mechanic in a workshop working on a dirty red car",
+      "confianca": 0.3088,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 92.65,
+          "score": 0.3086
+        },
+        {
+          "fonte": "e02",
+          "entrada": 40.983,
+          "score": 0.3077
+        },
+        {
+          "fonte": "e02",
+          "entrada": 32.825,
+          "score": 0.3075
+        }
+      ],
+      "saida": 22.108,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 63.38,
+      "fim": 66.68,
+      "paragrafo": 4,
+      "fonte": "e02",
+      "entrada": 91.74,
+      "selecao": "clip",
+      "busca": "mechanic in a workshop working on a dirty red car",
+      "confianca": 0.3086,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 40.073,
+          "score": 0.3077
+        },
+        {
+          "fonte": "e02",
+          "entrada": 31.915,
+          "score": 0.3075
+        },
+        {
+          "fonte": "e02",
+          "entrada": 46.74,
+          "score": 0.3069
+        }
+      ],
+      "saida": 96.36,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 66.68,
+      "fim": 68.34,
+      "paragrafo": 4,
+      "fonte": "e02",
+      "entrada": 41.221,
+      "selecao": "clip",
+      "busca": "mechanic in a workshop working on a dirty red car",
+      "confianca": 0.3077,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 33.063,
+          "score": 0.3075
+        },
+        {
+          "fonte": "e02",
+          "entrada": 47.888,
+          "score": 0.3069
+        },
+        {
+          "fonte": "e02",
+          "entrada": 152.897,
+          "score": 0.3069
+        }
+      ],
+      "saida": 43.545,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 68.34,
+      "fim": 71.08,
+      "paragrafo": 5,
+      "fonte": "e02",
+      "entrada": 107.132,
+      "selecao": "clip",
+      "busca": "pressure washer spraying foam on a car",
+      "confianca": 0.3531,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 112.132,
+          "score": 0.335
+        },
+        {
+          "fonte": "e02",
+          "entrada": 66.799,
+          "score": 0.3349
+        },
+        {
+          "fonte": "e02",
+          "entrada": 152.141,
+          "score": 0.3318
+        }
+      ],
+      "saida": 110.968,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 71.08,
+      "fim": 73.0,
+      "paragrafo": 5,
+      "fonte": "e02",
+      "entrada": 112.706,
+      "selecao": "clip",
+      "busca": "pressure washer spraying foam on a car",
+      "confianca": 0.335,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 67.373,
+          "score": 0.3349
+        },
+        {
+          "fonte": "e02",
+          "entrada": 152.714,
+          "score": 0.3318
+        },
+        {
+          "fonte": "e02",
+          "entrada": 72.681,
+          "score": 0.3236
+        }
+      ],
+      "saida": 115.394,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 73.0,
+      "fim": 76.78,
+      "paragrafo": 5,
+      "fonte": "e02",
+      "entrada": 66.55,
+      "selecao": "clip",
+      "busca": "pressure washer spraying foam on a car",
+      "confianca": 0.3349,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 151.617,
+          "score": 0.3318
+        },
+        {
+          "fonte": "e02",
+          "entrada": 71.5,
+          "score": 0.3236
+        },
+        {
+          "fonte": "e02",
+          "entrada": 121.55,
+          "score": 0.3215
+        }
+      ],
+      "saida": 71.842,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 76.78,
+      "fim": 79.04,
+      "paragrafo": 5,
+      "fonte": "e02",
+      "entrada": 152.476,
+      "selecao": "clip",
+      "busca": "pressure washer spraying foam on a car",
+      "confianca": 0.3318,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 72.443,
+          "score": 0.3236
+        },
+        {
+          "fonte": "e02",
+          "entrada": 122.468,
+          "score": 0.3215
+        },
+        {
+          "fonte": "e02",
+          "entrada": 132.468,
+          "score": 0.318
+        }
+      ],
+      "saida": 155.64,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 79.04,
+      "fim": 81.32,
+      "paragrafo": 5,
+      "fonte": "e02",
+      "entrada": 72.429,
+      "selecao": "clip",
+      "busca": "pressure washer spraying foam on a car",
+      "confianca": 0.3236,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e02",
+          "entrada": 122.454,
+          "score": 0.3215
+        },
+        {
+          "fonte": "e02",
+          "entrada": 132.454,
+          "score": 0.318
+        },
+        {
+          "fonte": "e02",
+          "entrada": 32.629,
+          "score": 0.3096
+        }
+      ],
+      "saida": 75.621,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m003",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 81.32,
+      "fim": 84.32,
+      "paragrafo": 6,
+      "props": {
+        "principal": "Rodas, freios e o motor",
+        "sobrescrito": "Etapa 3"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e03",
+          "entrada": 106.817
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 84.32,
+      "fim": 87.4,
+      "paragrafo": 6,
+      "fonte": "e03",
+      "entrada": 92.65,
+      "selecao": "clip",
+      "busca": "red brake caliper and wheel hub without the wheel",
+      "confianca": 0.3024,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 75.894,
+          "score": 0.2939
+        },
+        {
+          "fonte": "e03",
+          "entrada": 116.161,
+          "score": 0.2926
+        },
+        {
+          "fonte": "e03",
+          "entrada": 86.727,
+          "score": 0.287
+        }
+      ],
+      "saida": 96.962,
+      "movimento": "punch",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 87.4,
+      "fim": 89.18,
+      "paragrafo": 6,
+      "fonte": "e03",
+      "entrada": 76.804,
+      "selecao": "clip",
+      "busca": "red brake caliper and wheel hub without the wheel",
+      "confianca": 0.2939,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 117.071,
+          "score": 0.2926
+        },
+        {
+          "fonte": "e03",
+          "entrada": 87.637,
+          "score": 0.287
+        },
+        {
+          "fonte": "e03",
+          "entrada": 97.071,
+          "score": 0.2859
+        }
+      ],
+      "saida": 79.296,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 89.18,
+      "fim": 93.12,
+      "paragrafo": 6,
+      "fonte": "e03",
+      "entrada": 115.817,
+      "selecao": "clip",
+      "busca": "red brake caliper and wheel hub without the wheel",
+      "confianca": 0.2926,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 86.125,
+          "score": 0.287
+        },
+        {
+          "fonte": "e03",
+          "entrada": 95.817,
+          "score": 0.2859
+        },
+        {
+          "fonte": "e03",
+          "entrada": 110.817,
+          "score": 0.2845
+        }
+      ],
+      "saida": 121.333,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v033",
+      "tipo": "clipe",
+      "inicio": 93.12,
+      "fim": 95.92,
+      "paragrafo": 7,
+      "fonte": "e03",
+      "entrada": 157.548,
+      "selecao": "clip",
+      "busca": "dirty engine covers being wiped with a cloth",
+      "confianca": 0.3288,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 127.232,
+          "score": 0.3257
+        },
+        {
+          "fonte": "e03",
+          "entrada": 0.949,
+          "score": 0.3241
+        },
+        {
+          "fonte": "e03",
+          "entrada": 141.919,
+          "score": 0.3206
+        }
+      ],
+      "saida": 161.468,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v034",
+      "tipo": "clipe",
+      "inicio": 95.92,
+      "fim": 97.82,
+      "paragrafo": 7,
+      "fonte": "e03",
+      "entrada": 127.862,
+      "selecao": "clip",
+      "busca": "dirty engine covers being wiped with a cloth",
+      "confianca": 0.3257,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 1.579,
+          "score": 0.3241
+        },
+        {
+          "fonte": "e03",
+          "entrada": 142.55,
+          "score": 0.3206
+        },
+        {
+          "fonte": "e03",
+          "entrada": 181.975,
+          "score": 0.3206
+        }
+      ],
+      "saida": 130.522,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v035",
+      "tipo": "clipe",
+      "inicio": 97.82,
+      "fim": 101.68,
+      "paragrafo": 7,
+      "fonte": "e03",
+      "entrada": 0.206,
+      "selecao": "clip",
+      "busca": "dirty engine covers being wiped with a cloth",
+      "confianca": 0.3241,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 141.442,
+          "score": 0.3206
+        },
+        {
+          "fonte": "e03",
+          "entrada": 180.809,
+          "score": 0.3206
+        },
+        {
+          "fonte": "e03",
+          "entrada": 41.033,
+          "score": 0.3158
+        }
+      ],
+      "saida": 5.61,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v036",
+      "tipo": "clipe",
+      "inicio": 101.68,
+      "fim": 104.14,
+      "paragrafo": 7,
+      "fonte": "e03",
+      "entrada": 142.157,
+      "selecao": "clip",
+      "busca": "dirty engine covers being wiped with a cloth",
+      "confianca": 0.3206,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 181.583,
+          "score": 0.3206
+        },
+        {
+          "fonte": "e03",
+          "entrada": 41.328,
+          "score": 0.3158
+        },
+        {
+          "fonte": "e03",
+          "entrada": 26.595,
+          "score": 0.3143
+        }
+      ],
+      "saida": 145.601,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v037",
+      "tipo": "clipe",
+      "inicio": 104.14,
+      "fim": 106.54,
+      "paragrafo": 7,
+      "fonte": "e03",
+      "entrada": 181.624,
+      "selecao": "clip",
+      "busca": "dirty engine covers being wiped with a cloth",
+      "confianca": 0.3206,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e03",
+          "entrada": 41.37,
+          "score": 0.3158
+        },
+        {
+          "fonte": "e03",
+          "entrada": 26.637,
+          "score": 0.3143
+        },
+        {
+          "fonte": "e03",
+          "entrada": 137.325,
+          "score": 0.3142
+        }
+      ],
+      "saida": 184.984,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m004",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 106.54,
+      "fim": 109.54,
+      "paragrafo": 8,
+      "props": {
+        "principal": "Funilaria e fibra de carbono",
+        "sobrescrito": "Etapa 4"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e04",
+          "entrada": 36.65
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v038",
+      "tipo": "clipe",
+      "inicio": 109.54,
+      "fim": 112.16,
+      "paragrafo": 8,
+      "fonte": "e04",
+      "entrada": 12.316,
+      "selecao": "clip",
+      "busca": "gloved hands applying resin to a carbon fiber part",
+      "confianca": 0.356,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 32.316,
+          "score": 0.3479
+        },
+        {
+          "fonte": "e04",
+          "entrada": 7.316,
+          "score": 0.3396
+        },
+        {
+          "fonte": "e04",
+          "entrada": 19.049,
+          "score": 0.3371
+        }
+      ],
+      "saida": 15.984,
+      "movimento": "zoom_out",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v039",
+      "tipo": "clipe",
+      "inicio": 112.16,
+      "fim": 114.2,
+      "paragrafo": 8,
+      "fonte": "e04",
+      "entrada": 32.722,
+      "selecao": "clip",
+      "busca": "gloved hands applying resin to a carbon fiber part",
+      "confianca": 0.3479,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 7.722,
+          "score": 0.3396
+        },
+        {
+          "fonte": "e04",
+          "entrada": 19.455,
+          "score": 0.3371
+        },
+        {
+          "fonte": "e04",
+          "entrada": 82.722,
+          "score": 0.3329
+        }
+      ],
+      "saida": 35.578,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v040",
+      "tipo": "clipe",
+      "inicio": 114.2,
+      "fim": 118.44,
+      "paragrafo": 8,
+      "fonte": "e04",
+      "entrada": 6.65,
+      "selecao": "clip",
+      "busca": "gloved hands applying resin to a carbon fiber part",
+      "confianca": 0.3396,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 17.983,
+          "score": 0.3371
+        },
+        {
+          "fonte": "e04",
+          "entrada": 81.65,
+          "score": 0.3329
+        },
+        {
+          "fonte": "e04",
+          "entrada": 56.65,
+          "score": 0.3233
+        }
+      ],
+      "saida": 12.586,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v041",
+      "tipo": "clipe",
+      "inicio": 118.44,
+      "fim": 121.38,
+      "paragrafo": 9,
+      "fonte": "e04",
+      "entrada": 77.092,
+      "selecao": "clip",
+      "busca": "body filler on a red car door being sanded",
+      "confianca": 0.3747,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 82.092,
+          "score": 0.3702
+        },
+        {
+          "fonte": "e04",
+          "entrada": 142.092,
+          "score": 0.3516
+        },
+        {
+          "fonte": "e04",
+          "entrada": 177.088,
+          "score": 0.3424
+        }
+      ],
+      "saida": 81.208,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v042",
+      "tipo": "clipe",
+      "inicio": 121.38,
+      "fim": 123.24,
+      "paragrafo": 9,
+      "fonte": "e04",
+      "entrada": 82.848,
+      "selecao": "clip",
+      "busca": "body filler on a red car door being sanded",
+      "confianca": 0.3702,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 142.848,
+          "score": 0.3516
+        },
+        {
+          "fonte": "e04",
+          "entrada": 177.844,
+          "score": 0.3424
+        },
+        {
+          "fonte": "e04",
+          "entrada": 122.819,
+          "score": 0.3359
+        }
+      ],
+      "saida": 85.452,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v043",
+      "tipo": "clipe",
+      "inicio": 123.24,
+      "fim": 127.06,
+      "paragrafo": 9,
+      "fonte": "e04",
+      "entrada": 141.65,
+      "selecao": "clip",
+      "busca": "body filler on a red car door being sanded",
+      "confianca": 0.3516,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 176.65,
+          "score": 0.3424
+        },
+        {
+          "fonte": "e04",
+          "entrada": 121.591,
+          "score": 0.3359
+        },
+        {
+          "fonte": "e04",
+          "entrada": 166.65,
+          "score": 0.3327
+        }
+      ],
+      "saida": 146.998,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v044",
+      "tipo": "clipe",
+      "inicio": 127.06,
+      "fim": 129.6,
+      "paragrafo": 9,
+      "fonte": "e04",
+      "entrada": 177.368,
+      "selecao": "clip",
+      "busca": "body filler on a red car door being sanded",
+      "confianca": 0.3424,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 122.343,
+          "score": 0.3359
+        },
+        {
+          "fonte": "e04",
+          "entrada": 167.372,
+          "score": 0.3327
+        },
+        {
+          "fonte": "e04",
+          "entrada": 102.372,
+          "score": 0.3309
+        }
+      ],
+      "saida": 180.924,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v045",
+      "tipo": "clipe",
+      "inicio": 129.6,
+      "fim": 132.74,
+      "paragrafo": 9,
+      "fonte": "e04",
+      "entrada": 121.922,
+      "selecao": "clip",
+      "busca": "body filler on a red car door being sanded",
+      "confianca": 0.3359,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 166.952,
+          "score": 0.3327
+        },
+        {
+          "fonte": "e04",
+          "entrada": 101.952,
+          "score": 0.3309
+        },
+        {
+          "fonte": "e04",
+          "entrada": 107.172,
+          "score": 0.3199
+        }
+      ],
+      "saida": 126.318,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v046",
+      "tipo": "clipe",
+      "inicio": 132.74,
+      "fim": 135.56,
+      "paragrafo": 9,
+      "fonte": "e04",
+      "entrada": 167.176,
+      "selecao": "clip",
+      "busca": "body filler on a red car door being sanded",
+      "confianca": 0.3327,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e04",
+          "entrada": 102.176,
+          "score": 0.3309
+        },
+        {
+          "fonte": "e04",
+          "entrada": 107.397,
+          "score": 0.3199
+        },
+        {
+          "fonte": "e04",
+          "entrada": 162.176,
+          "score": 0.3189
+        }
+      ],
+      "saida": 171.124,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m005",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 135.56,
+      "fim": 138.56,
+      "paragrafo": 10,
+      "props": {
+        "principal": "Preparação e primer",
+        "sobrescrito": "Etapa 5"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e05",
+          "entrada": 81.15
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v047",
+      "tipo": "clipe",
+      "inicio": 138.56,
+      "fim": 141.74,
+      "paragrafo": 10,
+      "fonte": "e05",
+      "entrada": 111.257,
+      "selecao": "clip",
+      "busca": "masking tape and paper on a red car before painting",
+      "confianca": 0.3207,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 46.257,
+          "score": 0.3158
+        },
+        {
+          "fonte": "e05",
+          "entrada": 71.257,
+          "score": 0.3144
+        },
+        {
+          "fonte": "e05",
+          "entrada": 151.257,
+          "score": 0.314
+        }
+      ],
+      "saida": 115.709,
+      "movimento": "nenhum",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v048",
+      "tipo": "clipe",
+      "inicio": 141.74,
+      "fim": 144.02,
+      "paragrafo": 10,
+      "fonte": "e05",
+      "entrada": 46.887,
+      "selecao": "clip",
+      "busca": "masking tape and paper on a red car before painting",
+      "confianca": 0.3158,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 71.887,
+          "score": 0.3144
+        },
+        {
+          "fonte": "e05",
+          "entrada": 151.887,
+          "score": 0.314
+        },
+        {
+          "fonte": "e05",
+          "entrada": 106.887,
+          "score": 0.3109
+        }
+      ],
+      "saida": 50.079,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v049",
+      "tipo": "clipe",
+      "inicio": 144.02,
+      "fim": 148.0,
+      "paragrafo": 10,
+      "fonte": "e05",
+      "entrada": 70.983,
+      "selecao": "clip",
+      "busca": "masking tape and paper on a red car before painting",
+      "confianca": 0.3144,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 150.983,
+          "score": 0.314
+        },
+        {
+          "fonte": "e05",
+          "entrada": 105.983,
+          "score": 0.3109
+        },
+        {
+          "fonte": "e05",
+          "entrada": 65.983,
+          "score": 0.3097
+        }
+      ],
+      "saida": 76.555,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v050",
+      "tipo": "clipe",
+      "inicio": 148.0,
+      "fim": 151.06,
+      "paragrafo": 11,
+      "fonte": "e05",
+      "entrada": 156.341,
+      "selecao": "clip",
+      "busca": "grey primer on a car hood in a workshop",
+      "confianca": 0.3379,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 151.341,
+          "score": 0.3298
+        },
+        {
+          "fonte": "e05",
+          "entrada": 61.487,
+          "score": 0.3194
+        },
+        {
+          "fonte": "e05",
+          "entrada": 56.779,
+          "score": 0.3186
+        }
+      ],
+      "saida": 160.625,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v051",
+      "tipo": "clipe",
+      "inicio": 151.06,
+      "fim": 153.04,
+      "paragrafo": 11,
+      "fonte": "e05",
+      "entrada": 152.097,
+      "selecao": "clip",
+      "busca": "grey primer on a car hood in a workshop",
+      "confianca": 0.3298,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 62.243,
+          "score": 0.3194
+        },
+        {
+          "fonte": "e05",
+          "entrada": 57.535,
+          "score": 0.3186
+        },
+        {
+          "fonte": "e05",
+          "entrada": 97.097,
+          "score": 0.3094
+        }
+      ],
+      "saida": 154.869,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v052",
+      "tipo": "clipe",
+      "inicio": 153.04,
+      "fim": 156.66,
+      "paragrafo": 11,
+      "fonte": "e05",
+      "entrada": 61.275,
+      "selecao": "clip",
+      "busca": "grey primer on a car hood in a workshop",
+      "confianca": 0.3194,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 56.567,
+          "score": 0.3186
+        },
+        {
+          "fonte": "e05",
+          "entrada": 95.983,
+          "score": 0.3094
+        },
+        {
+          "fonte": "e05",
+          "entrada": 87.766,
+          "score": 0.3081
+        }
+      ],
+      "saida": 66.343,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v053",
+      "tipo": "clipe",
+      "inicio": 156.66,
+      "fim": 158.68,
+      "paragrafo": 11,
+      "fonte": "e05",
+      "entrada": 57.507,
+      "selecao": "clip",
+      "busca": "grey primer on a car hood in a workshop",
+      "confianca": 0.3186,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 97.069,
+          "score": 0.3094
+        },
+        {
+          "fonte": "e05",
+          "entrada": 88.886,
+          "score": 0.3081
+        },
+        {
+          "fonte": "e05",
+          "entrada": 102.069,
+          "score": 0.3074
+        }
+      ],
+      "saida": 60.335,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v054",
+      "tipo": "clipe",
+      "inicio": 158.68,
+      "fim": 160.22,
+      "paragrafo": 11,
+      "fonte": "e05",
+      "entrada": 97.405,
+      "selecao": "clip",
+      "busca": "grey primer on a car hood in a workshop",
+      "confianca": 0.3094,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e05",
+          "entrada": 89.222,
+          "score": 0.3081
+        },
+        {
+          "fonte": "e05",
+          "entrada": 102.405,
+          "score": 0.3074
+        },
+        {
+          "fonte": "e05",
+          "entrada": 137.405,
+          "score": 0.3051
+        }
+      ],
+      "saida": 99.561,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m006",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 160.22,
+      "fim": 163.22,
+      "paragrafo": 12,
+      "props": {
+        "principal": "Pintura",
+        "sobrescrito": "Etapa 6"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e06",
+          "entrada": 105.15
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v055",
+      "tipo": "clipe",
+      "inicio": 163.22,
+      "fim": 166.0,
+      "paragrafo": 12,
+      "fonte": "e06",
+      "entrada": 144.721,
+      "selecao": "clip",
+      "busca": "spray gun painting a car glossy red",
+      "confianca": 0.3723,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 109.704,
+          "score": 0.3713
+        },
+        {
+          "fonte": "e06",
+          "entrada": 49.704,
+          "score": 0.3692
+        },
+        {
+          "fonte": "e06",
+          "entrada": 54.704,
+          "score": 0.3673
+        }
+      ],
+      "saida": 148.613,
+      "movimento": "zoom_in",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v056",
+      "tipo": "clipe",
+      "inicio": 166.0,
+      "fim": 168.12,
+      "paragrafo": 12,
+      "fonte": "e06",
+      "entrada": 110.166,
+      "selecao": "clip",
+      "busca": "spray gun painting a car glossy red",
+      "confianca": 0.3713,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 50.166,
+          "score": 0.3692
+        },
+        {
+          "fonte": "e06",
+          "entrada": 55.166,
+          "score": 0.3673
+        },
+        {
+          "fonte": "e06",
+          "entrada": 10.166,
+          "score": 0.3648
+        }
+      ],
+      "saida": 113.134,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v057",
+      "tipo": "clipe",
+      "inicio": 168.12,
+      "fim": 171.54,
+      "paragrafo": 12,
+      "fonte": "e06",
+      "entrada": 49.256,
+      "selecao": "clip",
+      "busca": "spray gun painting a car glossy red",
+      "confianca": 0.3692,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 54.256,
+          "score": 0.3673
+        },
+        {
+          "fonte": "e06",
+          "entrada": 9.256,
+          "score": 0.3648
+        },
+        {
+          "fonte": "e06",
+          "entrada": 142.55,
+          "score": 0.3637
+        }
+      ],
+      "saida": 54.044,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v058",
+      "tipo": "clipe",
+      "inicio": 171.54,
+      "fim": 173.94,
+      "paragrafo": 12,
+      "fonte": "e06",
+      "entrada": 54.97,
+      "selecao": "clip",
+      "busca": "spray gun painting a car glossy red",
+      "confianca": 0.3673,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 9.97,
+          "score": 0.3648
+        },
+        {
+          "fonte": "e06",
+          "entrada": 142.55,
+          "score": 0.3637
+        },
+        {
+          "fonte": "e06",
+          "entrada": 174.978,
+          "score": 0.3636
+        }
+      ],
+      "saida": 58.33,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v059",
+      "tipo": "clipe",
+      "inicio": 173.94,
+      "fim": 176.48,
+      "paragrafo": 13,
+      "fonte": "e06",
+      "entrada": 44.872,
+      "selecao": "clip",
+      "busca": "hand touching glossy freshly painted red car",
+      "confianca": 0.3428,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 179.864,
+          "score": 0.3397
+        },
+        {
+          "fonte": "e06",
+          "entrada": 99.872,
+          "score": 0.3374
+        },
+        {
+          "fonte": "e06",
+          "entrada": 174.881,
+          "score": 0.3365
+        }
+      ],
+      "saida": 48.428,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v060",
+      "tipo": "clipe",
+      "inicio": 176.48,
+      "fim": 178.36,
+      "paragrafo": 13,
+      "fonte": "e06",
+      "entrada": 180.325,
+      "selecao": "clip",
+      "busca": "hand touching glossy freshly painted red car",
+      "confianca": 0.3397,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 100.334,
+          "score": 0.3374
+        },
+        {
+          "fonte": "e06",
+          "entrada": 175.342,
+          "score": 0.3365
+        },
+        {
+          "fonte": "e06",
+          "entrada": 65.334,
+          "score": 0.3326
+        }
+      ],
+      "saida": 182.957,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v061",
+      "tipo": "clipe",
+      "inicio": 178.36,
+      "fim": 182.04,
+      "paragrafo": 13,
+      "fonte": "e06",
+      "entrada": 99.15,
+      "selecao": "clip",
+      "busca": "hand touching glossy freshly painted red car",
+      "confianca": 0.3374,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 174.167,
+          "score": 0.3365
+        },
+        {
+          "fonte": "e06",
+          "entrada": 64.15,
+          "score": 0.3326
+        },
+        {
+          "fonte": "e06",
+          "entrada": 127.758,
+          "score": 0.3302
+        }
+      ],
+      "saida": 104.302,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v062",
+      "tipo": "clipe",
+      "inicio": 182.04,
+      "fim": 184.38,
+      "paragrafo": 13,
+      "fonte": "e06",
+      "entrada": 175.02,
+      "selecao": "clip",
+      "busca": "hand touching glossy freshly painted red car",
+      "confianca": 0.3365,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e06",
+          "entrada": 65.012,
+          "score": 0.3326
+        },
+        {
+          "fonte": "e06",
+          "entrada": 128.696,
+          "score": 0.3302
+        },
+        {
+          "fonte": "e06",
+          "entrada": 30.012,
+          "score": 0.328
+        }
+      ],
+      "saida": 178.296,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m007",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 184.38,
+      "fim": 187.38,
+      "paragrafo": 14,
+      "props": {
+        "principal": "O motor V12",
+        "sobrescrito": "Etapa 7"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e07",
+          "entrada": 14.667
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v063",
+      "tipo": "clipe",
+      "inicio": 187.38,
+      "fim": 190.26,
+      "paragrafo": 14,
+      "fonte": "e07",
+      "entrada": 24.151,
+      "selecao": "clip",
+      "busca": "mechanic removing spark plugs from a V12 engine",
+      "confianca": 0.3569,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e07",
+          "entrada": 44.901,
+          "score": 0.3542
+        },
+        {
+          "fonte": "e07",
+          "entrada": 147.333,
+          "score": 0.3467
+        },
+        {
+          "fonte": "e07",
+          "entrada": 125.693,
+          "score": 0.3464
+        }
+      ],
+      "saida": 28.183,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v064",
+      "tipo": "clipe",
+      "inicio": 190.26,
+      "fim": 192.12,
+      "paragrafo": 14,
+      "fonte": "e07",
+      "entrada": 45.614,
+      "selecao": "clip",
+      "busca": "mechanic removing spark plugs from a V12 engine",
+      "confianca": 0.3542,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e07",
+          "entrada": 147.656,
+          "score": 0.3467
+        },
+        {
+          "fonte": "e07",
+          "entrada": 126.406,
+          "score": 0.3464
+        },
+        {
+          "fonte": "e07",
+          "entrada": 63.806,
+          "score": 0.3414
+        }
+      ],
+      "saida": 48.218,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v065",
+      "tipo": "clipe",
+      "inicio": 192.12,
+      "fim": 194.24,
+      "paragrafo": 14,
+      "fonte": "e07",
+      "entrada": 147.474,
+      "selecao": "clip",
+      "busca": "mechanic removing spark plugs from a V12 engine",
+      "confianca": 0.3467,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e07",
+          "entrada": 126.224,
+          "score": 0.3464
+        },
+        {
+          "fonte": "e07",
+          "entrada": 63.667,
+          "score": 0.3414
+        },
+        {
+          "fonte": "e07",
+          "entrada": 155.433,
+          "score": 0.3403
+        }
+      ],
+      "saida": 150.442,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m008",
+      "tipo": "motion",
+      "template": "Comparacao",
+      "inicio": 194.24,
+      "fim": 199.74,
+      "paragrafo": 15,
+      "props": {
+        "rotulos": [
+          "ANTES",
+          "DEPOIS"
+        ],
+        "titulo": "O motor V12"
+      },
+      "midias": {
+        "esquerda": {
+          "fonte": "e03",
+          "entrada": 0.5
+        },
+        "direita": {
+          "fonte": "e11",
+          "entrada": 306.3
+        }
+      },
+      "revisar": false,
+      "selecao": "manual"
+    },
+    {
+      "id": "v066",
+      "tipo": "clipe",
+      "inicio": 199.74,
+      "fim": 202.54,
+      "paragrafo": 15,
+      "fonte": "e07",
+      "entrada": 40.717,
+      "selecao": "clip",
+      "busca": "car radiator removed in a workshop",
+      "confianca": 0.348,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e07",
+          "entrada": 125.749,
+          "score": 0.3443
+        },
+        {
+          "fonte": "e07",
+          "entrada": 133.79,
+          "score": 0.3357
+        },
+        {
+          "fonte": "e07",
+          "entrada": 138.333,
+          "score": 0.3249
+        }
+      ],
+      "saida": 44.637,
+      "movimento": "zoom_out",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v067",
+      "tipo": "clipe",
+      "inicio": 202.54,
+      "fim": 204.4,
+      "paragrafo": 15,
+      "fonte": "e07",
+      "entrada": 126.406,
+      "selecao": "clip",
+      "busca": "car radiator removed in a workshop",
+      "confianca": 0.3443,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e07",
+          "entrada": 134.448,
+          "score": 0.3357
+        },
+        {
+          "fonte": "e07",
+          "entrada": 138.333,
+          "score": 0.3249
+        },
+        {
+          "fonte": "e07",
+          "entrada": 131.75,
+          "score": 0.3158
+        }
+      ],
+      "saida": 129.01,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v068",
+      "tipo": "clipe",
+      "inicio": 204.4,
+      "fim": 209.02,
+      "paragrafo": 15,
+      "fonte": "e07",
+      "entrada": 133.667,
+      "selecao": "clip",
+      "busca": "car radiator removed in a workshop",
+      "confianca": 0.3357,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e07",
+          "entrada": 138.333,
+          "score": 0.3249
+        },
+        {
+          "fonte": "e07",
+          "entrada": 131.75,
+          "score": 0.3158
+        },
+        {
+          "fonte": "e07",
+          "entrada": 164.641,
+          "score": 0.314
+        }
+      ],
+      "saida": 140.135,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m009",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 209.02,
+      "fim": 212.02,
+      "paragrafo": 16,
+      "props": {
+        "principal": "Escape, freios e suspensão",
+        "sobrescrito": "Etapa 8"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e08",
+          "entrada": 103.02
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v069",
+      "tipo": "clipe",
+      "inicio": 212.02,
+      "fim": 215.08,
+      "paragrafo": 16,
+      "fonte": "e08",
+      "entrada": 172.358,
+      "selecao": "clip",
+      "busca": "drilled brake disc and red caliper being installed",
+      "confianca": 0.3417,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 72.358,
+          "score": 0.3415
+        },
+        {
+          "fonte": "e08",
+          "entrada": 122.358,
+          "score": 0.3391
+        },
+        {
+          "fonte": "e08",
+          "entrada": 97.42,
+          "score": 0.3356
+        }
+      ],
+      "saida": 176.642,
+      "movimento": "zoom_in",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v070",
+      "tipo": "clipe",
+      "inicio": 215.08,
+      "fim": 217.14,
+      "paragrafo": 16,
+      "fonte": "e08",
+      "entrada": 73.058,
+      "selecao": "clip",
+      "busca": "drilled brake disc and red caliper being installed",
+      "confianca": 0.3415,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 123.058,
+          "score": 0.3391
+        },
+        {
+          "fonte": "e08",
+          "entrada": 98.12,
+          "score": 0.3356
+        },
+        {
+          "fonte": "e08",
+          "entrada": 168.058,
+          "score": 0.3339
+        }
+      ],
+      "saida": 75.942,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v071",
+      "tipo": "clipe",
+      "inicio": 217.14,
+      "fim": 221.04,
+      "paragrafo": 16,
+      "fonte": "e08",
+      "entrada": 122.0,
+      "selecao": "clip",
+      "busca": "drilled brake disc and red caliper being installed",
+      "confianca": 0.3391,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 97.083,
+          "score": 0.3356
+        },
+        {
+          "fonte": "e08",
+          "entrada": 167.0,
+          "score": 0.3339
+        },
+        {
+          "fonte": "e08",
+          "entrada": 87.0,
+          "score": 0.3335
+        }
+      ],
+      "saida": 127.46,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v072",
+      "tipo": "clipe",
+      "inicio": 221.04,
+      "fim": 223.62,
+      "paragrafo": 16,
+      "fonte": "e08",
+      "entrada": 97.756,
+      "selecao": "clip",
+      "busca": "drilled brake disc and red caliper being installed",
+      "confianca": 0.3356,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 167.694,
+          "score": 0.3339
+        },
+        {
+          "fonte": "e08",
+          "entrada": 87.26,
+          "score": 0.3335
+        },
+        {
+          "fonte": "e08",
+          "entrada": 142.694,
+          "score": 0.3301
+        }
+      ],
+      "saida": 101.368,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v073",
+      "tipo": "clipe",
+      "inicio": 223.62,
+      "fim": 226.54,
+      "paragrafo": 17,
+      "fonte": "e08",
+      "entrada": 182.431,
+      "selecao": "clip",
+      "busca": "mechanic tightening suspension with a wrench",
+      "confianca": 0.3487,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 7.456,
+          "score": 0.3479
+        },
+        {
+          "fonte": "e08",
+          "entrada": 117.456,
+          "score": 0.3477
+        },
+        {
+          "fonte": "e08",
+          "entrada": 167.456,
+          "score": 0.3473
+        }
+      ],
+      "saida": 186.519,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v074",
+      "tipo": "clipe",
+      "inicio": 226.54,
+      "fim": 228.16,
+      "paragrafo": 17,
+      "fonte": "e08",
+      "entrada": 8.366,
+      "selecao": "clip",
+      "busca": "mechanic tightening suspension with a wrench",
+      "confianca": 0.3479,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 118.366,
+          "score": 0.3477
+        },
+        {
+          "fonte": "e08",
+          "entrada": 168.366,
+          "score": 0.3473
+        },
+        {
+          "fonte": "e08",
+          "entrada": 133.366,
+          "score": 0.3425
+        }
+      ],
+      "saida": 10.634,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v075",
+      "tipo": "clipe",
+      "inicio": 228.16,
+      "fim": 232.54,
+      "paragrafo": 17,
+      "fonte": "e08",
+      "entrada": 117.0,
+      "selecao": "clip",
+      "busca": "mechanic tightening suspension with a wrench",
+      "confianca": 0.3477,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e08",
+          "entrada": 167.0,
+          "score": 0.3473
+        },
+        {
+          "fonte": "e08",
+          "entrada": 132.0,
+          "score": 0.3425
+        },
+        {
+          "fonte": "e08",
+          "entrada": 61.917,
+          "score": 0.3401
+        }
+      ],
+      "saida": 123.132,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m010",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 232.54,
+      "fim": 235.54,
+      "paragrafo": 18,
+      "props": {
+        "principal": "Rodas e bancos",
+        "sobrescrito": "Etapa 9"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e09",
+          "entrada": 10.417
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v076",
+      "tipo": "clipe",
+      "inicio": 235.54,
+      "fim": 238.08,
+      "paragrafo": 18,
+      "fonte": "e09",
+      "entrada": 2.5,
+      "selecao": "clip",
+      "busca": "black alloy wheel being cleaned and mounted",
+      "confianca": 0.2979,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e09",
+          "entrada": 5.383,
+          "score": 0.2973
+        },
+        {
+          "fonte": "e09",
+          "entrada": 38.347,
+          "score": 0.2914
+        },
+        {
+          "fonte": "e09",
+          "entrada": 53.222,
+          "score": 0.2875
+        }
+      ],
+      "saida": 6.056,
+      "movimento": "zoom_in",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "m011",
+      "tipo": "motion",
+      "template": "Comparacao",
+      "inicio": 238.08,
+      "fim": 243.58,
+      "paragrafo": 19,
+      "props": {
+        "rotulos": [
+          "ANTES",
+          "DEPOIS"
+        ],
+        "titulo": "O interior"
+      },
+      "midias": {
+        "esquerda": {
+          "fonte": "e09",
+          "entrada": 62.5
+        },
+        "direita": {
+          "fonte": "e10",
+          "entrada": 49.3
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v077",
+      "tipo": "clipe",
+      "inicio": 243.58,
+      "fim": 246.22,
+      "paragrafo": 19,
+      "fonte": "e09",
+      "entrada": 157.361,
+      "selecao": "clip",
+      "busca": "black leather seats with red stitching",
+      "confianca": 0.3466,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 61.127,
+          "score": 0.3313
+        },
+        {
+          "fonte": "e09",
+          "entrada": 70.3,
+          "score": 0.3239
+        },
+        {
+          "fonte": "e09",
+          "entrada": 128.165,
+          "score": 0.3209
+        }
+      ],
+      "saida": 161.057,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v078",
+      "tipo": "clipe",
+      "inicio": 246.22,
+      "fim": 248.1,
+      "paragrafo": 19,
+      "fonte": "e10",
+      "entrada": 61.659,
+      "selecao": "clip",
+      "busca": "black leather seats with red stitching",
+      "confianca": 0.3313,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e09",
+          "entrada": 70.3,
+          "score": 0.3239
+        },
+        {
+          "fonte": "e09",
+          "entrada": 128.697,
+          "score": 0.3209
+        },
+        {
+          "fonte": "e09",
+          "entrada": 172.5,
+          "score": 0.3186
+        }
+      ],
+      "saida": 64.291,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v079",
+      "tipo": "clipe",
+      "inicio": 248.1,
+      "fim": 250.82,
+      "paragrafo": 19,
+      "fonte": "e09",
+      "entrada": 70.3,
+      "selecao": "clip",
+      "busca": "black leather seats with red stitching",
+      "confianca": 0.3239,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e09",
+          "entrada": 128.108,
+          "score": 0.3209
+        },
+        {
+          "fonte": "e09",
+          "entrada": 172.5,
+          "score": 0.3186
+        },
+        {
+          "fonte": "e09",
+          "entrada": 63.538,
+          "score": 0.3128
+        }
+      ],
+      "saida": 74.108,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m012",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 250.82,
+      "fim": 253.82,
+      "paragrafo": 20,
+      "props": {
+        "principal": "Elétrica e faróis",
+        "sobrescrito": "Etapa 10"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e10",
+          "entrada": 79.225
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v080",
+      "tipo": "clipe",
+      "inicio": 253.82,
+      "fim": 256.72,
+      "paragrafo": 20,
+      "fonte": "e10",
+      "entrada": 70.72,
+      "selecao": "clip",
+      "busca": "hands plugging electrical connectors and checking fuses",
+      "confianca": 0.321,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 95.824,
+          "score": 0.3142
+        },
+        {
+          "fonte": "e10",
+          "entrada": 65.82,
+          "score": 0.3087
+        },
+        {
+          "fonte": "e10",
+          "entrada": 75.2,
+          "score": 0.2912
+        }
+      ],
+      "saida": 74.78,
+      "movimento": "zoom_out",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v081",
+      "tipo": "clipe",
+      "inicio": 256.72,
+      "fim": 258.8,
+      "paragrafo": 20,
+      "fonte": "e10",
+      "entrada": 96.398,
+      "selecao": "clip",
+      "busca": "hands plugging electrical connectors and checking fuses",
+      "confianca": 0.3142,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 66.394,
+          "score": 0.3087
+        },
+        {
+          "fonte": "e10",
+          "entrada": 75.2,
+          "score": 0.2912
+        },
+        {
+          "fonte": "e10",
+          "entrada": 101.44,
+          "score": 0.291
+        }
+      ],
+      "saida": 99.31,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v082",
+      "tipo": "clipe",
+      "inicio": 258.8,
+      "fim": 261.98,
+      "paragrafo": 20,
+      "fonte": "e10",
+      "entrada": 65.624,
+      "selecao": "clip",
+      "busca": "hands plugging electrical connectors and checking fuses",
+      "confianca": 0.3087,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 75.2,
+          "score": 0.2912
+        },
+        {
+          "fonte": "e10",
+          "entrada": 100.67,
+          "score": 0.291
+        },
+        {
+          "fonte": "e10",
+          "entrada": 92.917,
+          "score": 0.2897
+        }
+      ],
+      "saida": 70.076,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v083",
+      "tipo": "clipe",
+      "inicio": 261.98,
+      "fim": 264.66,
+      "paragrafo": 21,
+      "fonte": "e10",
+      "entrada": 106.041,
+      "selecao": "clip",
+      "busca": "new headlight installed on a red sports car",
+      "confianca": 0.3446,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 141.041,
+          "score": 0.3268
+        },
+        {
+          "fonte": "e10",
+          "entrada": 136.041,
+          "score": 0.3222
+        },
+        {
+          "fonte": "e10",
+          "entrada": 16.857,
+          "score": 0.3196
+        }
+      ],
+      "saida": 109.793,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v084",
+      "tipo": "clipe",
+      "inicio": 264.66,
+      "fim": 266.54,
+      "paragrafo": 21,
+      "fonte": "e10",
+      "entrada": 141.601,
+      "selecao": "clip",
+      "busca": "new headlight installed on a red sports car",
+      "confianca": 0.3268,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 136.601,
+          "score": 0.3222
+        },
+        {
+          "fonte": "e10",
+          "entrada": 17.418,
+          "score": 0.3196
+        },
+        {
+          "fonte": "e10",
+          "entrada": 126.601,
+          "score": 0.3159
+        }
+      ],
+      "saida": 144.233,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v085",
+      "tipo": "clipe",
+      "inicio": 266.54,
+      "fim": 268.84,
+      "paragrafo": 21,
+      "fonte": "e10",
+      "entrada": 136.307,
+      "selecao": "clip",
+      "busca": "new headlight installed on a red sports car",
+      "confianca": 0.3222,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e10",
+          "entrada": 17.124,
+          "score": 0.3196
+        },
+        {
+          "fonte": "e10",
+          "entrada": 126.307,
+          "score": 0.3159
+        },
+        {
+          "fonte": "e10",
+          "entrada": 176.374,
+          "score": 0.3077
+        }
+      ],
+      "saida": 139.527,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m013",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 268.84,
+      "fim": 271.84,
+      "paragrafo": 22,
+      "props": {
+        "principal": "Adesivos e acabamento",
+        "sobrescrito": "Etapa 11"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e11",
+          "entrada": 20.058
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v086",
+      "tipo": "clipe",
+      "inicio": 271.84,
+      "fim": 274.72,
+      "paragrafo": 22,
+      "fonte": "e11",
+      "entrada": 45.334,
+      "selecao": "clip",
+      "busca": "applying a black SVJ decal on a red car",
+      "confianca": 0.3803,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 50.334,
+          "score": 0.377
+        },
+        {
+          "fonte": "e11",
+          "entrada": 256.9,
+          "score": 0.3754
+        },
+        {
+          "fonte": "e11",
+          "entrada": 195.334,
+          "score": 0.3721
+        }
+      ],
+      "saida": 49.366,
+      "movimento": "punch",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v087",
+      "tipo": "clipe",
+      "inicio": 274.72,
+      "fim": 276.64,
+      "paragrafo": 22,
+      "fonte": "e11",
+      "entrada": 51.006,
+      "selecao": "clip",
+      "busca": "applying a black SVJ decal on a red car",
+      "confianca": 0.377,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 257.573,
+          "score": 0.3754
+        },
+        {
+          "fonte": "e11",
+          "entrada": 196.006,
+          "score": 0.3721
+        },
+        {
+          "fonte": "e11",
+          "entrada": 231.115,
+          "score": 0.368
+        }
+      ],
+      "saida": 53.694,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v088",
+      "tipo": "clipe",
+      "inicio": 276.64,
+      "fim": 281.28,
+      "paragrafo": 22,
+      "fonte": "e11",
+      "entrada": 255.668,
+      "selecao": "clip",
+      "busca": "applying a black SVJ decal on a red car",
+      "confianca": 0.3754,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 194.85,
+          "score": 0.3721
+        },
+        {
+          "fonte": "e11",
+          "entrada": 230.65,
+          "score": 0.368
+        },
+        {
+          "fonte": "e11",
+          "entrada": 339.85,
+          "score": 0.3679
+        }
+      ],
+      "saida": 262.164,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v089",
+      "tipo": "clipe",
+      "inicio": 281.28,
+      "fim": 284.04,
+      "paragrafo": 23,
+      "fonte": "e11",
+      "entrada": 145.418,
+      "selecao": "clip",
+      "busca": "wheel alignment equipment on a car wheel",
+      "confianca": 0.3401,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 150.418,
+          "score": 0.3204
+        },
+        {
+          "fonte": "e11",
+          "entrada": 325.35,
+          "score": 0.3049
+        },
+        {
+          "fonte": "e11",
+          "entrada": 105.418,
+          "score": 0.3045
+        }
+      ],
+      "saida": 149.282,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v090",
+      "tipo": "clipe",
+      "inicio": 284.04,
+      "fim": 286.02,
+      "paragrafo": 23,
+      "fonte": "e11",
+      "entrada": 150.964,
+      "selecao": "clip",
+      "busca": "wheel alignment equipment on a car wheel",
+      "confianca": 0.3204,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 325.35,
+          "score": 0.3049
+        },
+        {
+          "fonte": "e11",
+          "entrada": 105.964,
+          "score": 0.3045
+        },
+        {
+          "fonte": "e11",
+          "entrada": 68.964,
+          "score": 0.2993
+        }
+      ],
+      "saida": 153.736,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v091",
+      "tipo": "clipe",
+      "inicio": 286.02,
+      "fim": 289.66,
+      "paragrafo": 23,
+      "fonte": "e11",
+      "entrada": 325.35,
+      "selecao": "clip",
+      "busca": "wheel alignment equipment on a car wheel",
+      "confianca": 0.3049,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 104.85,
+          "score": 0.3045
+        },
+        {
+          "fonte": "e11",
+          "entrada": 67.802,
+          "score": 0.2993
+        },
+        {
+          "fonte": "e11",
+          "entrada": 174.767,
+          "score": 0.2888
+        }
+      ],
+      "saida": 330.446,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v092",
+      "tipo": "clipe",
+      "inicio": 289.66,
+      "fim": 292.08,
+      "paragrafo": 23,
+      "fonte": "e11",
+      "entrada": 105.656,
+      "selecao": "clip",
+      "busca": "wheel alignment equipment on a car wheel",
+      "confianca": 0.3045,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e11",
+          "entrada": 68.656,
+          "score": 0.2993
+        },
+        {
+          "fonte": "e11",
+          "entrada": 174.767,
+          "score": 0.2888
+        },
+        {
+          "fonte": "e11",
+          "entrada": 110.656,
+          "score": 0.2883
+        }
+      ],
+      "saida": 109.044,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v093",
+      "tipo": "clipe",
+      "inicio": 292.08,
+      "fim": 294.88,
+      "paragrafo": 24,
+      "fonte": "e12",
+      "entrada": 159.967,
+      "selecao": "clip",
+      "busca": "microfiber cloth wiping a shiny red car",
+      "confianca": 0.3404,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e12",
+          "entrada": 162.417,
+          "score": 0.3379
+        },
+        {
+          "fonte": "e12",
+          "entrada": 121.498,
+          "score": 0.3346
+        },
+        {
+          "fonte": "e12",
+          "entrada": 126.565,
+          "score": 0.3268
+        }
+      ],
+      "saida": 163.887,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v094",
+      "tipo": "clipe",
+      "inicio": 294.88,
+      "fim": 296.84,
+      "paragrafo": 24,
+      "fonte": "e12",
+      "entrada": 162.417,
+      "selecao": "clip",
+      "busca": "microfiber cloth wiping a shiny red car",
+      "confianca": 0.3379,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e12",
+          "entrada": 122.087,
+          "score": 0.3346
+        },
+        {
+          "fonte": "e12",
+          "entrada": 127.153,
+          "score": 0.3268
+        },
+        {
+          "fonte": "e12",
+          "entrada": 152.545,
+          "score": 0.3217
+        }
+      ],
+      "saida": 165.161,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v095",
+      "tipo": "clipe",
+      "inicio": 296.84,
+      "fim": 300.54,
+      "paragrafo": 24,
+      "fonte": "e12",
+      "entrada": 120.868,
+      "selecao": "clip",
+      "busca": "microfiber cloth wiping a shiny red car",
+      "confianca": 0.3346,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e12",
+          "entrada": 126.417,
+          "score": 0.3268
+        },
+        {
+          "fonte": "e12",
+          "entrada": 151.417,
+          "score": 0.3217
+        },
+        {
+          "fonte": "e12",
+          "entrada": 146.417,
+          "score": 0.3193
+        }
+      ],
+      "saida": 126.048,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v096",
+      "tipo": "clipe",
+      "inicio": 300.54,
+      "fim": 303.12,
+      "paragrafo": 24,
+      "fonte": "e12",
+      "entrada": 126.719,
+      "selecao": "clip",
+      "busca": "microfiber cloth wiping a shiny red car",
+      "confianca": 0.3268,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e12",
+          "entrada": 152.111,
+          "score": 0.3217
+        },
+        {
+          "fonte": "e12",
+          "entrada": 147.111,
+          "score": 0.3193
+        },
+        {
+          "fonte": "e12",
+          "entrada": 61.986,
+          "score": 0.3186
+        }
+      ],
+      "saida": 130.331,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m014",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 303.12,
+      "fim": 306.12,
+      "paragrafo": 25,
+      "props": {
+        "principal": "A revelação",
+        "sobrescrito": "Etapa 12"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "e13",
+          "entrada": 67.65
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v097",
+      "tipo": "clipe",
+      "inicio": 306.12,
+      "fim": 308.86,
+      "paragrafo": 25,
+      "fonte": "e13",
+      "entrada": 47.232,
+      "selecao": "clip",
+      "busca": "car cover being pulled off a red supercar",
+      "confianca": 0.3694,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e13",
+          "entrada": 22.232,
+          "score": 0.3682
+        },
+        {
+          "fonte": "e13",
+          "entrada": 12.232,
+          "score": 0.3607
+        },
+        {
+          "fonte": "e13",
+          "entrada": 52.232,
+          "score": 0.3581
+        }
+      ],
+      "saida": 51.068,
+      "movimento": "zoom_in",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v098",
+      "tipo": "clipe",
+      "inicio": 308.86,
+      "fim": 310.8,
+      "paragrafo": 25,
+      "fonte": "e13",
+      "entrada": 22.792,
+      "selecao": "clip",
+      "busca": "car cover being pulled off a red supercar",
+      "confianca": 0.3682,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e13",
+          "entrada": 12.792,
+          "score": 0.3607
+        },
+        {
+          "fonte": "e13",
+          "entrada": 52.792,
+          "score": 0.3581
+        },
+        {
+          "fonte": "e13",
+          "entrada": 82.792,
+          "score": 0.3541
+        }
+      ],
+      "saida": 25.508,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "m015",
+      "tipo": "motion",
+      "template": "Comparacao",
+      "inicio": 310.8,
+      "fim": 316.8,
+      "paragrafo": 26,
+      "props": {
+        "rotulos": [
+          "ANTES",
+          "DEPOIS"
+        ],
+        "titulo": "Do ferro-velho à estrada"
+      },
+      "midias": {
+        "esquerda": {
+          "fonte": "e01",
+          "entrada": 14.0
+        },
+        "direita": {
+          "fonte": "e13",
+          "entrada": 70.0
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v099",
+      "tipo": "clipe",
+      "inicio": 316.8,
+      "fim": 319.34,
+      "paragrafo": 26,
+      "fonte": "e14",
+      "entrada": 6.022,
+      "selecao": "clip",
+      "busca": "red supercar driving on a road at sunset",
+      "confianca": 0.3485,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 127.372,
+          "score": 0.3485
+        },
+        {
+          "fonte": "e14",
+          "entrada": 37.372,
+          "score": 0.3322
+        },
+        {
+          "fonte": "e14",
+          "entrada": 197.372,
+          "score": 0.3317
+        }
+      ],
+      "saida": 9.578,
+      "movimento": "zoom_in",
+      "velocidade": 1.4,
+      "flash": true
+    },
+    {
+      "id": "v100",
+      "tipo": "clipe",
+      "inicio": 319.34,
+      "fim": 321.3,
+      "paragrafo": 26,
+      "fonte": "e14",
+      "entrada": 127.778,
+      "selecao": "clip",
+      "busca": "red supercar driving on a road at sunset",
+      "confianca": 0.3485,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 37.778,
+          "score": 0.3322
+        },
+        {
+          "fonte": "e14",
+          "entrada": 197.778,
+          "score": 0.3317
+        },
+        {
+          "fonte": "e14",
+          "entrada": 73.719,
+          "score": 0.3298
+        }
+      ],
+      "saida": 130.522,
+      "movimento": "punch",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v101",
+      "tipo": "clipe",
+      "inicio": 321.3,
+      "fim": 325.0,
+      "paragrafo": 26,
+      "fonte": "e14",
+      "entrada": 36.65,
+      "selecao": "clip",
+      "busca": "red supercar driving on a road at sunset",
+      "confianca": 0.3322,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 196.65,
+          "score": 0.3317
+        },
+        {
+          "fonte": "e14",
+          "entrada": 72.502,
+          "score": 0.3298
+        },
+        {
+          "fonte": "e14",
+          "entrada": 107.067,
+          "score": 0.3295
+        }
+      ],
+      "saida": 41.83,
+      "movimento": "zoom_out",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v102",
+      "tipo": "clipe",
+      "inicio": 325.0,
+      "fim": 327.8,
+      "paragrafo": 27,
+      "fonte": "e14",
+      "entrada": 222.19,
+      "selecao": "clip",
+      "busca": "taillights of a red supercar at dusk",
+      "confianca": 0.3329,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 197.19,
+          "score": 0.3267
+        },
+        {
+          "fonte": "e14",
+          "entrada": 232.178,
+          "score": 0.3265
+        },
+        {
+          "fonte": "e14",
+          "entrada": 207.19,
+          "score": 0.3199
+        }
+      ],
+      "saida": 226.11,
+      "movimento": "deriva_dir",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v103",
+      "tipo": "clipe",
+      "inicio": 327.8,
+      "fim": 329.54,
+      "paragrafo": 27,
+      "fonte": "e14",
+      "entrada": 197.932,
+      "selecao": "clip",
+      "busca": "taillights of a red supercar at dusk",
+      "confianca": 0.3267,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 232.919,
+          "score": 0.3265
+        },
+        {
+          "fonte": "e14",
+          "entrada": 207.932,
+          "score": 0.3199
+        },
+        {
+          "fonte": "e14",
+          "entrada": 187.932,
+          "score": 0.3116
+        }
+      ],
+      "saida": 200.368,
+      "movimento": "nenhum",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v104",
+      "tipo": "clipe",
+      "inicio": 329.54,
+      "fim": 333.52,
+      "paragrafo": 27,
+      "fonte": "e14",
+      "entrada": 231.65,
+      "selecao": "clip",
+      "busca": "taillights of a red supercar at dusk",
+      "confianca": 0.3265,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 206.65,
+          "score": 0.3199
+        },
+        {
+          "fonte": "e14",
+          "entrada": 186.65,
+          "score": 0.3116
+        },
+        {
+          "fonte": "e14",
+          "entrada": 51.65,
+          "score": 0.3113
+        }
+      ],
+      "saida": 237.222,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v105",
+      "tipo": "clipe",
+      "inicio": 333.52,
+      "fim": 335.84,
+      "paragrafo": 27,
+      "fonte": "e14",
+      "entrada": 207.526,
+      "selecao": "clip",
+      "busca": "taillights of a red supercar at dusk",
+      "confianca": 0.3199,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 187.526,
+          "score": 0.3116
+        },
+        {
+          "fonte": "e14",
+          "entrada": 52.526,
+          "score": 0.3113
+        },
+        {
+          "fonte": "e14",
+          "entrada": 23.301,
+          "score": 0.3095
+        }
+      ],
+      "saida": 210.774,
+      "movimento": "deriva_esq",
+      "velocidade": 1.4
+    },
+    {
+      "id": "v106",
+      "tipo": "clipe",
+      "inicio": 335.84,
+      "fim": 340.51,
+      "paragrafo": 27,
+      "fonte": "e14",
+      "entrada": 186.65,
+      "selecao": "clip",
+      "busca": "taillights of a red supercar at dusk",
+      "confianca": 0.3116,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "e14",
+          "entrada": 51.65,
+          "score": 0.3113
+        },
+        {
+          "fonte": "e14",
+          "entrada": 21.656,
+          "score": 0.3095
+        },
+        {
+          "fonte": "e14",
+          "entrada": 226.65,
+          "score": 0.309
+        }
+      ],
+      "saida": 193.188,
+      "movimento": "zoom_in",
+      "velocidade": 1.4
+    }
+  ],
+  "para_revisar": [],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

@@ -1,0 +1,35 @@
+{
+  "paragrafos": [
+    {
+      "capitulo": "",
+      "texto": "Você já reparou como uma edição muda a percepção do tempo? Neste vídeo de validação, três cenas de amostra ajudam a entender como o quadro, a voz e a legenda se combinam.",
+      "busca": "abstract shapes",
+      "busca_alternativa": "test pattern"
+    },
+    {
+      "capitulo": "",
+      "texto": "A narração guia a montagem. Primeiro ouvimos a ideia por inteiro. Depois escolhemos o momento certo para trocar de imagem e mantemos espaço para que o espectador consiga acompanhar cada frase.",
+      "busca": "abstract shapes",
+      "busca_alternativa": "test pattern"
+    },
+    {
+      "capitulo": "",
+      "texto": "Quando o ritmo e a imagem fecham juntos, a mensagem fica mais fácil de seguir. A prévia final permite revisar a voz, as legendas, as capas e os pequenos cortes antes de exportar o vídeo.",
+      "busca": "abstract shapes",
+      "busca_alternativa": "test pattern"
+    }
+  ],
+  "titulos": [
+    "Como ritmo, voz e imagem se combinam",
+    "Três cenas para testar a montagem"
+  ],
+  "descricao": "Validação local da narração, da edição e da exportação com mídia de amostra.",
+  "tags": [
+    "edição",
+    "validação"
+  ],
+  "thumbnail": {
+    "texto": "RITMO E *IMAGEM*",
+    "busca": "color shapes"
+  }
+}

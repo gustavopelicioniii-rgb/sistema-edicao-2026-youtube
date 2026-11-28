@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="fv-token" content="{{TOKEN}}">
+  <title>fv · estúdio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ff3b2f'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estatico/estilo.css">
+</head>
+<body>
+  <div class="grao" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a class="marca" href="#/novo" aria-label="fv estúdio — novo vídeo">
+      <span class="tally" id="tally" aria-hidden="true"></span>
+      <span class="marca-fv">fv</span><span class="marca-sep">/</span><span class="marca-nome">estúdio</span>
+    </a>
+    <div class="no-ar" id="no-ar">EM ESPERA</div>
+    <div class="timecode" id="timecode" aria-hidden="true">00:00:00:00</div>
+    <nav class="chaves" id="chaves" aria-label="Chaves configuradas"></nav>
+  </header>
+
+  <nav class="trilho" aria-label="Seções">
+    <a href="#/novo" data-rota="novo"><span class="k">1</span>Novo vídeo</a>
+    <a href="#/videos" data-rota="videos"><span class="k">2</span>Vídeos</a>
+    <a href="#/canais" data-rota="canais"><span class="k">3</span>Canais</a>
+    <a href="#/bibliotecas" data-rota="bibliotecas"><span class="k">4</span>Bibliotecas</a>
+    <a href="#/config" data-rota="config"><span class="k">5</span>Configuração</a>
+    <div class="fila-mini" id="fila-mini"></div>
+  </nav>
+
+  <main id="conteudo" class="conteudo" tabindex="-1"></main>
+  <div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/estatico/app-classico.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "versao": 1,
+  "episodio": "piloto-doc",
+  "perfil": "documentario-en",
+  "idioma": "en",
+  "fps": 30,
+  "duracao": 23.559,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [
+    {
+      "arquivo": "musicas/teste-sintetico-pad.wav",
+      "inicio": 0.0,
+      "fim": 23.559,
+      "entrada": 0.0,
+      "volume_db": -26,
+      "ducking": true,
+      "fade_s": 3.0
+    }
+  ],
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "fade",
+    "transicao_s": 0.35
+  },
+  "video": [
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 0.0,
+      "fim": 3.5,
+      "paragrafo": 1,
+      "props": {
+        "principal": "Apollo 11",
+        "sobrescrito": "Test pilot"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "amostra_sintetica_a",
+          "entrada": 1.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 3.5,
+      "fim": 10.2,
+      "paragrafo": 1,
+      "fonte": "amostra_sintetica_b",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.7
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoData",
+      "inicio": 10.2,
+      "fim": 14.2,
+      "paragrafo": 2,
+      "props": {
+        "principal": "July 20, 1969",
+        "apoio": "The lunar module lands on the Moon",
+        "sobrescrito": "Four days later"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "amostra_sintetica_a",
+          "entrada": 7.0
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 14.2,
+      "fim": 16.26,
+      "paragrafo": 2,
+      "fonte": "amostra_sintetica_b",
+      "entrada": 7.97,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 10.03
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 16.26,
+      "fim": 23.559,
+      "paragrafo": 3,
+      "fonte": "amostra_sintetica_b",
+      "entrada": 12.0,
+      "selecao": "clip",
+      "busca": "a bright fractal pattern",
+      "confianca": 0.3139,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "amostra_sintetica_a",
+          "entrada": 21.467,
+          "score": 0.2742
+        },
+        {
+          "fonte": "amostra_sintetica_b",
+          "entrada": 18.0,
+          "score": 0.2588
+        },
+        {
+          "fonte": "amostra_sintetica_a",
+          "entrada": 12.0,
+          "score": 0.2507
+        }
+      ],
+      "saida": 19.299
+    }
+  ],
+  "para_revisar": [],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

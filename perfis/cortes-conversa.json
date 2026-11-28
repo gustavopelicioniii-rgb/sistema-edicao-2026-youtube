@@ -1,0 +1,38 @@
+{
+  "_comentario": "Perfil de exemplo: cortes verticais de podcast/entrevista/vídeo falado. O áudio vem da própria fonte (fv recortar) e o quadro segue o rosto de quem fala.",
+  "idioma": "pt",
+  "formato": "vertical",
+  "identidade": {
+    "cor_primaria": "#ffd400",
+    "cor_secundaria": "#ffffff",
+    "cor_fundo": "#000000",
+    "fonte_titulo": "Arial Black",
+    "fonte_texto": "Arial",
+    "estilo": "neon"
+  },
+  "ritmo": {
+    "transicao": "corte",
+    "respiro_final_s": 0.3
+  },
+  "legendas": {
+    "ativas": true,
+    "modo": "palavra",
+    "fonte": "Arial Black",
+    "tamanho": 72,
+    "maiusculas": true,
+    "cor": "#ffffff",
+    "cor_destaque": "#ffd400",
+    "contorno": "#000000",
+    "espessura_contorno": 6,
+    "max_caracteres": 18,
+    "max_linhas": 1
+  },
+  "audio": {
+    "trilha_db": -26,
+    "ducking_intensidade": 6
+  },
+  "vertical": {
+    "enquadramento": "rosto_falante",
+    "rosto": { "transicao": "corte", "sem_rosto": "fundo_desfocado" }
+  }
+}

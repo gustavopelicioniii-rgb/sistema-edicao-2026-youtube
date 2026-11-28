@@ -1,0 +1,245 @@
+{
+  "versao": 1,
+  "episodio": "teste-roteiro-usuario",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 31.275,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 2.96,
+      "paragrafo": 1,
+      "fonte": "ia_198344fb69",
+      "entrada": 2.27,
+      "selecao": "clip",
+      "busca": "Massive ship floating ocean",
+      "confianca": 0.2736,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 5.23,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 2.96,
+      "fim": 4.62,
+      "paragrafo": 1,
+      "fonte": "pb_237249",
+      "entrada": 14.17,
+      "selecao": "clip",
+      "busca": "Massive ship floating ocean",
+      "confianca": 0.2744,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_237249",
+          "entrada": 8.17,
+          "score": 0.2709
+        },
+        {
+          "fonte": "pb_237249",
+          "entrada": 2.17,
+          "score": 0.2689
+        }
+      ],
+      "saida": 15.83,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.62,
+      "fim": 9.625,
+      "paragrafo": 1,
+      "fonte": "pb_237249",
+      "entrada": 6.498,
+      "selecao": "clip",
+      "busca": "Massive ship floating ocean",
+      "confianca": 0.2709,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_237249",
+          "entrada": 0.498,
+          "score": 0.2689
+        }
+      ],
+      "saida": 11.503,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 9.625,
+      "fim": 12.625,
+      "paragrafo": 2,
+      "props": {
+        "principal": "Princípio da Flutuação",
+        "sobrescrito": "Parte 1"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_669a091e57",
+          "entrada": 2.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 12.625,
+      "fim": 16.014,
+      "paragrafo": 2,
+      "fonte": "ia_669a091e57",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Water pushing ship upwards",
+      "confianca": 0.2908,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 3.389,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 16.014,
+      "fim": 19.014,
+      "paragrafo": 3,
+      "props": {
+        "principal": "Design do Casco",
+        "sobrescrito": "Parte 2"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_69ba85eda7",
+          "entrada": 2.25
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 19.014,
+      "fim": 22.659,
+      "paragrafo": 3,
+      "fonte": "ia_69ba85eda7",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Steel hull displacing water",
+      "confianca": 0.2951,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 3.645,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "m003",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 22.659,
+      "fim": 25.659,
+      "paragrafo": 4,
+      "props": {
+        "principal": "Conceito Fundamental",
+        "sobrescrito": "Parte 3"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "pb_3713",
+          "entrada": 6.04
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 25.659,
+      "fim": 28.76,
+      "paragrafo": 4,
+      "fonte": "pb_3713",
+      "entrada": 16.017,
+      "selecao": "clip",
+      "busca": "Ship resting on water",
+      "confianca": 0.2518,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_3713",
+          "entrada": 11.012,
+          "score": 0.2502
+        },
+        {
+          "fonte": "pb_3713",
+          "entrada": 0.968,
+          "score": 0.2497
+        }
+      ],
+      "saida": 19.118,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 28.76,
+      "fim": 31.275,
+      "paragrafo": 4,
+      "fonte": "pb_3713",
+      "entrada": 11.305,
+      "selecao": "clip",
+      "busca": "Ship resting on water",
+      "confianca": 0.2502,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_3713",
+          "entrada": 1.262,
+          "score": 0.2497
+        }
+      ],
+      "saida": 13.82,
+      "movimento": "zoom_in"
+    }
+  ],
+  "mistura": {
+    "alvo_imagens_pct": 50,
+    "origem_imagens": "ia",
+    "imagens_pct": 44.9,
+    "imagens_s": 9.99,
+    "clipes_s": 22.27
+  },
+  "para_revisar": [],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

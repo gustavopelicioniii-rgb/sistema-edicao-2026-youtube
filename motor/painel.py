@@ -1,0 +1,981 @@
+"""Painel local do estúdio (abre no navegador): http://127.0.0.1:8765
+
+Servidor HTTP da biblioteca padrão, só em 127.0.0.1. Cada ação pesada (produzir, criar canal, importar e
+indexar acervo) vira um trabalho numa fila de um por vez, rodando o próprio `fv.py` como subprocesso, com o
+log ao vivo no painel. Segurança: aceita só Host local (contra DNS rebinding), toda ação POST exige o token
+gerado na inicialização (embutido na página; outro site não consegue lê-lo) e nenhum valor de chave de API
+é enviado ao navegador — só se ela está configurada ou não.
+"""
+from __future__ import annotations
+
+import json
+import mimetypes
+import os
+import re
+import secrets
+import subprocess
+import sys
+import threading
+import time
+from collections import deque
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
+
+from .studio_fila import HistoricoFila
+from .studio_servicos import comando_transicao, studio_get, studio_post
+from .util import EPISODIOS, PERFIS, RAIZ, ErroFluxo, gravar_json, ler_json
+
+PASTA_WEB = RAIZ / "painel"
+NOME_OK = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+ETAPA_LOG = re.compile(r"^=== \[(\d+)/(\d+)\] (\w+) ===")
+PROGRESSO_LOG = re.compile(r"^\[progresso\] (\d+)/(\d+) ?(.*)$")
+TIPOS = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+         ".js": "application/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
+         ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".jpg": "image/jpeg",
+         ".jpeg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4", ".wav": "audio/wav", ".mp3": "audio/mpeg",
+         ".svg": "image/svg+xml"}
+
+
+# ------------------------------------------------------------------ fila de trabalhos
+class Fila:
+    """Um trabalho por vez (render e CLIP ocupam a CPU inteira); o resto espera na fila."""
+
+    def __init__(self, arquivo: Path | None = None):
+        self.historico = HistoricoFila(arquivo) if arquivo is not None else None
+        self.trabalhos = self.historico.carregar() if self.historico else []
+        self._ultima_gravacao = 0.0
+        self.lock = threading.Lock()
+        self.evento = threading.Event()
+        self._proc = None
+        threading.Thread(target=self._laco, daemon=True).start()
+
+    def adicionar(self, tipo: str, args: list[str], titulo: str, episodio: str | None = None,
+                  automacao: dict | None = None, depende_de: str | None = None) -> dict:
+        t = {"id": secrets.token_hex(4), "tipo": tipo, "args": [str(a) for a in args], "titulo": titulo,
+             "episodio": episodio, "status": "na_fila", "criado": _agora(), "inicio": None, "fim": None,
+             "etapa": None, "etapa_n": 0, "linhas": deque(maxlen=5000), "n": 0, "retorno": None}
+        if automacao:
+            t["automacao"] = {k: automacao.get(k) for k in ("id", "no", "tentativa")}
+        with self.lock:
+            if depende_de:
+                anterior = next((x for x in self.trabalhos if x["id"] == depende_de), None)
+                if not anterior or anterior["episodio"] != episodio:
+                    raise ErroFluxo("A tarefa anterior não pertence ao episódio.")
+                t["depende_de"] = depende_de
+            if episodio and not depende_de and any(x["episodio"] == episodio and x["status"] in ("na_fila", "rodando") for x in self.trabalhos):
+                raise ErroFluxo("O episódio já tem uma tarefa ativa.")
+            self._salvar(t)
+            self.trabalhos.append(t)
+        self.evento.set()
+        return t
+
+    def _salvar(self, t: dict):
+        if self.historico:
+            self.historico.salvar(t)
+
+    def resumo(self, t: dict) -> dict:
+        return {k: v for k, v in t.items() if k not in ("linhas", "args")} | {"comando": "fv " + " ".join(t["args"])}
+
+    def obter(self, tid: str) -> dict | None:
+        with self.lock:
+            return next((t for t in self.trabalhos if t["id"] == tid), None)
+
+    def ativo_do_episodio(self, nome: str) -> dict | None:
+        with self.lock:
+            for estado in ("rodando", "na_fila"):
+                trabalho = next((t for t in reversed(self.trabalhos)
+                                 if t["episodio"] == nome and t["status"] == estado), None)
+                if trabalho:
+                    return trabalho
+            return None
+
+    def ultimo_do_episodio(self, nome: str) -> dict | None:
+        with self.lock:
+            return next((t for t in reversed(self.trabalhos) if t["episodio"] == nome), None)
+
+    def ocupado(self) -> bool:
+        with self.lock:
+            return any(t["status"] in ("na_fila", "rodando") for t in self.trabalhos)
+
+    def cancelar(self, tid: str) -> bool:
+        t = self.obter(tid)
+        if not t:
+            return False
+        with self.lock:
+            if t["status"] == "na_fila":
+                t["status"], t["fim"] = "cancelado", _agora()
+                self._salvar(t)
+                return True
+            if t["status"] != "rodando" or self._proc is None:
+                return False
+            pid = self._proc.pid
+            t["cancelado"] = True
+        _matar_arvore(pid)
+        return True
+
+    def _proximo(self) -> dict | None:
+        with self.lock:
+            por_id = {t["id"]: t for t in self.trabalhos}
+            for t in self.trabalhos:
+                if t["status"] != "na_fila":
+                    continue
+                dependente = t.get("depende_de")
+                if dependente:
+                    estado = por_id.get(dependente, {}).get("status")
+                    if estado in ("na_fila", "rodando"):
+                        continue
+                    if estado != "ok":
+                        t["status"], t["fim"] = "cancelado", _agora()
+                        self._linha(t, "Tarefa cancelada porque a etapa anterior não terminou com sucesso.")
+                        self._salvar(t)
+                        continue
+                t["status"], t["inicio"] = "rodando", _agora()
+                self._salvar(t)
+                return t
+            return None
+
+    def _laco(self):
+        while True:
+            t = self._proximo()
+            if not t:
+                self.evento.wait(1.0)
+                self.evento.clear()
+                continue
+            try:
+                self._rodar(t)
+                self._depois(t)
+            except (ErroFluxo, OSError, ValueError) as e:
+                t["fim"] = t["fim"] or _agora()
+                if t["status"] == "rodando":
+                    t["status"] = "erro"
+                self._linha(t, f"[studio] {e}")
+                self._salvar(t)
+
+    def _automacao(self, t: dict, acao: str, **extras):
+        item = t.get("automacao")
+        if not item or not item.get("id"):
+            return None
+        return studio_post("automacoes", {"acao": acao, "execucao": item["id"],
+                                           "no": item["no"], "tentativa": item["tentativa"], **extras})
+
+    def _depois(self, t: dict):
+        if t.get("automacao"):
+            acao = {"ok": "concluir", "erro": "falhar", "cancelado": "interromper"}.get(t["status"])
+            if acao:
+                dados = self._automacao(t, acao, **({"erro": "Falha no motor. Consulte os logs da tarefa."} if acao == "falhar" else {}))
+                if dados and dados.get("comando"):
+                    self.adicionar("automacao", dados["comando"], t["titulo"], t["episodio"], dados.get("item"))
+        if t.get("episodio") and t["tipo"] in ("produzir", "automacao") and t.get("inicio"):
+            inicio = datetime.fromisoformat(t["inicio"])
+            fim = datetime.fromisoformat(t["fim"])
+            categoria = {"narracao": "narracao", "midia": "imagens", "render": "edicao",
+                         "verificar": "edicao", "shorts": "edicao"}.get(t.get("etapa"), "outros")
+            if (EPISODIOS / t["episodio"] / "episodio.json").is_file():
+                studio_post("custos", {"acao":"registrar", "id": f"fila-{t['id']}", "episodio": t["episodio"],
+                            "provedor": "Motor local", "operacao": t.get("etapa") or t["tipo"], "unidade": "segundos",
+                            "quantidade": max(0, (fim - inicio).total_seconds()), "origem": "local", "categoria": categoria})
+
+    def _rodar(self, t: dict):
+        try:
+            self._automacao(t, "iniciar")
+        except ErroFluxo as e:
+            t["status"], t["fim"] = "erro", _agora()
+            self._linha(t, str(e))
+            self._salvar(t)
+            return
+        env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+        try:
+            self._proc = subprocess.Popen([sys.executable, "-u", str(RAIZ / "fv.py"), *t["args"]], cwd=RAIZ,
+                                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                          encoding="utf-8", errors="replace", env=env, bufsize=1)
+        except OSError as e:
+            t["status"], t["fim"] = "erro", _agora()
+            self._linha(t, f"ERRO ao iniciar: {e}")
+            self._salvar(t)
+            return
+        for bruta in self._proc.stdout:
+            for linha in bruta.replace("\r", "\n").split("\n"):
+                if linha.strip() and not _ruido(linha):
+                    self._linha(t, linha.rstrip())
+        t["retorno"] = self._proc.wait()
+        self._proc = None
+        t["fim"] = _agora()
+        t["status"] = "cancelado" if t.get("cancelado") else ("ok" if t["retorno"] == 0 else "erro")
+        self._salvar(t)
+
+    def _linha(self, t: dict, linha: str):
+        p = PROGRESSO_LOG.match(linha.strip())
+        if p:  # contador da etapa ("Nesta etapa 3 de 10"): vai para o painel, não para o log
+            t["progresso"] = {"atual": int(p.group(1)), "total": int(p.group(2)), "msg": p.group(3), "etapa": t.get("etapa")}
+            agora = time.monotonic()
+            if agora - self._ultima_gravacao >= 2:
+                self._salvar(t)
+                self._ultima_gravacao = agora
+            return
+        m = ETAPA_LOG.match(linha.strip())
+        if m:
+            t["etapa_n"], t["etapa"] = int(m.group(1)), m.group(3)
+            t["etapa_total"] = int(m.group(2))
+            t["etapa_inicio"] = _agora()
+            t["progresso"] = None
+        t["linhas"].append(linha)
+        t["n"] += 1
+        agora = time.monotonic()
+        if m or agora - self._ultima_gravacao >= 2:
+            self._salvar(t)
+            self._ultima_gravacao = agora
+
+
+def _ruido(linha: str) -> bool:
+    """Progresso do yt-dlp e avisos repetitivos do desafio JS do YouTube não ajudam no painel."""
+    s = linha.strip()
+    return (s.startswith("[download]") and "%" in s and "100%" not in s) or "deno" in s or s.startswith("at ")
+
+
+def _matar_arvore(pid: int):
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
+    else:
+        try:
+            os.kill(pid, 15)
+        except OSError:
+            pass
+
+
+def _agora() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+# ------------------------------------------------------------------ dados para o painel
+def canais() -> list[dict]:
+    from .episodio import carregar_perfil
+    out = []
+    for p in sorted(PERFIS.glob("*.json")):
+        if p.stem.startswith("_"):
+            continue
+        try:
+            perfil = carregar_perfil(p.stem)
+        except (ErroFluxo, ValueError):
+            continue
+        est = perfil.get("estudio", {})
+        out.append({
+            "nome": p.stem, "idioma": perfil["idioma"], "formato": perfil["formato"],
+            "comentario": ler_json(p).get("_comentario", ""), "identidade": perfil["identidade"],
+            "ritmo": {k: perfil["ritmo"].get(k) for k in ("take_medio_s", "take_min_s", "take_max_s", "variacao", "transicao")},
+            "legendas": {k: perfil["legendas"].get(k) for k in ("modo", "maiusculas", "fonte")},
+            "movimentos": perfil.get("efeitos", {}).get("movimentos") or [],
+            "estudio": {"nicho": est.get("nicho"), "publico": est.get("publico"), "tom": est.get("tom"),
+                        "duracao_alvo_min": est.get("duracao_alvo_min"), "palavras_por_minuto": est.get("palavras_por_minuto"),
+                        "referencias": est.get("referencias") or [],
+                        "ideias": (est.get("guia") or {}).get("ideias_de_temas") or []},
+            "mistura": (est.get("midia") or {}).get("mistura") or {},
+            "aprendido": bool(est.get("referencias")),
+            "relatorio": (PERFIS / "estilos" / f"{p.stem}.md").exists(),
+        })
+    out.sort(key=lambda c: (not c["aprendido"], c["nome"]))
+    return out
+
+
+def validar_mistura(d: dict) -> dict:
+    """{'imagens_pct': 0..100 | None, 'origem_imagens': ...} vindo do painel."""
+    from .mistura import ORIGENS
+    pct = d.get("imagens_pct")
+    if pct in (None, "", "auto"):
+        pct = None
+    else:
+        try:
+            pct = round(max(0.0, min(100.0, float(pct))))
+        except (TypeError, ValueError) as e:
+            raise ErroFluxo("a % de imagens precisa ser um número de 0 a 100") from e
+    origem = d.get("origem_imagens") or "usuario_e_ia"
+    if origem not in ORIGENS:
+        raise ErroFluxo("origem das imagens inválida")
+    return {"imagens_pct": pct, "origem_imagens": origem}
+
+
+def salvar_mistura_canal(perfil: str, d: dict) -> dict:
+    arq = PERFIS / f"{perfil}.json"
+    if not arq.is_file():
+        raise ErroFluxo("canal não encontrado")
+    m = validar_mistura(d)
+    dados = ler_json(arq)
+    dados.setdefault("estudio", {}).setdefault("midia", {})["mistura"] = m
+    gravar_json(arq, dados)
+    return m
+
+
+def _mais_recente(pastas: list[Path], padroes: tuple[str, ...]) -> Path | None:
+    achados = [a for d in pastas if d.is_dir() for pad in padroes for a in d.glob(pad) if a.is_file()]
+    return max(achados, key=lambda a: a.stat().st_mtime) if achados else None
+
+
+def acompanhar(nome: str, fila: "Fila") -> dict:
+    """Tudo que a tela de acompanhamento precisa de um episódio: etapa, contador, tempos e uma prévia ao vivo."""
+    pasta = EPISODIOS / nome
+    cfg = ler_json(pasta / "episodio.json")
+    t = fila.ativo_do_episodio(nome) or fila.ultimo_do_episodio(nome)
+    etapas = (ler_json(pasta / "trabalho" / "producao.json", {}) or {}).get("etapas") or {}
+    tl = ler_json(pasta / "timeline.json", {}) or {}
+    narr = ler_json(pasta / "trabalho" / "narracao.json", {}) or {}
+    pub = ler_json(pasta / "saida" / "publicacao.json", {}) or {}
+    rodando = bool(t and t["status"] in ("rodando", "na_fila"))
+    etapa = t.get("etapa") if t else None
+    finais = sorted((pasta / "saida").glob("*_horizontal.mp4")) or sorted((pasta / "saida").glob("*.mp4"))
+    previa, tipo = None, None
+    if rodando and etapa == "render":
+        previa = _mais_recente([pasta / "trabalho" / "segmentos" / "horizontal"], ("*.mp4",))
+    elif rodando and etapa in ("midia", "analisar", "timeline"):
+        previa = _mais_recente([pasta / "fontes", pasta / "trabalho" / "imagens_ia"], ("*.mp4", "*.jpg"))
+    if previa is None and finais and not (rodando and etapa in ("roteiro", "narracao", "midia", "analisar", "timeline", "render")):
+        previa = finais[0]
+    if previa is not None:
+        tipo = "imagem" if previa.suffix.lower() in (".jpg", ".png") else "video"
+    thumbs = sorted((pasta / "saida").glob("thumbnail_*.jpg"))
+    return {
+        "nome": nome, "perfil": cfg.get("perfil"), "criado": cfg.get("criado"),
+        "titulo": pub.get("titulo") or (cfg.get("estudio") or {}).get("tema") or nome,
+        "trabalho": fila.resumo(t) if t else None,
+        "linhas": list(t["linhas"])[-60:] if t else [],
+        "etapas": etapas,
+        "duracao_video_s": tl.get("duracao") or narr.get("duracao"),
+        "mistura": tl.get("mistura"),
+        "previa": {"tipo": tipo, "url": _url(nome, previa.relative_to(pasta)) + f"?v={int(previa.stat().st_mtime)}"} if previa else None,
+        "thumbnail": _url(nome, thumbs[0].relative_to(pasta)) if thumbs else None,
+        "video": _url(nome, finais[0].relative_to(pasta)) if finais else None,
+        "arquivos": [{"nome": a.name, "url": _url(nome, a.relative_to(pasta)), "mb": round(a.stat().st_size / 1e6, 1)}
+                     for a in sorted((pasta / "saida").glob("*")) if a.is_file()],
+    }
+
+
+def _url(ep: str, rel: Path | str) -> str:
+    return f"/arquivo/{ep}/{Path(rel).as_posix()}"
+
+
+def _video_de(pasta: Path, nome: str, perfil: str | None) -> Path | None:
+    saida = pasta / "saida"
+    if not saida.exists():
+        return None
+    preferido = saida / f"{nome}_{perfil}_horizontal.mp4"
+    if preferido.exists():
+        return preferido
+    mp4s = sorted(saida.glob("*.mp4"), key=lambda p: -p.stat().st_mtime)
+    return mp4s[0] if mp4s else None
+
+
+def status_episodio(pasta: Path, fila: Fila | None) -> tuple[str, str | None]:
+    if fila:
+        t = fila.ativo_do_episodio(pasta.name)
+        if t:
+            return ("produzindo" if t["status"] == "rodando" else "na_fila"), t.get("etapa")
+    etapas = (ler_json(pasta / "trabalho" / "producao.json", {}) or {}).get("etapas", {})
+    if etapas.get("verificar", {}).get("status") == "ok":
+        return "pronto", None
+    erro = next((k for k, v in etapas.items() if v.get("status") == "erro"), None)
+    if erro:
+        return "erro", erro
+    if fila:
+        ultimo = fila.ultimo_do_episodio(pasta.name)
+        if ultimo and ultimo["status"] == "interrompido":
+            return "incompleto", ultimo.get("etapa")
+    if etapas:
+        return "incompleto", list(etapas)[-1]
+    return ("editado" if _video_de(pasta, pasta.name, None) else "vazio"), None
+
+
+def episodios(fila: Fila | None = None) -> list[dict]:
+    out = []
+    for cfg_p in EPISODIOS.glob("*/episodio.json"):
+        pasta = cfg_p.parent
+        try:
+            cfg = ler_json(cfg_p)
+        except (ErroFluxo, ValueError):
+            continue
+        pub = ler_json(pasta / "saida" / "publicacao.json", {}) or {}
+        rot = ler_json(pasta / "roteiro.json", {}) if (pasta / "roteiro.json").exists() else {}
+        titulo = pub.get("titulo") or (rot.get("titulos") or [None])[0] or cfg.get("titulo") or pasta.name
+        thumb = pasta / "saida" / "thumbnail_1.jpg"
+        if pub.get("thumbnail") and Path(pub["thumbnail"]).exists():
+            thumb = Path(pub["thumbnail"])
+        quadros = sorted((pasta / "saida").glob("*_quadros.jpg")) if (pasta / "saida").exists() else []
+        capa = thumb if thumb.exists() else (quadros[0] if quadros else None)
+        video = _video_de(pasta, pasta.name, cfg.get("perfil"))
+        status, etapa = status_episodio(pasta, fila)
+        mt = max((p.stat().st_mtime for p in (pasta / "trabalho" / "producao.json", cfg_p, video or cfg_p) if p.exists()))
+        out.append({"nome": pasta.name, "perfil": cfg.get("perfil"), "titulo": titulo,
+                    "tema": (cfg.get("estudio") or {}).get("tema"), "status": status, "etapa": etapa,
+                    "capa": _url(pasta.name, capa.relative_to(pasta)) if capa else None,
+                    "video": _url(pasta.name, video.relative_to(pasta)) if video else None,
+                    "duracao_s": pub.get("duracao_s"), "atualizado": datetime.fromtimestamp(mt).strftime("%Y-%m-%d %H:%M"),
+                    "_mt": mt})
+    out.sort(key=lambda e: -e.pop("_mt"))
+    return out
+
+
+def detalhe(nome: str, fila: Fila | None = None) -> dict:
+    pasta = EPISODIOS / nome
+    if not (pasta / "episodio.json").exists():
+        raise ErroFluxo(f"episódio não encontrado: {nome}")
+    cfg = ler_json(pasta / "episodio.json")
+    prod = ler_json(pasta / "trabalho" / "producao.json", {}) or {}
+    rot = ler_json(pasta / "roteiro.json", {}) if (pasta / "roteiro.json").exists() else {}
+    pub = ler_json(pasta / "saida" / "publicacao.json", {}) if (pasta / "saida" / "publicacao.json").exists() else {}
+    saida = pasta / "saida"
+    thumbs = sorted(saida.glob("thumbnail_*.jpg")) if saida.exists() else []
+    video = _video_de(pasta, nome, cfg.get("perfil"))
+    folha = sorted(saida.glob("*_quadros.jpg")) if saida.exists() else []
+    status, etapa = status_episodio(pasta, fila)
+    t = (fila.ativo_do_episodio(nome) or fila.ultimo_do_episodio(nome)) if fila else None
+    principal = Path(pub["thumbnail"]).name if pub.get("thumbnail") else (thumbs[0].name if thumbs else None)
+    return {
+        "nome": nome, "perfil": cfg.get("perfil"), "estudio": cfg.get("estudio") or {}, "status": status, "etapa": etapa,
+        "etapas": prod.get("etapas", {}),
+        "roteiro": {"titulos": rot.get("titulos") or [], "descricao": rot.get("descricao", ""), "tags": rot.get("tags") or [],
+                    "thumbnail": rot.get("thumbnail") or {}, "paragrafos": len(rot.get("paragrafos") or []),
+                    "gerado": rot.get("_gerado") or {}},
+        "publicacao": pub,
+        "arquivos": {"video": _url(nome, video.relative_to(pasta)) if video else None,
+                     "thumbnails": [{"nome": p.name, "url": _url(nome, p.relative_to(pasta)), "principal": p.name == principal}
+                                    for p in thumbs],
+                     "comparacao": _url(nome, "saida/thumbnails.jpg") if (saida / "thumbnails.jpg").exists() else None,
+                     "folha": _url(nome, folha[0].relative_to(pasta)) if folha else None,
+                     "publicar_md": _url(nome, "saida/PUBLICAR.md") if (saida / "PUBLICAR.md").exists() else None,
+                     "roteiro_txt": _url(nome, "roteiro.txt") if (pasta / "roteiro.txt").exists() else None,
+                     "narracao": _url(nome, "narracao.wav") if (pasta / "narracao.wav").exists() else None,
+                     "timeline": _url(nome, "timeline.json") if (pasta / "timeline.json").exists() else None,
+                     "shorts": [{**s, "url": _url(nome, Path(s["arquivo"]).relative_to(pasta))}
+                                for s in pub.get("shorts") or [] if Path(s["arquivo"]).exists()]},
+        "trabalho": fila.resumo(t) if t else None,
+    }
+
+
+def escolher(nome: str, titulo: str | None, thumbnail: str | None) -> dict:
+    from .publicacao import publicar_md
+    pasta = EPISODIOS / nome
+    p_json = pasta / "saida" / "publicacao.json"
+    if not p_json.exists():
+        raise ErroFluxo("o pacote de publicação ainda não existe (rode a etapa publicacao)")
+    p = ler_json(p_json)
+    if titulo:
+        todos = [p["titulo"], *p.get("titulos_alternativos", [])]
+        if titulo not in todos:
+            raise ErroFluxo("título fora das opções geradas")
+        p["titulo"], p["titulos_alternativos"] = titulo, [t for t in todos if t != titulo]
+    if thumbnail:
+        alvo = pasta / "saida" / Path(thumbnail).name
+        if not alvo.exists() or not alvo.name.startswith("thumbnail_"):
+            raise ErroFluxo("thumbnail inválida")
+        p["thumbnail"] = str(alvo)
+    gravar_json(p_json, p)
+    (pasta / "saida" / "PUBLICAR.md").write_text(publicar_md(p), encoding="utf-8")
+    return p
+
+
+def configuracao() -> dict:
+    from .config import ENV, chave, recarregar_env
+    from .roteirista import claude_code_cli, ollama_modelos
+    from .narrador import PASTA_PIPER
+    from . import biblioteca, imagens_ia
+    recarregar_env()  # o usuário pode ter acabado de editar o .env
+    libs = biblioteca.listar()
+    return {
+        "downloads": str(Path.home() / "Downloads"),
+        "chaves": {k: bool(chave(k)) for k in ("ANTHROPIC_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ELEVENLABS_API_KEY",
+                                               "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")},
+        "ia_imagens": imagens_ia.disponivel(),
+        "ia_aviso": imagens_ia.problema_chaves(),
+        "ia_uso": imagens_ia.resumo_uso(),
+        "env_existe": ENV.exists(),
+        "claude_code": bool(claude_code_cli()),
+        "claude_code_aninhado": bool(os.environ.get("CLAUDECODE")),  # painel aberto de dentro do Claude Code
+        "ollama": ollama_modelos(),
+        "vozes_piper": sorted(p.stem for p in PASTA_PIPER.glob("*.onnx")) if PASTA_PIPER.exists() else [],
+        "bibliotecas": libs,
+        "acervo_videos": sum(l["arquivos"] for l in libs if l["tipo"] == "video"),
+        "trilhas": sum(l["arquivos"] for l in libs if l["tipo"] == "musica"),
+    }
+
+
+def abrir_env() -> str:
+    from .config import ENV
+    if not ENV.exists():
+        exemplo = RAIZ / ".env.exemplo"
+        ENV.write_text(exemplo.read_text(encoding="utf-8") if exemplo.exists() else "", encoding="utf-8")
+    subprocess.Popen(["notepad.exe", str(ENV)] if os.name == "nt" else ["xdg-open", str(ENV)])
+    return str(ENV)
+
+
+def abrir_pasta(nome: str) -> str:
+    pasta = EPISODIOS / nome
+    alvo = pasta / "saida" if (pasta / "saida").exists() else pasta
+    if os.name == "nt":
+        os.startfile(alvo)  # noqa: S606 — abre o Explorer na pasta do próprio episódio
+    return str(alvo)
+
+
+def intervalo(cabecalho: str | None, tamanho: int) -> tuple[int, int] | None:
+    """'bytes=100-199' -> (100, 199). None = arquivo inteiro. Inválido -> ValueError."""
+    if not cabecalho:
+        return None
+    m = re.fullmatch(r"bytes=(\d*)-(\d*)", cabecalho.strip())
+    if not m or (not m.group(1) and not m.group(2)):
+        raise ValueError(cabecalho)
+    if m.group(1):
+        a = int(m.group(1))
+        b = int(m.group(2)) if m.group(2) else tamanho - 1
+    else:  # sufixo: os últimos N bytes
+        a, b = max(0, tamanho - int(m.group(2))), tamanho - 1
+    b = min(b, tamanho - 1)
+    if a > b or a >= tamanho:
+        raise ValueError(cabecalho)
+    return a, b
+
+
+def caminho_seguro(base: Path, rel: str) -> Path:
+    alvo = (base / unquote(rel)).resolve()
+    if base.resolve() not in alvo.parents and alvo != base.resolve():
+        raise ErroFluxo("caminho fora da pasta permitida")
+    return alvo
+
+
+# ------------------------------------------------------------------ HTTP
+class Painel(BaseHTTPRequestHandler):
+    server_version = "fv-painel/1.0"
+    fila: Fila = None  # definido em servir()
+    token: str = ""
+    porta: int = 0
+
+    def log_message(self, *_):  # silencioso (o log útil é o dos trabalhos)
+        pass
+
+    # ---- utilidades
+    def _host_ok(self) -> bool:
+        h = (self.headers.get("Host") or "").lower()
+        return h in (f"127.0.0.1:{self.porta}", f"localhost:{self.porta}")
+
+    def _json(self, dados, codigo: int = 200):
+        corpo = json.dumps(dados, ensure_ascii=False).encode("utf-8")
+        self.send_response(codigo)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(corpo)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(corpo)
+
+    def _erro(self, codigo: int, msg: str):
+        self._json({"erro": msg}, codigo)
+
+    def _importar_narracao(self, nome: str) -> dict:
+        """Grava a narração enviada pelo painel como narracao.wav (48 kHz mono), guardando a anterior.
+        Sem trabalho/narracao.json, o fv trata o áudio como seu e nunca o sobrescreve sem --forcar."""
+        from .util import duracao, exigir, rodar
+        pasta = EPISODIOS / nome
+        if not (pasta / "episodio.json").is_file():
+            raise ErroFluxo("Episódio não encontrado.")
+        tipo = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if not tipo.startswith("audio/"):
+            raise ErroFluxo("Envie um arquivo de áudio (WAV ou MP3).")
+        n = int(self.headers.get("Content-Length") or 0)
+        if not 0 < n <= 500 * 1024 * 1024:
+            raise ErroFluxo("O áudio precisa ter entre 1 byte e 500 MB.")
+        ext = ".mp3" if "mpeg" in tipo or "mp3" in tipo else ".m4a" if "mp4" in tipo or "m4a" in tipo else ".wav"
+        trabalho = pasta / "trabalho"
+        trabalho.mkdir(exist_ok=True)
+        bruto = trabalho / f"narracao_importada{ext}"
+        resta = n
+        with open(bruto, "wb") as f:
+            while resta > 0:
+                bloco = self.rfile.read(min(1 << 20, resta))
+                if not bloco:
+                    raise ErroFluxo("O envio do áudio foi interrompido.")
+                f.write(bloco)
+                resta -= len(bloco)
+        novo = trabalho / "narracao_importada_48k.wav"
+        try:
+            rodar([exigir("ffmpeg"), "-y", "-v", "error", "-i", bruto, "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", novo])
+        except ErroFluxo as e:
+            raise ErroFluxo("Não consegui ler esse áudio. Confira se o arquivo abre num player.") from e
+        destino = pasta / "narracao.wav"
+        if destino.exists():
+            destino.replace(trabalho / "narracao.anterior.wav")
+        novo.replace(destino)
+        (trabalho / "narracao.json").unlink(missing_ok=True)
+        return {"ok": True, "arquivo": "narracao.wav", "duracao_s": round(duracao(destino), 2),
+                "proximo": "Rode de novo a partir de Análise para montar o vídeo com este áudio."}
+
+    def _corpo(self) -> dict:
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > 1_000_000:
+            raise ErroFluxo("pedido grande demais")
+        return json.loads(self.rfile.read(n).decode("utf-8") or "{}") if n else {}
+
+    def _arquivo(self, alvo: Path, cache: bool = False):
+        if not alvo.exists() or not alvo.is_file():
+            return self._erro(404, "arquivo não encontrado")
+        tamanho = alvo.stat().st_size
+        try:
+            faixa = intervalo(self.headers.get("Range"), tamanho)
+        except ValueError:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{tamanho}")
+            self.end_headers()
+            return
+        a, b = faixa or (0, tamanho - 1)
+        self.send_response(206 if faixa else 200)
+        self.send_header("Content-Type", TIPOS.get(alvo.suffix.lower()) or mimetypes.guess_type(alvo.name)[0]
+                         or "application/octet-stream")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(b - a + 1 if tamanho else 0))
+        if faixa:
+            self.send_header("Content-Range", f"bytes {a}-{b}/{tamanho}")
+        self.send_header("Cache-Control", "max-age=3600" if cache else "no-cache")
+        self.end_headers()
+        if self.command == "HEAD" or not tamanho:
+            return
+        try:
+            with open(alvo, "rb") as f:
+                f.seek(a)
+                resta = b - a + 1
+                while resta > 0:
+                    bloco = f.read(min(1 << 20, resta))
+                    if not bloco:
+                        break
+                    self.wfile.write(bloco)
+                    resta -= len(bloco)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass  # o navegador cancela pedaços de vídeo o tempo todo ao avançar/voltar
+
+    # ---- GET
+    def do_HEAD(self):
+        self.do_GET()
+
+    def do_GET(self):
+        if not self._host_ok():
+            return self._erro(403, "host não permitido")
+        u = urlparse(self.path)
+        partes = [p for p in u.path.split("/") if p]
+        try:
+            if not partes or partes == ["classico"]:
+                html = (PASTA_WEB / ("classico.html" if partes else "index.html")).read_text(encoding="utf-8").replace("{{TOKEN}}", self.token)
+                corpo = html.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(corpo)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                return self.wfile.write(corpo)
+            if partes[0] == "estatico" and len(partes) == 2:
+                return self._arquivo(caminho_seguro(PASTA_WEB, partes[1]))
+            if partes[0] == "arquivo" and len(partes) >= 3 and NOME_OK.match(partes[1]):
+                return self._arquivo(caminho_seguro(EPISODIOS / partes[1], "/".join(partes[2:])))
+            if partes[0] != "api":
+                return self._erro(404, "não encontrado")
+            rota = partes[1:]
+            if len(rota) == 2 and rota[0] == "studio":
+                params = {key: valores[-1] for key, valores in parse_qs(u.query).items()}
+                dados = studio_get(rota[1], params)
+                if rota[1] == "eventos" and isinstance(dados, dict):
+                    recentes = [self.fila.resumo(t) for t in list(self.fila.trabalhos)[-15:]][::-1]
+                    dados["items"] = (dados.get("items") or []) + [
+                        {"criado": t["fim"] or t["inicio"] or t["criado"],
+                         "mensagem": f"{t['titulo']} · {t.get('etapa') or t['tipo']} · {t['status']}"}
+                        for t in recentes
+                    ]
+                    dados["items"].sort(key=lambda t: str(t.get("criado") or t.get("data") or ""), reverse=True)
+                return self._json(dados)
+            if len(rota) == 2 and rota[0] == "acompanhar" and NOME_OK.match(rota[1]):
+                if not (EPISODIOS / rota[1] / "episodio.json").is_file():
+                    return self._erro(404, "episódio não encontrado")
+                return self._json(acompanhar(rota[1], self.fila))
+            if rota == ["estado"]:
+                trabalhos = [self.fila.resumo(t) for t in self.fila.trabalhos[-30:]]
+                return self._json({"ocupado": self.fila.ocupado(), "trabalhos": trabalhos})
+            if rota == ["canais"]:
+                return self._json(canais())
+            if len(rota) == 3 and rota[0] == "canal" and rota[2] == "relatorio" and NOME_OK.match(rota[1]):
+                p = PERFIS / "estilos" / f"{rota[1]}.md"
+                return self._json({"markdown": p.read_text(encoding="utf-8") if p.exists() else ""})
+            if rota == ["episodios"]:
+                return self._json(episodios(self.fila))
+            if len(rota) == 2 and rota[0] == "episodio" and NOME_OK.match(rota[1]):
+                return self._json(detalhe(rota[1], self.fila))
+            if len(rota) == 3 and rota[0] == "episodio" and rota[2] == "imagens" and NOME_OK.match(rota[1]):
+                from .episodio import Episodio
+                from .imagens_usuario import listar
+                return self._json(listar(Episodio.abrir(rota[1])))
+            if len(rota) == 2 and rota[0] == "trabalho":
+                t = self.fila.obter(rota[1])
+                if not t:
+                    return self._erro(404, "trabalho não encontrado")
+                desde = int((parse_qs(u.query).get("desde") or ["0"])[0])
+                linhas = list(t["linhas"])
+                inicio_buffer = t["n"] - len(linhas)
+                novas = linhas[max(0, desde - inicio_buffer):]
+                return self._json({**self.fila.resumo(t), "linhas": novas, "n": t["n"]})
+            if rota == ["config"]:
+                return self._json(configuracao())
+            return self._erro(404, "rota não encontrada")
+        except ErroFluxo as e:
+            return self._erro(400, str(e))
+
+    # ---- POST
+    def do_POST(self):
+        if not self._host_ok():
+            return self._erro(403, "host não permitido")
+        if not secrets.compare_digest(self.headers.get("X-FV-Token") or "", self.token):
+            return self._erro(403, "token inválido (recarregue a página)")
+        rota = [p for p in urlparse(self.path).path.split("/") if p][1:]
+        if len(rota) == 3 and rota[0] == "canal" and rota[2] in ("capa", "avatar") and NOME_OK.match(rota[1]):
+            try:  # corpo é a própria imagem
+                from .canal_visual import salvar_upload
+                tipo_img = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                n = int(self.headers.get("Content-Length") or 0)
+                if not tipo_img.startswith("image/") or not 0 < n <= 15 * 1024 * 1024:
+                    raise ErroFluxo("envie uma imagem (JPG, PNG ou WebP) de até 15 MB")
+                return self._json({"url": salvar_upload(rota[1], rota[2], self.rfile.read(n))})
+            except ErroFluxo as e:
+                return self._erro(400, str(e))
+        if len(rota) == 3 and rota[0] == "episodio" and rota[2] in ("imagens", "imagens-remover") and NOME_OK.match(rota[1]):
+            try:  # imagens do usuário: o corpo do envio é a própria imagem
+                from urllib.parse import unquote as _unq
+                from .episodio import Episodio
+                from . import imagens_usuario
+                ep = Episodio.abrir(rota[1])
+                n = int(self.headers.get("Content-Length") or 0)
+                if rota[2] == "imagens-remover":
+                    d = json.loads(self.rfile.read(n).decode("utf-8") or "{}") if 0 < n <= 10000 else {}
+                    return self._json(imagens_usuario.remover(ep, str(d.get("id") or "")))
+                tipo_img = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if not tipo_img.startswith("image/") or not 0 < n <= imagens_usuario.LIMITE_MB * 1024 * 1024:
+                    raise ErroFluxo(f"envie uma imagem (JPG, PNG ou WebP) de até {imagens_usuario.LIMITE_MB} MB")
+                par = (self.headers.get("X-Paragrafo") or "").strip()
+                item = imagens_usuario.importar(ep, self.rfile.read(n), _unq(self.headers.get("X-Nome-Arquivo") or ""),
+                                                int(par) if par.isdigit() else None)
+                return self._json(item)
+            except (ErroFluxo, ValueError) as e:
+                return self._erro(400, str(e))
+        if len(rota) == 3 and rota[0] == "episodio" and rota[2] == "narracao-arquivo" and NOME_OK.match(rota[1]):
+            try:  # corpo é o próprio arquivo de áudio (pode ter dezenas de MB), não JSON
+                return self._json(self._importar_narracao(rota[1]))
+            except ErroFluxo as e:
+                return self._erro(400, str(e))
+        try:
+            d = self._corpo()
+            if len(rota) == 2 and rota[0] == "studio":
+                if rota[1] == "mover":
+                    cmd = comando_transicao(d)
+                    t = self.fila.adicionar("produzir", cmd, f"Avançar {cmd[1]}", cmd[1])
+                    return self._json(self.fila.resumo(t))
+                dados = studio_post(rota[1], d)
+                if rota[1] == "automacoes" and isinstance(dados, dict):
+                    args = dados.get("comando") or dados.get("args")
+                    if isinstance(args, list) and len(args) > 1 and args[0] in ("produzir", "pesquisar"):
+                        item = dados.get("item") or {}
+                        episodio = item.get("episodio") or dados.get("episodio")
+                        t = self.fila.adicionar("automacao", args, f"Automação · {episodio}", episodio, item)
+                        return self._json({**dados, "trabalho": self.fila.resumo(t)})
+                if rota[1] == "midia" and isinstance(dados, dict) and dados.get("comando"):
+                    args = dados["comando"]
+                    nome = d.get("episodio")
+                    if args[0] == "trocar" and nome and NOME_OK.fullmatch(nome):
+                        t = self.fila.adicionar("midia", args, f"Trocar mídia · {nome}", nome)
+                        # trocar só altera a timeline; o render (com cache: só o take trocado) vem logo atrás na fila
+                        r = self.fila.adicionar("produzir", ["produzir", nome, "--de", "render"],
+                                                f"Renderizar {nome}", nome, depende_de=t["id"])
+                        return self._json({**dados, "trabalho": self.fila.resumo(t), "render": self.fila.resumo(r)})
+                return self._json(dados)
+            if rota == ["produzir"]:
+                return self._json(self._produzir(d))
+            if len(rota) == 3 and rota[0] == "canal" and NOME_OK.match(rota[1]) and rota[2] == "mistura":
+                return self._json({"mistura": salvar_mistura_canal(rota[1], d)})
+            if len(rota) == 3 and rota[0] == "canal" and NOME_OK.match(rota[1]) and rota[2] in ("visual-auto", "visual-remover"):
+                from . import canal_visual
+                if rota[2] == "visual-auto":
+                    return self._json(canal_visual.gerar_automatico(rota[1], bool(d.get("capa", True)),
+                                                                    bool(d.get("avatar", True)), d.get("nome")))
+                canal_visual.remover(rota[1], d.get("tipo", ""))
+                return self._json({"ok": True})
+            if len(rota) == 3 and rota[0] == "episodio" and NOME_OK.match(rota[1]):
+                nome, acao = rota[1], rota[2]
+                if acao == "mistura":  # % de imagens só deste vídeo; refaz a partir da mídia
+                    if not (EPISODIOS / nome / "episodio.json").is_file():
+                        raise ErroFluxo("Episódio não encontrado.")
+                    m = validar_mistura(d)
+                    args = ["produzir", nome, "--de", "midia", "--imagens-pct",
+                            "auto" if m["imagens_pct"] is None else str(m["imagens_pct"]), "--origem-imagens", m["origem_imagens"]]
+                    t = self.fila.adicionar("produzir", args, f"Mistura {nome}", nome)
+                    return self._json({**self.fila.resumo(t), "mistura": m})
+                if acao == "retomar":
+                    if not (EPISODIOS / nome / "episodio.json").is_file():
+                        raise ErroFluxo("Episódio não encontrado.")
+                    args = ["produzir", nome]
+                    from .estudio import ETAPAS
+                    for campo in ("de", "ate"):
+                        if d.get(campo):
+                            if d[campo] not in ETAPAS:
+                                raise ErroFluxo("Etapa inválida.")
+                            args += [f"--{campo}", d[campo]]
+                    voz = d.get("voz")
+                    if voz in ("piper", "windows", "elevenlabs"):
+                        args += ["--voz", voz]
+                    if d.get("llm") in ("auto", "claude", "claude-code", "ollama", "manual"):
+                        args += ["--llm", d["llm"]]
+                    if d.get("de") and d.get("ate") and ETAPAS.index(d["de"]) > ETAPAS.index(d["ate"]):
+                        raise ErroFluxo("A etapa final deve vir depois da inicial.")
+                    for e in d.get("refazer") or []:
+                        if e not in ETAPAS:
+                            raise ErroFluxo("Etapa inválida.")
+                        args += ["--refazer", e]
+                    t = self.fila.adicionar("produzir", args, f"Retomar {nome}", nome)
+                    return self._json(self.fila.resumo(t))
+                if acao == "escolher":
+                    return self._json(escolher(nome, d.get("titulo"), d.get("thumbnail")))
+                if acao == "abrir":
+                    return self._json({"pasta": abrir_pasta(nome)})
+            if rota == ["canal"]:
+                nome = (d.get("nome") or "").strip().lower().replace(" ", "-")
+                refs = [r.strip() for r in d.get("referencias") or [] if r.strip()]
+                if not NOME_OK.match(nome) or not 1 <= len(refs) <= 5:
+                    raise ErroFluxo("nome do canal (letras, números, - e _) e de 1 a 5 links de referência")
+                args = ["canal", nome, *sum((["--referencia", r] for r in refs), [])]
+                for campo in ("nicho", "publico", "idioma"):
+                    if d.get(campo):
+                        args += [f"--{campo}", d[campo]]
+                args += ["--minutos", str(d.get("minutos") or 8)]
+                if d.get("forcar"):
+                    args.append("--forcar")
+                return self._json(self.fila.resumo(self.fila.adicionar("canal", args, f"Canal {nome}")))
+            if rota == ["acervo", "importar"]:
+                if not d.get("pasta"):
+                    raise ErroFluxo("informe a pasta onde estão os arquivos baixados")
+                args = ["acervo", "importar", d["pasta"], "--origem", d.get("origem") or "mixkit"]
+                args += ["--restrito"] if d.get("restrito") else []
+                args += ["--mover"] if d.get("mover") else []
+                args += ["--todos"] if d.get("todos") else []
+                return self._json(self.fila.resumo(self.fila.adicionar("acervo", args, "Importar para o acervo")))
+            if rota == ["acervo", "indexar"]:
+                return self._json(self.fila.resumo(self.fila.adicionar("acervo", ["acervo", "indexar"], "Indexar acervo")))
+            if len(rota) == 3 and rota[0] == "trabalho" and rota[2] == "cancelar":
+                return self._json({"cancelado": self.fila.cancelar(rota[1])})
+            if rota == ["config", "abrir-env"]:
+                return self._json({"arquivo": abrir_env()})
+            return self._erro(404, "rota não encontrada")
+        except (ErroFluxo, ValueError, json.JSONDecodeError) as e:
+            return self._erro(400, str(e))
+
+    def _produzir(self, d: dict) -> dict:
+        from .estudio import ETAPAS, _nome_livre
+        canal = (d.get("canal") or "").strip()
+        tema = (d.get("tema") or "").strip()
+        ref = (d.get("referencia") or "").strip()
+        roteiro = (d.get("roteiro") or "").strip()
+        if not NOME_OK.match(canal) or not (PERFIS / f"{canal}.json").exists():
+            raise ErroFluxo("escolha um canal")
+        if not tema and not ref and not roteiro:
+            raise ErroFluxo("escreva o tema, cole o seu roteiro ou um vídeo de referência")
+        if roteiro and len([b for b in re.split(r"\n\s*\n", roteiro) if b.strip()]) < 3:
+            raise ErroFluxo("o roteiro precisa de pelo menos 3 parágrafos, separados por uma linha em branco")
+        if roteiro and not tema:
+            tema = " ".join(roteiro.split()[:12])
+        if ref and not re.match(r"^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/", ref):
+            raise ErroFluxo("a referência precisa ser um link do YouTube")
+        nome = (d.get("nome") or "").strip()
+        nome = nome if nome and NOME_OK.fullmatch(nome) and not (EPISODIOS / nome).exists() else _nome_livre(tema or ref)
+        if self.fila.ativo_do_episodio(nome):
+            nome = f"{nome[:68]}-{secrets.token_hex(3)}"
+        if d.get("ideia"):
+            ideias = studio_get("ideias", {"id": d["ideia"]})["items"]
+            if not ideias or ideias[0]["perfil"] != canal:
+                raise ErroFluxo("A ideia selecionada pertence a outro canal ou foi removida.")
+            ideia = studio_post("ideias", {"acao":"promover", "id":d["ideia"], "nome_episodio":nome})["item"]
+            nome = ideia["episodio"]
+        args = ["produzir", nome, "--canal", canal]
+        if tema:
+            args += ["--tema", tema]
+        if ref:
+            args += ["--referencia", ref]
+        if d.get("duracao"):
+            args += ["--duracao", str(float(d["duracao"]))]
+        if d.get("llm") in ("auto", "claude", "claude-code", "ollama", "manual"):
+            args += ["--llm", d["llm"]]
+        if d.get("voz") in ("piper", "windows", "elevenlabs"):
+            args += ["--voz", d["voz"]]
+        if d.get("ate") in ETAPAS:
+            args += ["--ate", d["ate"]]
+        if d.get("imagens_pct") not in (None, "") or d.get("origem_imagens"):
+            m = validar_mistura(d)
+            args += ["--imagens-pct", "auto" if m["imagens_pct"] is None else str(m["imagens_pct"]),
+                     "--origem-imagens", m["origem_imagens"]]
+        if roteiro:  # o texto vai por arquivo (pode ser longo e ter aspas, quebras de linha etc.)
+            entrada = RAIZ / "painel_entradas" / f"{nome}.txt"
+            entrada.parent.mkdir(exist_ok=True)
+            entrada.write_text(roteiro + "\n", encoding="utf-8")
+            args += ["--roteiro-arquivo", str(entrada)]
+        t = self.fila.adicionar("produzir", args, tema or ref, nome)
+        return {**self.fila.resumo(t), "episodio": nome}
+
+
+class ServidorExclusivo(ThreadingHTTPServer):
+    """No Windows, o allow_reuse_address padrão deixa dois servidores na mesma porta (o mais antigo atende).
+    Aqui a porta é exclusiva: um segundo painel falha com 'porta ocupada' em vez de abrir uma versão velha."""
+    allow_reuse_address = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def garantir_garimpo() -> str:
+    """Se GARIMPO_PANEL_URL não responde e GARIMPO_PASTA aponta para o Minerador, sobe `npm run serve` lá
+    (só o painel, sem o ciclo automático de coleta), numa janela minimizada própria que segue aberta."""
+    import urllib.request
+    from .config import chave
+    url, pasta = chave("GARIMPO_PANEL_URL"), chave("GARIMPO_PASTA")
+    if not url:
+        return "Garimpo não configurado (GARIMPO_PANEL_URL no .env)"
+    try:
+        urllib.request.urlopen(url.rstrip("/") + "/", timeout=4).close()  # a raiz responde rápido; /api consulta o banco
+        return f"Garimpo já está no ar em {url}"
+    except Exception:
+        pass
+    if not pasta or not (Path(pasta) / "package.json").is_file():
+        return f"Garimpo fora do ar em {url} (defina GARIMPO_PASTA no .env para o painel subir sozinho)"
+    if os.name == "nt":
+        subprocess.Popen(["cmd", "/c", "start", "Garimpo", "/min", "cmd", "/c", "npm run serve"], cwd=pasta)
+    else:
+        subprocess.Popen(["npm", "run", "serve"], cwd=pasta, start_new_session=True)
+    return f"subindo o Garimpo em {url} (janela minimizada 'Garimpo')"
+
+
+def servir(porta: int = 8765, abrir: bool = True) -> None:
+    if not (PASTA_WEB / "index.html").exists():
+        raise ErroFluxo(f"arquivos do painel não encontrados em {PASTA_WEB}")
+    Painel.token = secrets.token_urlsafe(24)
+    Painel.porta = porta
+    try:
+        srv = ServidorExclusivo(("127.0.0.1", porta), Painel)
+    except OSError as e:
+        raise ErroFluxo(f"porta {porta} ocupada (o painel já está aberto? use --porta)") from e
+    Painel.fila = Fila(RAIZ / "studio_dados" / "fila.sqlite3")
+    srv.daemon_threads = True
+    url = f"http://127.0.0.1:{porta}/"
+    print(f"Painel do estúdio em {url}  (Ctrl+C para fechar)", flush=True)
+    try:
+        print(f"[garimpo] {garantir_garimpo()}", flush=True)
+    except Exception as e:  # o painel abre mesmo se o Garimpo não subir
+        print(f"[garimpo] não consegui verificar: {e}", flush=True)
+    if abrir:
+        import webbrowser
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    try:
+        srv.serve_forever(poll_interval=0.5)
+    except KeyboardInterrupt:
+        print("\npainel fechado", flush=True)
+    finally:
+        srv.server_close()
+        if Painel.fila and Painel.fila._proc:
+            _matar_arvore(Painel.fila._proc.pid)
+        time.sleep(0.2)

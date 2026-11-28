@@ -1,0 +1,12 @@
+# Top 5 vídeos de monster truck reais mais vistos (busca EN por visualizações, 2026-11-18).
+# Formato: URL | trechos (só esses pedaços são baixados). Trechos = picos de "mais repetidos" do YouTube.
+# 1º Monster Mutt Dalmatian Freestyle — Monster Jam — 59,3 mi (vídeo de 1:37, inteiro)
+https://www.youtube.com/watch?v=F7Esgog-B0E | 0:00-1:37
+# 2º Maximum Destruction — Mud Stamp Films — 52,1 mi
+https://www.youtube.com/watch?v=yhZF6V6VLes | 0:00-0:36, 1:24-2:14, 2:20-2:44, 2:52-3:40, 3:44-4:07
+# 3º Monster Truck Destruction - Megasaurus — Ashalily D — 50,9 mi
+https://www.youtube.com/watch?v=jly7YOOcWJY | 0:00-0:40, 2:22-2:45, 3:06-3:30, 4:11-4:35, 5:52-7:00, 8:06-8:21
+# 4º Evansville Summer Smash 2022 Show 1 — Avengers Racing — 47,6 mi
+https://www.youtube.com/watch?v=aFugaoaaHec | 0:08-0:30, 5:30-6:30, 11:31-11:55, 24:44-25:08, 35:33-35:57, 41:16-42:16, 48:46-49:10, 56:35-56:59
+# 5º Monster Jam - Freestyle Syracuse 2022 — MonsterTruckReels — 34,1 mi
+https://www.youtube.com/watch?v=5-ff4HpKYN8 | 0:00-0:22, 0:36-1:00, 1:14-1:38, 3:08-3:32, 10:46-11:10, 16:10-16:34, 21:34-21:58, 31:24-31:45

@@ -1,0 +1,21 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "Validação local do Studio OS",
+  "sobrescrever_perfil": {
+    "estudio": {
+      "cartoes_capitulo": false,
+      "llm": {
+        "provedor": "manual"
+      }
+    },
+    "efeitos": {
+      "movimentos": []
+    },
+    "whisper": {
+      "modelo": "base"
+    }
+  },
+  "estudio": {
+    "tema": "Validação local do Studio OS"
+  }
+}

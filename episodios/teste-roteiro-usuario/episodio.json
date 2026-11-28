@@ -1,0 +1,17 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "Um navio porta-contêineres pode pesar mais de duzentas mil toneladas carregado. Mesmo",
+  "sobrescrever_perfil": {
+    "estudio": {
+      "midia": {
+        "mistura": {
+          "imagens_pct": 50.0,
+          "origem_imagens": "ia"
+        }
+      }
+    }
+  },
+  "estudio": {
+    "tema": "Um navio porta-contêineres pode pesar mais de duzentas mil toneladas carregado. Mesmo"
+  }
+}

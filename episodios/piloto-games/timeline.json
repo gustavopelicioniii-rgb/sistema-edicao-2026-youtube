@@ -1,0 +1,939 @@
+{
+  "versao": 1,
+  "episodio": "piloto-games",
+  "perfil": "games-comparacao",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 79.05,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [
+    {
+      "arquivo": "musicas/01-neon-vice-essay-take2.wav",
+      "inicio": 0.0,
+      "fim": 79.05,
+      "entrada": 0.0,
+      "volume_db": -14,
+      "ducking": true,
+      "fade_s": 1.5
+    }
+  ],
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 2.24,
+      "paragrafo": 1,
+      "fonte": "t2",
+      "entrada": 120.733,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2795,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 46.43,
+          "score": 0.2736
+        },
+        {
+          "fonte": "lt",
+          "entrada": 46.967,
+          "score": 0.2614
+        },
+        {
+          "fonte": "t2",
+          "entrada": 149.267,
+          "score": 0.2389
+        }
+      ],
+      "saida": 122.973
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 2.24,
+      "fim": 4.1,
+      "paragrafo": 1,
+      "fonte": "t2",
+      "entrada": 46.62,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2736,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 47.004,
+          "score": 0.2614
+        },
+        {
+          "fonte": "t2",
+          "entrada": 149.267,
+          "score": 0.2389
+        },
+        {
+          "fonte": "t2",
+          "entrada": 86.933,
+          "score": 0.2352
+        }
+      ],
+      "saida": 48.48
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.1,
+      "fim": 6.84,
+      "paragrafo": 1,
+      "fonte": "lt",
+      "entrada": 46.967,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2614,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 149.267,
+          "score": 0.2389
+        },
+        {
+          "fonte": "t2",
+          "entrada": 86.933,
+          "score": 0.2352
+        },
+        {
+          "fonte": "t1",
+          "entrada": 24.833,
+          "score": 0.2345
+        }
+      ],
+      "saida": 49.707
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 6.84,
+      "fim": 8.7,
+      "paragrafo": 1,
+      "fonte": "t2",
+      "entrada": 149.267,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2389,
+      "revisar": true,
+      "motivo": "score CLIP 0.2389 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 86.933,
+          "score": 0.2352
+        },
+        {
+          "fonte": "t1",
+          "entrada": 25.203,
+          "score": 0.2345
+        },
+        {
+          "fonte": "t2",
+          "entrada": 144.4,
+          "score": 0.2339
+        }
+      ],
+      "saida": 151.127
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 8.7,
+      "fim": 11.44,
+      "paragrafo": 1,
+      "fonte": "t1",
+      "entrada": 24.833,
+      "selecao": "manual",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2345,
+      "revisar": false,
+      "motivo": "trocado manualmente",
+      "candidatos": [
+        {
+          "fonte": "t1",
+          "entrada": 24.833,
+          "score": 0.2345
+        },
+        {
+          "fonte": "t2",
+          "entrada": 144.4,
+          "score": 0.2339
+        },
+        {
+          "fonte": "lt",
+          "entrada": 52.967,
+          "score": 0.233
+        }
+      ],
+      "saida": 27.573
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 11.44,
+      "fim": 13.52,
+      "paragrafo": 1,
+      "fonte": "t1",
+      "entrada": 25.093,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2345,
+      "revisar": true,
+      "motivo": "score CLIP 0.2345 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 144.4,
+          "score": 0.2339
+        },
+        {
+          "fonte": "lt",
+          "entrada": 52.967,
+          "score": 0.233
+        },
+        {
+          "fonte": "t1",
+          "entrada": 48.6,
+          "score": 0.2259
+        }
+      ],
+      "saida": 27.173
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 13.52,
+      "fim": 15.24,
+      "paragrafo": 1,
+      "fonte": "t2",
+      "entrada": 144.4,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.2339,
+      "revisar": true,
+      "motivo": "score CLIP 0.2339 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 52.967,
+          "score": 0.233
+        },
+        {
+          "fonte": "t1",
+          "entrada": 48.6,
+          "score": 0.2259
+        },
+        {
+          "fonte": "lt",
+          "entrada": 68.533,
+          "score": 0.2218
+        }
+      ],
+      "saida": 146.12
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 15.24,
+      "fim": 16.92,
+      "paragrafo": 1,
+      "fonte": "lt",
+      "entrada": 52.967,
+      "selecao": "clip",
+      "busca": "police car with flashing lights at night",
+      "confianca": 0.233,
+      "revisar": true,
+      "motivo": "score CLIP 0.233 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t1",
+          "entrada": 48.6,
+          "score": 0.2259
+        },
+        {
+          "fonte": "lt",
+          "entrada": 68.533,
+          "score": 0.2218
+        },
+        {
+          "fonte": "lt",
+          "entrada": 39.0,
+          "score": 0.2214
+        }
+      ],
+      "saida": 54.647
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 16.92,
+      "fim": 19.16,
+      "paragrafo": 2,
+      "fonte": "t1",
+      "entrada": 2.714,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 4.954
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 19.16,
+      "fim": 20.9,
+      "paragrafo": 2,
+      "fonte": "t2",
+      "entrada": 6.263,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 8.003
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 20.9,
+      "fim": 23.74,
+      "paragrafo": 2,
+      "fonte": "lt",
+      "entrada": 7.047,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 9.887
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 23.74,
+      "fim": 24.88,
+      "paragrafo": 2,
+      "fonte": "t1",
+      "entrada": 8.48,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 9.62
+    },
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "Comparacao",
+      "inicio": 24.88,
+      "fim": 30.38,
+      "paragrafo": 3,
+      "props": {
+        "rotulos": [
+          "Trailer 1",
+          "Trailer 2"
+        ],
+        "titulo": "Leonida em dois trailers"
+      },
+      "midias": {
+        "esquerda": {
+          "fonte": "t1",
+          "entrada": 11.3
+        },
+        "direita": {
+          "fonte": "t2",
+          "entrada": 45.0
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 30.38,
+      "fim": 32.5,
+      "paragrafo": 3,
+      "fonte": "t2",
+      "entrada": 11.507,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 13.627
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 32.5,
+      "fim": 34.4,
+      "paragrafo": 3,
+      "fonte": "lt",
+      "entrada": 9.984,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 11.884
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 34.4,
+      "fim": 37.28,
+      "paragrafo": 3,
+      "fonte": "t2",
+      "entrada": 14.81,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 17.69
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 37.28,
+      "fim": 39.12,
+      "paragrafo": 3,
+      "fonte": "lt",
+      "entrada": 12.13,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 13.97
+    },
+    {
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 39.12,
+      "fim": 41.32,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 96.133,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2634,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 98.467,
+          "score": 0.2634
+        },
+        {
+          "fonte": "lt",
+          "entrada": 66.867,
+          "score": 0.2608
+        },
+        {
+          "fonte": "t2",
+          "entrada": 88.233,
+          "score": 0.2592
+        }
+      ],
+      "saida": 98.333
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 41.32,
+      "fim": 42.9,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 98.467,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2634,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 66.91,
+          "score": 0.2608
+        },
+        {
+          "fonte": "t2",
+          "entrada": 88.233,
+          "score": 0.2592
+        },
+        {
+          "fonte": "t2",
+          "entrada": 42.644,
+          "score": 0.259
+        }
+      ],
+      "saida": 100.047
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 42.9,
+      "fim": 45.6,
+      "paragrafo": 4,
+      "fonte": "lt",
+      "entrada": 66.867,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2608,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 88.233,
+          "score": 0.2592
+        },
+        {
+          "fonte": "t2",
+          "entrada": 42.084,
+          "score": 0.259
+        },
+        {
+          "fonte": "lt",
+          "entrada": 43.433,
+          "score": 0.2511
+        }
+      ],
+      "saida": 69.567
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 45.6,
+      "fim": 47.74,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 88.233,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2592,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 42.364,
+          "score": 0.259
+        },
+        {
+          "fonte": "lt",
+          "entrada": 43.433,
+          "score": 0.2511
+        },
+        {
+          "fonte": "t2",
+          "entrada": 66.88,
+          "score": 0.247
+        }
+      ],
+      "saida": 90.373
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 47.74,
+      "fim": 50.42,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 42.093,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.259,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 43.433,
+          "score": 0.2511
+        },
+        {
+          "fonte": "t2",
+          "entrada": 66.61,
+          "score": 0.247
+        },
+        {
+          "fonte": "lt",
+          "entrada": 40.433,
+          "score": 0.2459
+        }
+      ],
+      "saida": 44.773
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 50.42,
+      "fim": 52.64,
+      "paragrafo": 4,
+      "fonte": "lt",
+      "entrada": 43.433,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2511,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 66.84,
+          "score": 0.247
+        },
+        {
+          "fonte": "lt",
+          "entrada": 40.433,
+          "score": 0.2459
+        },
+        {
+          "fonte": "t1",
+          "entrada": 68.667,
+          "score": 0.2451
+        }
+      ],
+      "saida": 45.653
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 52.64,
+      "fim": 54.36,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 67.09,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.247,
+      "revisar": true,
+      "motivo": "score CLIP 0.247 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 40.523,
+          "score": 0.2459
+        },
+        {
+          "fonte": "t1",
+          "entrada": 68.667,
+          "score": 0.2451
+        },
+        {
+          "fonte": "t2",
+          "entrada": 145.54,
+          "score": 0.2437
+        }
+      ],
+      "saida": 68.81
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 54.36,
+      "fim": 57.16,
+      "paragrafo": 4,
+      "fonte": "lt",
+      "entrada": 40.433,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2459,
+      "revisar": true,
+      "motivo": "score CLIP 0.2459 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t1",
+          "entrada": 68.667,
+          "score": 0.2451
+        },
+        {
+          "fonte": "t2",
+          "entrada": 145.5,
+          "score": 0.2437
+        },
+        {
+          "fonte": "t1",
+          "entrada": 73.266,
+          "score": 0.2425
+        }
+      ],
+      "saida": 43.233
+    },
+    {
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 57.16,
+      "fim": 59.34,
+      "paragrafo": 4,
+      "fonte": "t1",
+      "entrada": 68.667,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2451,
+      "revisar": true,
+      "motivo": "score CLIP 0.2451 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 145.5,
+          "score": 0.2437
+        },
+        {
+          "fonte": "t1",
+          "entrada": 73.576,
+          "score": 0.2425
+        },
+        {
+          "fonte": "lt",
+          "entrada": 35.067,
+          "score": 0.2373
+        }
+      ],
+      "saida": 70.847
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 59.34,
+      "fim": 61.8,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 145.5,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2437,
+      "revisar": true,
+      "motivo": "score CLIP 0.2437 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t1",
+          "entrada": 73.436,
+          "score": 0.2425
+        },
+        {
+          "fonte": "lt",
+          "entrada": 35.067,
+          "score": 0.2373
+        },
+        {
+          "fonte": "t2",
+          "entrada": 77.4,
+          "score": 0.2369
+        }
+      ],
+      "saida": 147.96
+    },
+    {
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 61.8,
+      "fim": 64.0,
+      "paragrafo": 4,
+      "fonte": "t1",
+      "entrada": 73.566,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2425,
+      "revisar": true,
+      "motivo": "score CLIP 0.2425 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 35.067,
+          "score": 0.2373
+        },
+        {
+          "fonte": "t2",
+          "entrada": 77.4,
+          "score": 0.2369
+        },
+        {
+          "fonte": "lt",
+          "entrada": 36.467,
+          "score": 0.2368
+        }
+      ],
+      "saida": 75.766
+    },
+    {
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 64.0,
+      "fim": 66.16,
+      "paragrafo": 4,
+      "fonte": "lt",
+      "entrada": 35.067,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2373,
+      "revisar": true,
+      "motivo": "score CLIP 0.2373 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "t2",
+          "entrada": 77.4,
+          "score": 0.2369
+        },
+        {
+          "fonte": "lt",
+          "entrada": 36.467,
+          "score": 0.2368
+        },
+        {
+          "fonte": "lt",
+          "entrada": 45.067,
+          "score": 0.2348
+        }
+      ],
+      "saida": 37.227
+    },
+    {
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 66.16,
+      "fim": 68.72,
+      "paragrafo": 4,
+      "fonte": "t2",
+      "entrada": 77.4,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2369,
+      "revisar": true,
+      "motivo": "score CLIP 0.2369 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 36.467,
+          "score": 0.2368
+        },
+        {
+          "fonte": "lt",
+          "entrada": 45.067,
+          "score": 0.2348
+        },
+        {
+          "fonte": "t1",
+          "entrada": 52.9,
+          "score": 0.2331
+        }
+      ],
+      "saida": 79.96
+    },
+    {
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 68.72,
+      "fim": 71.5,
+      "paragrafo": 4,
+      "fonte": "lt",
+      "entrada": 36.467,
+      "selecao": "clip",
+      "busca": "a man and a woman standing together",
+      "confianca": 0.2368,
+      "revisar": true,
+      "motivo": "score CLIP 0.2368 abaixo do limiar 0.25: candidato para revisão",
+      "candidatos": [
+        {
+          "fonte": "lt",
+          "entrada": 45.067,
+          "score": 0.2348
+        },
+        {
+          "fonte": "t1",
+          "entrada": 52.9,
+          "score": 0.2331
+        },
+        {
+          "fonte": "t2",
+          "entrada": 81.4,
+          "score": 0.2313
+        }
+      ],
+      "saida": 39.247
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 71.5,
+      "fim": 74.5,
+      "paragrafo": 5,
+      "props": {
+        "principal": "Antes de abrir o jogo",
+        "sobrescrito": "Capítulo 1"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "t1",
+          "entrada": 12.6
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 74.5,
+      "fim": 76.66,
+      "paragrafo": 5,
+      "fonte": "t2",
+      "entrada": 20.787,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 22.947
+    },
+    {
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 76.66,
+      "fim": 79.05,
+      "paragrafo": 5,
+      "fonte": "lt",
+      "entrada": 18.967,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 21.357
+    }
+  ],
+  "para_revisar": [
+    "v004",
+    "v006",
+    "v007",
+    "v008",
+    "v023",
+    "v024",
+    "v025",
+    "v026",
+    "v027",
+    "v028",
+    "v029",
+    "v030"
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."
+}

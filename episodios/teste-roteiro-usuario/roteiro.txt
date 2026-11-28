@@ -1,0 +1,27 @@
+// Roteiro gerado por 'fv roteiro' (ollama/gemma3:4b) em 2026-11-27 21:20.
+// Tema: Um navio porta-contêineres pode pesar mais de duzentas mil toneladas carregado. Mesmo
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: ia_198344fb69, pb_237249
+@busca: Massive ship floating ocean
+Um navio porta-contêineres pode pesar mais de duzentas mil toneladas carregado. Mesmo assim, ele flutua. Parece impossível, mas a explicação é simples.
+
+@titulo: Princípio da Flutuação ; sobrescrito=Parte 1
+// fv midia
+@fontes: ia_669a091e57, pb_33014
+@busca: Water pushing ship upwards
+Tudo começa com a água empurrando o casco para cima. Quanto mais água o navio desloca, maior é esse empurrão.
+
+@titulo: Design do Casco ; sobrescrito=Parte 2
+// fv midia
+@fontes: ia_69ba85eda7, pb_128212
+@busca: Steel hull displacing water
+O casco de aço é oco e enorme. Por isso, ele desloca um volume de água que pesa mais do que o próprio navio.
+
+@titulo: Conceito Fundamental ; sobrescrito=Parte 3
+// fv midia
+@fontes: ia_d99e9df943, pb_3713
+@busca: Ship resting on water
+Da próxima vez que você vir um gigante desses no porto, lembre: ele não vence a água, ele se apoia nela. Se gostou, inscreva-se no canal.

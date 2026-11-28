@@ -1,0 +1,46 @@
+{
+  "_comentario": "Perfil de exemplo: documentário em inglês, ritmo narrativo, cartões de data, legendas discretas e trilha baixa.",
+  "idioma": "en",
+  "formato": "horizontal",
+  "identidade": {
+    "cor_primaria": "#d9b25f",
+    "cor_secundaria": "#a8a29a",
+    "cor_fundo": "#0e0d0c",
+    "cor_texto": "#f3efe6",
+    "fonte_titulo": "Georgia",
+    "fonte_texto": "Georgia",
+    "estilo": "sobrio"
+  },
+  "ritmo": {
+    "take_medio_s": 5.0,
+    "take_min_s": 2.5,
+    "take_max_s": 8.0,
+    "transicao": "fade",
+    "transicao_s": 0.35,
+    "respiro_final_s": 1.2
+  },
+  "legendas": {
+    "ativas": true,
+    "modo": "bloco",
+    "fonte": "Georgia",
+    "tamanho": 46,
+    "negrito": false,
+    "cor": "#f3efe6",
+    "contorno": "#000000",
+    "espessura_contorno": 2,
+    "sombra": 2,
+    "margem_vertical": 60,
+    "max_caracteres": 48,
+    "max_linhas": 2
+  },
+  "audio": {
+    "trilha_db": -26,
+    "ducking_intensidade": 4,
+    "fade_trilha_s": 3.0
+  },
+  "motion": {
+    "data": { "duracao_padrao_s": 4.0 },
+    "titulo": { "duracao_padrao_s": 3.5 }
+  },
+  "whisper": { "modelo": "small" }
+}

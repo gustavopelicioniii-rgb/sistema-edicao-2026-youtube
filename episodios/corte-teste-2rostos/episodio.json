@@ -1,0 +1,15 @@
+{
+  "perfil": "cortes-conversa",
+  "titulo": "corte-teste-2rostos",
+  "sobrescrever_perfil": {},
+  "sincronizado": {
+    "fonte": "corte",
+    "origem": {
+      "fonte": "amostra_conversa",
+      "de": 0.0,
+      "ate": 12.0,
+      "url": null,
+      "titulo": null
+    }
+  }
+}

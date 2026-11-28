@@ -1,0 +1,134 @@
+{
+  "versao": 1,
+  "episodio": "corte-teste-2rostos",
+  "perfil": "cortes-conversa",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 12.3,
+  "base_da_duracao": "narracao",
+  "sincronizado": {
+    "fonte": "corte",
+    "origem": {
+      "fonte": "amostra_conversa",
+      "de": 0.0,
+      "ate": 12.0,
+      "url": null,
+      "titulo": null
+    }
+  },
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json",
+    "texto_do_roteiro": false
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 4.0,
+      "fonte": "corte",
+      "entrada": 0.0,
+      "saida": 4.0,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 3,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 4.0,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.255
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 0.0,
+          "dur": 4.0
+        }
+      }
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 4.0,
+      "fim": 8.0,
+      "fonte": "corte",
+      "entrada": 4.0,
+      "saida": 8.0,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 2,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 4.0,
+            "rosto": "r2",
+            "motivo": "maior rosto",
+            "cx": 0.7608
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 4.0,
+          "dur": 4.0
+        }
+      }
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 8.0,
+      "fim": 12.3,
+      "fonte": "corte",
+      "entrada": 8.0,
+      "saida": 12.0,
+      "selecao": "sincronizado",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "mesmo tempo do áudio (corte sincronizado)",
+      "enquadramento": {
+        "modo": "rosto_falante",
+        "origem": "auto",
+        "rostos": 2,
+        "trechos": [
+          {
+            "inicio": 0.0,
+            "fim": 4.3,
+            "rosto": "r1",
+            "motivo": "maior rosto",
+            "cx": 0.2623
+          }
+        ],
+        "para": {
+          "fonte": "corte",
+          "entrada": 8.0,
+          "dur": 4.3
+        }
+      }
+    }
+  ],
+  "para_revisar": [],
+  "_ajuda": "Corte sincronizado: não mude 'entrada' dos clipes (vídeo e fala sairiam de sincronia). Para corrigir o enquadramento vertical, rode 'fv enquadrar' e edite item.enquadramento.trechos (cx = centro horizontal 0–1; marque \"origem\": \"manual\")."
+}

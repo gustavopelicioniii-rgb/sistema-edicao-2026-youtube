@@ -1,0 +1,8 @@
+@fontes: qa1, qa2
+Você já reparou como uma edição muda a percepção do tempo? Neste vídeo de validação, três cenas de amostra ajudam a entender como o quadro, a voz e a legenda se combinam.
+
+@fontes: qa1, qa2
+A narração guia a montagem. Primeiro ouvimos a ideia por inteiro. Depois escolhemos o momento certo para trocar de imagem e mantemos espaço para que o espectador consiga acompanhar cada frase.
+
+@fontes: qa1, qa2
+Quando o ritmo e a imagem fecham juntos, a mensagem fica mais fácil de seguir. A prévia final permite revisar a voz, as legendas, as capas e os pequenos cortes antes de exportar o vídeo.

@@ -1,0 +1,51 @@
+{
+  "perfil": "compilacao-acao",
+  "titulo": "Lamborghini SVJ: do ferro-velho ao novo (pt-BR)",
+  "sobrescrever_perfil": {
+    "ritmo": {
+      "take_medio_s": 2.8,
+      "take_min_s": 1.5,
+      "take_max_s": 4.2,
+      "variacao": [
+        1.0,
+        0.7,
+        1.3,
+        0.85,
+        1.15,
+        0.6
+      ]
+    },
+    "audio": {
+      "audio_das_fontes_db": -9,
+      "ducking_intensidade": 5
+    },
+    "efeitos": {
+      "movimentos": [
+        "zoom_in",
+        "punch",
+        "zoom_out",
+        "deriva_dir",
+        "nenhum",
+        "zoom_in",
+        "deriva_esq"
+      ],
+      "velocidade": 1.4,
+      "zoom": 1.12,
+      "flash_apos_motion": true,
+      "flash_s": 0.22
+    },
+    "identidade": {
+      "cor_primaria": "#e10600",
+      "cor_secundaria": "#ffc400"
+    },
+    "legendas": {
+      "cor_destaque": "#ffc400"
+    }
+  },
+  "_origem": {
+    "url": "https://www.youtube.com/watch?v=lZLG4JooLkI",
+    "canal": "Car Restoration POV",
+    "original": "trabalho/original/lZLG4JooLkI.mp4",
+    "capitulos": "fontes/e01..e14 = cortes do original por etapa"
+  }
+}

@@ -1,0 +1,3 @@
+# Caminhos de vídeos locais que NÃO devem ser copiados (um por linha).
+# Opcional: id=caminho  (ex.: t1=D:/videos/trailer1.mp4)
+yt=../teste-download/fontes/baixados/9o9u_R0DIlM.mp4

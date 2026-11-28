@@ -1,0 +1,61 @@
+{
+  "ganchos": [],
+  "paragrafos": [
+    {
+      "capitulo": "",
+      "texto": "Um navio porta-contêineres pode pesar mais de duzentas mil toneladas carregado. Mesmo assim, ele flutua. Parece impossível, mas a explicação é simples.",
+      "busca": "Massive ship floating ocean",
+      "busca_alternativa": "Large cargo ship on water"
+    },
+    {
+      "capitulo": "Princípio da Flutuação",
+      "texto": "Tudo começa com a água empurrando o casco para cima. Quanto mais água o navio desloca, maior é esse empurrão.",
+      "busca": "Water pushing ship upwards",
+      "busca_alternativa": "Ship displacing water volume"
+    },
+    {
+      "capitulo": "Design do Casco",
+      "texto": "O casco de aço é oco e enorme. Por isso, ele desloca um volume de água que pesa mais do que o próprio navio.",
+      "busca": "Steel hull displacing water",
+      "busca_alternativa": "Large hollow ship structure"
+    },
+    {
+      "capitulo": "Conceito Fundamental",
+      "texto": "Da próxima vez que você vir um gigante desses no porto, lembre: ele não vence a água, ele se apoia nela. Se gostou, inscreva-se no canal.",
+      "busca": "Ship resting on water",
+      "busca_alternativa": "Ocean vessel buoyancy concept"
+    }
+  ],
+  "titulos": [
+    "Navios Flutuam!",
+    "A Ciência da Flutuação",
+    "Navios e a Água",
+    "Como Navios Flutuam"
+  ],
+  "descricao": "Descubra o surpreendente segredo por trás da flutuação de navios porta-contêineres! Este vídeo explora o princípio da flutuação, demonstrando como um navio de mais de 200 mil toneladas consegue permanecer à tona. O segredo reside na física da água e no design inteligente dos cascos de aço, que deslocam um volume de água que supera seu próprio peso. Aprenda como o casco oco e enorme permite que o navio se apoie na água, em vez de lutar contra ela.  Uma demonstração fascinante da engenharia e da natureza!  Entenda os conceitos básicos de flutuação e como eles se aplicam a outros objetos, desde boias até submarinos.  Este vídeo é uma ótima introdução à física e à engenharia naval.",
+  "tags": [
+    "navio",
+    "flutuação",
+    "engenharia",
+    "física",
+    "mar",
+    "porto",
+    "contêiner",
+    "água",
+    "naufrágio",
+    "buoyancy"
+  ],
+  "thumbnail": {
+    "texto": "*Navios* Flutuam Incrível!",
+    "busca": "Ship floating dramatically"
+  },
+  "_gerado": {
+    "provedor": "ollama",
+    "modelo": "gemma3:4b",
+    "data": "2026-11-27 21:20",
+    "tema": "Um navio porta-contêineres pode pesar mais de duzentas mil toneladas carregado. Mesmo",
+    "texto_do_usuario": true,
+    "palavras": 92,
+    "duracao_estimada_min": 0.5
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "teste só com imagens IA",
+  "sobrescrever_perfil": {
+    "_comentario": "TESTE: todas as cenas geradas pela Cloudflare Workers AI; trilha sintética do piloto-doc",
+    "estudio": {
+      "midia": {
+        "provedores": [
+          "ia"
+        ]
+      },
+      "trilhas": [
+        "episodios/piloto-doc/musicas"
+      ]
+    }
+  },
+  "estudio": {
+    "tema": "Por que os monster trucks fazem tanto sucesso nos Estados Unidos",
+    "duracao_min": 1.5
+  }
+}

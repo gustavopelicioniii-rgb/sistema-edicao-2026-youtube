@@ -1,0 +1,96 @@
+{
+  "_comentario": "Gerado por 'fv canal' em 2026-11-27 a partir de 1 referência(s). Medidas em perfis/estilos/estudio-teste.md. Ajuste à vontade.",
+  "idioma": "pt",
+  "formato": "horizontal",
+  "identidade": {
+    "cor_primaria": "#7884c5",
+    "cor_secundaria": "#a0a0a0",
+    "cor_fundo": "#373236",
+    "cor_texto": "#ffffff",
+    "fonte_titulo": "Georgia",
+    "fonte_texto": "Georgia",
+    "estilo": "sobrio"
+  },
+  "ritmo": {
+    "take_medio_s": 3.0,
+    "take_min_s": 1.27,
+    "take_max_s": 7.01,
+    "variacao": [
+      1.0,
+      0.55,
+      1.7,
+      0.82,
+      1.4,
+      0.55,
+      1.8,
+      1.09
+    ],
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "legendas": {
+    "ativas": true,
+    "modo": "bloco",
+    "fonte": "Georgia",
+    "tamanho": 50,
+    "negrito": true,
+    "maiusculas": false,
+    "cor": "#ffffff",
+    "cor_destaque": "#7884c5",
+    "contorno": "#000000",
+    "espessura_contorno": 3,
+    "max_caracteres": 42,
+    "max_linhas": 2
+  },
+  "efeitos": {
+    "movimentos": [
+      "zoom_in",
+      "deriva_esq",
+      "zoom_out",
+      "nenhum",
+      "deriva_dir",
+      "nenhum"
+    ],
+    "zoom": 1.08
+  },
+  "audio": {
+    "trilha_db": -24
+  },
+  "estudio": {
+    "nicho": "curiosidades sobre veículos gigantes e motores",
+    "publico": "Entusiastas de veículos pesados, fãs de motor esportivo, público interessado em histórias de negócios e competição no mundo do automobilismo.",
+    "tom": "Conversacional, entusiasta, com pitadas de drama e narrativa. O apresentador se aproxima do público como um amigo que compartilha uma história interessante.",
+    "guia": {
+      "nicho": "Curiosidades sobre veículos gigantes e motores",
+      "publico": "Entusiastas de veículos pesados, fãs de motor esportivo, público interessado em histórias de negócios e competição no mundo do automobilismo.",
+      "tom": "Conversacional, entusiasta, com pitadas de drama e narrativa. O apresentador se aproxima do público como um amigo que compartilha uma história interessante.",
+      "gancho": "Começar com uma pergunta intrigante ou uma afirmação chocante sobre um nome conhecido (como Bigfoot) para imediatamente capturar a atenção do espectador e gerar curiosidade. Usar emojis impactantes para enfatizar pontos-chave.",
+      "estrutura": "Introdução (gancho e contexto), desenvolvimento da narrativa cronológica (com foco na história da disputa), análise das implicações (por que isso aconteceu, o que mudou), e conclusão (reflexão, pergunta para o público). Estrutura modular com transições suaves entre os tópicos.",
+      "linguagem": "Informal, acessível e sem jargões excessivos. Uso de analogias e exemplos simples para explicar conceitos técnicos. Adaptação da linguagem para o público, evitando termos muito específicos que possam confundir.",
+      "recursos": "Utilização de linguagem figurativa (metáforas, comparações) para tornar a história mais vívida e envolvente. Criação de suspense através da apresentação de conflitos e desafios.  Uso de perguntas retóricas para estimular o pensamento do espectador e incentivá-lo a interagir.",
+      "cta": "Incentivar comentários, perguntas e sugestões de temas. Promover o canal através de um pedido de inscrição e ativação do sino de notificações.  Conectar o vídeo com outros conteúdos do canal.",
+      "evitar": "Excesso de informações técnicas que possam sobrecarregar o espectador.  Uso de linguagem condescendente ou arrogante.  Falta de clareza na apresentação da história.  Falta de um apelo à ação claro e direto.",
+      "ideias_de_temas": [
+        "A História da Construção dos Maquinhos de Combate",
+        "Os Motores Mais Poderosos de Veículos Gigantes: Uma Comparação",
+        "As Regras Secretas das Competições de Monstros Caminhões",
+        "A Evolução dos Monstros Caminhões: Da Era Independente à Monster Jam",
+        "O Impacto da Tecnologia nos Monstros Caminhões Modernos",
+        "Os Maior Estruturas de Veículos Gigantes do Mundo",
+        "As Curiosidades dos Veículos Gigantes em Diferentes Países",
+        "Como os Monstros Caminhões São Projetados e Construídos"
+      ]
+    },
+    "duracao_alvo_min": 4,
+    "palavras_por_minuto": 185,
+    "referencias": [
+      {
+        "url": "https://www.youtube.com/watch?v=jW7NHKzDSj4",
+        "titulo": "Why Was BIGFOOT Banned From Monster Jam? The Real Story 🤯",
+        "canal": "Motor Facts",
+        "views": 93775,
+        "duracao_s": 221
+      }
+    ]
+  }
+}

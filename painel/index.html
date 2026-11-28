@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="fv-token" content="{{TOKEN}}">
+  <meta name="description" content="Studio OS acompanha o fluxo de produção de vídeos dos seus canais.">
+  <meta name="theme-color" content="#0e0f12">
+  <title>Studio OS · Production Command Center</title>
+  <link rel="icon" href="/estatico/studio-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/estatico/estilo.css">
+  <link rel="stylesheet" href="/estatico/studio.css">
+  <link rel="stylesheet" href="/estatico/studio-paginas.css">
+  <link rel="stylesheet" href="/estatico/studio-producao.css">
+</head>
+<body class="studio-os">
+  <a class="os-skip" href="#conteudo">Ir para o conteúdo</a>
+  <aside class="os-sidebar" aria-label="Menu do Studio OS">
+    <a class="os-sidebar-mark" href="#/visao" aria-label="Visão geral"><img src="/estatico/studio-logo.svg" width="20" height="20" alt=""></a>
+    <nav id="os-nav" class="os-nav" aria-label="Seções"></nav>
+    <div id="os-system" class="os-system"><i></i><div><strong>Conectando</strong><small>Painel local de produção</small></div></div>
+  </aside>
+  <header class="os-header">
+    <button id="os-menubtn" class="os-icon-button" aria-controls="os-nav" aria-expanded="false" aria-label="Abrir menu"></button>
+    <a class="os-brand" href="#/visao"><span data-brand></span><span>Studio OS</span></a>
+    <span class="os-tagline">Production Command Center</span>
+    <div class="os-search-wrap">
+      <label class="os-search"><span data-search-icon></span><input id="os-search" type="search" placeholder="Buscar vídeo, projeto, canal ou tarefa..." aria-label="Buscar no estúdio" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="os-search-results" class="os-search-results" hidden></div>
+    </div>
+    <a class="os-icon-button" id="os-notice" aria-label="Notificações" href="#/fila"></a>
+    <details class="os-user-menu"><summary><span class="os-user-avatar">OS</span><div><b>Operações</b><small>Studio Master</small></div><span class="os-caret" aria-hidden="true">⌄</span></summary>
+      <div class="os-user-pop"><a href="#/config">Configurações</a><a href="#/visao/demo">Demonstração visual</a><a href="#/visao">Dados do estúdio</a></div>
+    </details>
+  </header>
+  <div hidden><div id="tally"></div><span id="no-ar"></span><span id="timecode"></span><div id="chaves"></div><div id="fila-mini"></div></div>
+  <main id="conteudo" class="conteudo os-content" tabindex="-1"></main>
+  <dialog id="os-dialog"></dialog>
+  <div id="toast" class="aviso-toast" role="status" aria-live="polite"></div>
+  <script src="/estatico/studio-home.js"></script>
+  <script src="/estatico/studio-paginas.js"></script>
+  <script src="/estatico/studio-producao.js"></script>
+  <script src="/estatico/studio-extras.js"></script>
+  <script src="/estatico/app.js"></script>
+</body>
+</html>

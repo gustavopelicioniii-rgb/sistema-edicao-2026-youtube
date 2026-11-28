@@ -1,0 +1,48 @@
+{
+  "_comentario": "Perfil de exemplo: compilação narrada de vídeos de ação (pt-BR), takes um pouco mais longos para a manobra caber, som original dos clipes por baixo da narração.",
+  "idioma": "pt",
+  "formato": "horizontal",
+  "identidade": {
+    "cor_primaria": "#ff6a00",
+    "cor_secundaria": "#ffd400",
+    "cor_fundo": "#0d0d0d",
+    "cor_texto": "#ffffff",
+    "fonte_titulo": "Arial Black",
+    "fonte_texto": "Arial",
+    "estilo": "neon"
+  },
+  "ritmo": {
+    "take_medio_s": 3.4,
+    "take_min_s": 1.8,
+    "take_max_s": 5.2,
+    "variacao": [1.0, 0.75, 1.3, 0.9, 1.15],
+    "transicao": "corte",
+    "respiro_final_s": 1.0
+  },
+  "legendas": {
+    "ativas": true,
+    "modo": "palavra",
+    "fonte": "Arial Black",
+    "tamanho": 58,
+    "maiusculas": true,
+    "cor": "#ffffff",
+    "cor_destaque": "#ffd400",
+    "contorno": "#000000",
+    "espessura_contorno": 5,
+    "margem_vertical": 90,
+    "max_caracteres": 28,
+    "max_linhas": 1
+  },
+  "audio": {
+    "trilha_db": -22,
+    "audio_das_fontes_db": -12,
+    "ducking_intensidade": 4
+  },
+  "motion": {
+    "titulo": { "duracao_padrao_s": 3.2 }
+  },
+  "selecao": {
+    "clip_limiar": 0.24,
+    "luminancia_minima": 20
+  }
+}

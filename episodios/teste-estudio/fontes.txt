@@ -1,0 +1,25 @@
+# Caminhos de vídeos locais que NÃO devem ser copiados (um por linha).
+# Opcional: id=caminho  (ex.: t1=D:/videos/trailer1.mp4)
+# >>> acervo (gerado por fv midia; não edite entre as marcas)
+ac_jly7yoocwjy_251_27_b9e9=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/jly7YOOcWJY_251-275.mp4
+ac_afugaoaahec_1484_1_9545=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_1484-1508.mp4
+ac_yhzf6v6vles_224_24_5ada=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/yhZF6V6VLes_224-247.mp4
+ac_afugaoaahec_330_39_9916=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_330-390.mp4
+ac_jly7yoocwjy_0_40_8506=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/jly7YOOcWJY_0-40.mp4
+ac_afugaoaahec_2476_2_c797=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_2476-2536.mp4
+ac_jly7yoocwjy_142_16_e607=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/jly7YOOcWJY_142-165.mp4
+ac_yhzf6v6vles_84_134_4882=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/yhZF6V6VLes_84-134.mp4
+ac_jly7yoocwjy_186_21_ac85=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/jly7YOOcWJY_186-210.mp4
+ac_afugaoaahec_2926_2_2d8b=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_2926-2950.mp4
+ac_f7esgog_b0e_0_97_1291=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/F7Esgog-B0E_0-97.mp4
+ac_jly7yoocwjy_352_42_7c10=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/jly7YOOcWJY_352-420.mp4
+ac_afugaoaahec_691_71_e78a=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_691-715.mp4
+ac_afugaoaahec_3395_3_c3da=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_3395-3419.mp4
+ac_5_ff4hpkyn8_970_99_9fd8=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/5-ff4HpKYN8_970-994.mp4
+ac_afugaoaahec_2133_2_ffc2=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/aFugaoaaHec_2133-2157.mp4
+ac_5_ff4hpkyn8_1884_1_74b4=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/5-ff4HpKYN8_1884-1905.mp4
+ac_5_ff4hpkyn8_188_21_b63f=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/5-ff4HpKYN8_188-212.mp4
+ac_5_ff4hpkyn8_74_98_f239=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/5-ff4HpKYN8_74-98.mp4
+ac_5_ff4hpkyn8_646_67_e56c=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/5-ff4HpKYN8_646-670.mp4
+ac_5_ff4hpkyn8_36_60_a3ad=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/monster-truck-top5/fontes/baixados/5-ff4HpKYN8_36-60.mp4
+# <<< acervo
