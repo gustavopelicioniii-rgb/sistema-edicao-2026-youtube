@@ -1,0 +1,136 @@
+{
+  "ganchos": [
+    {
+      "formula": "the-comparison",
+      "texto": "Coloque um parafuso de aço e um cargueiro de aço na água. Qual dos dois fica na superfície? O cargueiro, mesmo levando pilhas de contêineres. Pra entender por que o tamanho ajuda nesse caso, imagine o que acontece quando você dobra uma folha de papel-alumínio.",
+      "nota": 38,
+      "faixa": "fraca",
+      "propriedades": {
+        "especificidade": 46,
+        "fala_com_voce": 26,
+        "em_jogo": 22,
+        "curiosidade": 59,
+        "tamanho": 93
+      },
+      "mais_fraca": "em_jogo",
+      "como_melhorar": "diga o que a pessoa perde se continuar sem saber disso",
+      "trecho": "Coloque um parafuso de aço e um cargueiro de aço na água. Qual dos dois fica na superfície? O cargueiro, mesmo levando pilhas de contêineres."
+    },
+    {
+      "formula": "the-reveal",
+      "texto": "Um cargueiro de aço flutua e um parafuso de aço afunda. O que dá pra ver na lateral do navio é a pista. Aquela linha onde a água encontra o casco indica quanto dele está submerso. Uma folha de papel-alumínio ajuda a entender por que isso importa.",
+      "nota": 38,
+      "faixa": "fraca",
+      "propriedades": {
+        "especificidade": 40,
+        "fala_com_voce": 26,
+        "em_jogo": 48,
+        "curiosidade": 24,
+        "tamanho": 100
+      },
+      "mais_fraca": "curiosidade",
+      "como_melhorar": "corte a metade da frase que já responde a pergunta",
+      "trecho": "Um cargueiro de aço flutua e um parafuso de aço afunda. O que dá pra ver na lateral do navio é a pista."
+    },
+    {
+      "formula": "the-before-after",
+      "texto": "O aço de um parafuso vai pro fundo. O aço de um cargueiro forma um casco que fica na superfície com a carga toda. O que muda entre um e outro? Dá pra enxergar a diferença imaginando a mesma folha de papel-alumínio primeiro como barquinho e depois como bolinha.",
+      "nota": 34,
+      "faixa": "fraca",
+      "propriedades": {
+        "especificidade": 40,
+        "fala_com_voce": 26,
+        "em_jogo": 22,
+        "curiosidade": 24,
+        "tamanho": 100
+      },
+      "mais_fraca": "em_jogo",
+      "como_melhorar": "diga o que a pessoa perde se continuar sem saber disso",
+      "trecho": "O aço de um parafuso vai pro fundo. O aço de um cargueiro forma um casco que fica na superfície com a carga toda."
+    }
+  ],
+  "paragrafos": [
+    {
+      "capitulo": "",
+      "texto": "Como um navio de aço consegue flutuar enquanto um parafuso de aço afunda? Parece estranho quando você vê um cargueiro cheio de contêineres passando pelo porto. Mas dá pra entender o que acontece ali só de imaginar uma folha de papel-alumínio dentro de uma tigela com água.",
+      "busca": "loaded container ship passing through harbor",
+      "busca_alternativa": "steel bolt sinking through clear water"
+    },
+    {
+      "capitulo": "O peso da água",
+      "texto": "Quando o cargueiro flutua em equilíbrio, o peso dele puxa pra baixo e a água empurra pra cima com a mesma força. Esse empurrão é o empuxo. E ele tem uma medida bem concreta. A água que o casco desloca pesa exatamente o mesmo que o navio com toda a carga.",
+      "busca": "container ship hull at waterline harbor",
+      "busca_alternativa": "cargo ship bow moving through water"
+    },
+    {
+      "capitulo": "O formato do casco",
+      "texto": "O parafuso é maciço e ocupa pouco espaço. Mesmo todo submerso, ele desloca água de menos pro empuxo sustentar seu peso. Já o casco do cargueiro tem um interior cheio de espaços com ar. Isso permite deslocar um volume enorme de água com só uma parte do casco submersa.",
+      "busca": "steel bolt close up underwater sinking",
+      "busca_alternativa": "ship hull partly submerged at dock"
+    },
+    {
+      "capitulo": "O teste do alumínio",
+      "texto": "Agora imagine dobrar o papel-alumínio até formar um barquinho com bordas altas. Ele flutua mantendo um espaço cheio de ar acima da água. Se você apertar a mesma folha até virar uma bolinha bem compacta, ela pode afundar. O peso é o mesmo, mas o volume de água que ela consegue deslocar diminui.",
+      "busca": "aluminum foil boat floating in bowl",
+      "busca_alternativa": "homemade boat floating in clear water"
+    },
+    {
+      "capitulo": "",
+      "texto": "É por isso que o formato do casco faz tanta diferença. Quanto mais carga entra no navio, mais fundo ele fica na água pra deslocar o volume extra que sustenta esse peso. Que outro veículo gigante você quer entender? Conta aí nos comentários.",
+      "busca": "dock crane loading containers onto ship",
+      "busca_alternativa": "loaded cargo ship at port"
+    }
+  ],
+  "clima": "documental",
+  "titulos": [
+    "Como um navio de aço consegue flutuar?",
+    "Por que o cargueiro flutua e o parafuso afunda?",
+    "Navio de aço na água e o papel do casco",
+    "Como o empuxo sustenta um cargueiro?",
+    "Por que um navio fica mais fundo quando leva carga?"
+  ],
+  "descricao": "Como um navio de aço consegue flutuar se um parafuso feito do mesmo material afunda? A resposta passa pelo formato do casco e pelo empuxo da água. Veja como o peso da água deslocada equilibra o peso de um cargueiro com seus contêineres e por que o casco fica mais fundo quando o navio recebe mais carga.\n\nPra visualizar o princípio de Arquimedes, imagine a mesma folha de papel-alumínio em duas formas, um barquinho com bordas altas e uma bolinha compacta. O teste mental mostra como a forma muda o volume de água que um objeto consegue deslocar, mesmo quando o peso continua igual.",
+  "tags": [
+    "como um navio de aço flutua",
+    "por que o navio não afunda",
+    "como funciona o empuxo",
+    "princípio de Arquimedes",
+    "água deslocada",
+    "peso e empuxo",
+    "casco de navio",
+    "navio cargueiro",
+    "navio porta-contêineres",
+    "flutuação dos navios",
+    "barquinho de papel-alumínio",
+    "física dos navios"
+  ],
+  "thumbnail": {
+    "texto": "O *parafuso* afunda",
+    "busca": "sinking steel bolt foreground container ship above water split view"
+  },
+  "gancho": {
+    "formula": "original",
+    "nota": 52,
+    "faixa": "fraca",
+    "propriedades": {
+      "especificidade": 40,
+      "fala_com_voce": 46,
+      "em_jogo": 48,
+      "curiosidade": 76,
+      "tamanho": 86
+    },
+    "mais_fraca": "especificidade",
+    "como_melhorar": "troque um adjetivo por um número, um nome ou uma data",
+    "trocou": false,
+    "nota_original": 52
+  },
+  "_gerado": {
+    "provedor": "codex",
+    "modelo": "padrão da conta",
+    "data": "2026-11-29 01:58",
+    "tema": "Como um navio de aço consegue flutuar? Abra com a pergunta de um parafuso de aço que afunda e um cargueiro que flutua. Explique com clareza: quando o navio flutua em equilíbrio, o empuxo da água equilibra o peso do navio, e o peso da água deslocada é igual ao peso dele. Mostre um teste mental com folha de papel-alumínio. Use quatro ou cinco parágrafos, linguagem brasileira natural e buscas concretas como cargo ship water, ocean container ship, steel bolt close up, foil boat floating. Evite datas e números sem fonte.",
+    "referencia": null,
+    "palavras": 243,
+    "duracao_estimada_min": 1.3
+  }
+}

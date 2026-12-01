@@ -1,0 +1,1006 @@
+﻿timecode,etapa,segundo,quadros,variacao_media_rgb,pico_rgb,cortes_candidatos
+00:00,Apresentação,0,30,1.703,3.828,0
+00:01,Apresentação,1,30,2.035,3.897,0
+00:02,Apresentação,2,30,1.733,4.154,0
+00:03,Apresentação,3,30,1.853,3.608,0
+00:04,Apresentação,4,30,3.267,35.424,1
+00:05,Apresentação,5,30,1.88,7.452,0
+00:06,Apresentação,6,30,1.477,3.451,0
+00:07,Apresentação,7,30,2.163,3.825,0
+00:08,Apresentação,8,30,2.092,4.984,0
+00:09,Apresentação,9,30,1.975,5.694,0
+00:10,Apresentação,10,30,1.968,5.306,0
+00:11,Apresentação,11,30,3.193,34.056,1
+00:12,Apresentação,12,30,2.0,5.368,0
+00:13,Apresentação,13,30,2.205,11.494,0
+00:14,Apresentação,14,30,1.818,3.459,0
+00:15,Apresentação,15,30,2.944,7.446,0
+00:16,Apresentação,16,30,2.083,6.361,0
+00:17,Apresentação,17,30,2.623,35.371,1
+00:18,Apresentação,18,30,1.201,2.519,0
+00:19,Apresentação,19,30,3.658,10.16,0
+00:20,Apresentação,20,30,2.932,9.186,0
+00:21,Apresentação,21,30,2.825,22.336,0
+00:22,Apresentação,22,30,1.057,2.501,0
+00:23,Apresentação,23,30,1.046,3.761,0
+00:24,Apresentação,24,30,2.784,8.832,0
+00:25,Apresentação,25,30,1.124,8.983,0
+00:26,Apresentação,26,30,1.103,3.573,0
+00:27,Apresentação,27,30,1.901,3.129,0
+00:28,Apresentação,28,30,1.958,6.977,0
+00:29,Apresentação,29,30,2.43,7.553,0
+00:30,Apresentação,30,30,4.237,6.96,0
+00:31,Apresentação,31,30,4.519,18.14,0
+00:32,Apresentação,32,30,5.828,89.939,1
+00:33,Colagem de demonstração,33,30,1.08,6.767,0
+00:34,Colagem de demonstração,34,30,0.338,1.576,0
+00:35,Colagem de demonstração,35,30,0.207,1.019,0
+00:36,Colagem de demonstração,36,30,0.592,3.306,0
+00:37,Colagem de demonstração,37,30,1.322,6.576,0
+00:38,Colagem de demonstração,38,30,2.391,6.889,0
+00:39,Colagem de demonstração,39,30,1.753,6.172,0
+00:40,Colagem de demonstração,40,30,0.597,1.721,0
+00:41,Colagem de demonstração,41,30,0.618,2.306,0
+00:42,Colagem de demonstração,42,30,0.041,0.544,0
+00:43,Colagem de demonstração,43,30,3.909,14.261,0
+00:44,Colagem de demonstração,44,30,2.406,7.484,0
+00:45,Colagem de demonstração,45,30,1.045,6.994,0
+00:46,Colagem de demonstração,46,30,4.595,28.343,1
+00:47,Colagem de demonstração,47,30,2.004,6.152,0
+00:48,Colagem de demonstração,48,30,0.862,5.53,0
+00:49,Colagem de demonstração,49,30,1.009,4.45,0
+00:50,Colagem de demonstração,50,30,1.116,3.705,0
+00:51,Colagem de demonstração,51,30,2.144,6.446,0
+00:52,Colagem de demonstração,52,30,0.922,4.225,0
+00:53,Colagem de demonstração,53,30,6.473,27.485,1
+00:54,Colagem de demonstração,54,30,1.505,8.201,0
+00:55,Colagem de demonstração,55,30,1.058,8.375,0
+00:56,Colagem de demonstração,56,30,0.318,3.614,0
+00:57,Colagem de demonstração,57,30,0.016,0.178,0
+00:58,Colagem de demonstração,58,30,6.699,32.132,1
+00:59,Colagem de demonstração,59,30,0.53,2.629,0
+01:00,Colagem de demonstração,60,30,0.481,2.684,0
+01:01,Colagem de demonstração,61,30,0.114,0.732,0
+01:02,Colagem de demonstração,62,30,6.632,36.257,1
+01:03,Colagem de demonstração,63,30,0.766,5.775,0
+01:04,Colagem de demonstração,64,30,0.952,5.305,0
+01:05,Colagem de demonstração,65,30,0.185,1.98,0
+01:06,Colagem de demonstração,66,30,0.065,0.48,0
+01:07,Colagem de demonstração,67,30,8.028,39.755,1
+01:08,Colagem de demonstração,68,30,0.445,1.659,0
+01:09,Colagem de demonstração,69,30,0.312,1.792,0
+01:10,Colagem de demonstração,70,30,0.179,0.843,0
+01:11,Colagem de demonstração,71,30,0.19,1.517,0
+01:12,Colagem de demonstração,72,30,2.619,77.708,1
+01:13,Saída do exemplo e apresentação,73,30,0.0,0.0,0
+01:14,Saída do exemplo e apresentação,74,30,0.0,0.0,0
+01:15,Saída do exemplo e apresentação,75,30,3.658,92.773,1
+01:16,Saída do exemplo e apresentação,76,30,2.092,4.285,0
+01:17,Saída do exemplo e apresentação,77,30,2.106,7.276,0
+01:18,Saída do exemplo e apresentação,78,30,1.287,3.306,0
+01:19,Saída do exemplo e apresentação,79,30,2.191,7.394,0
+01:20,Saída do exemplo e apresentação,80,30,2.922,8.588,0
+01:21,Saída do exemplo e apresentação,81,30,2.169,6.412,0
+01:22,Saída do exemplo e apresentação,82,30,1.983,4.63,0
+01:23,Saída do exemplo e apresentação,83,30,1.977,4.987,0
+01:24,Saída do exemplo e apresentação,84,30,1.48,3.218,0
+01:25,Saída do exemplo e apresentação,85,30,0.887,1.738,0
+01:26,Saída do exemplo e apresentação,86,30,1.142,3.49,0
+01:27,Saída do exemplo e apresentação,87,30,1.735,3.397,0
+01:28,Saída do exemplo e apresentação,88,30,2.005,5.334,0
+01:29,Saída do exemplo e apresentação,89,30,1.939,7.058,0
+01:30,Saída do exemplo e apresentação,90,30,2.184,6.765,0
+01:31,Saída do exemplo e apresentação,91,30,1.683,4.146,0
+01:32,Saída do exemplo e apresentação,92,30,1.899,4.693,0
+01:33,Saída do exemplo e apresentação,93,30,2.863,61.674,1
+01:34,Notion e material,94,30,0.108,0.287,0
+01:35,Notion e material,95,30,0.689,17.264,0
+01:36,Notion e material,96,30,1.263,14.935,0
+01:37,Notion e material,97,30,1.124,4.839,0
+01:38,Notion e material,98,30,1.746,11.559,0
+01:39,Notion e material,99,30,2.661,11.481,0
+01:40,Notion e material,100,30,1.236,16.545,0
+01:41,Notion e material,101,30,0.125,0.254,0
+01:42,Notion e material,102,30,0.107,0.479,0
+01:43,Notion e material,103,30,0.108,0.468,0
+01:44,Notion e material,104,30,0.124,0.612,0
+01:45,Notion e material,105,30,0.674,18.264,0
+01:46,Notion e material,106,30,0.152,0.564,0
+01:47,Notion e material,107,30,0.099,0.235,0
+01:48,Notion e material,108,30,0.121,0.549,0
+01:49,Notion e material,109,30,0.115,0.19,0
+01:50,Notion e material,110,30,0.123,0.366,0
+01:51,Notion e material,111,30,0.105,0.23,0
+01:52,Notion e material,112,30,0.131,0.456,0
+01:53,Notion e material,113,30,0.089,0.223,0
+01:54,Notion e material,114,30,0.128,0.394,0
+01:55,Notion e material,115,30,0.155,0.552,0
+01:56,Notion e material,116,30,0.098,0.301,0
+01:57,Notion e material,117,30,0.108,0.275,0
+01:58,Notion e material,118,30,0.104,0.247,0
+01:59,Notion e material,119,30,0.083,0.197,0
+02:00,Notion e material,120,30,0.195,0.601,0
+02:01,Notion e material,121,30,0.146,0.492,0
+02:02,Notion e material,122,30,0.176,0.374,0
+02:03,Notion e material,123,30,0.152,0.29,0
+02:04,Notion e material,124,30,0.124,0.638,0
+02:05,Notion e material,125,30,0.113,0.404,0
+02:06,Notion e material,126,30,0.105,0.225,0
+02:07,Notion e material,127,30,0.137,0.419,0
+02:08,Notion e material,128,30,0.105,0.308,0
+02:09,Notion e material,129,30,0.335,7.62,0
+02:10,Notion e material,130,30,0.062,0.347,0
+02:11,Notion e material,131,30,0.178,2.881,0
+02:12,Notion e material,132,30,0.416,8.598,0
+02:13,Notion e material,133,30,0.106,0.211,0
+02:14,Notion e material,134,30,0.069,0.262,0
+02:15,Notion e material,135,30,0.095,0.166,0
+02:16,Notion e material,136,30,0.161,0.477,0
+02:17,Notion e material,137,30,0.147,0.646,0
+02:18,Notion e material,138,30,0.096,0.32,0
+02:19,Notion e material,139,30,0.112,0.2,0
+02:20,Notion e material,140,30,0.147,0.406,0
+02:21,Notion e material,141,30,0.047,0.172,0
+02:22,Notion e material,142,30,0.11,0.318,0
+02:23,Notion e material,143,30,0.11,0.366,0
+02:24,Notion e material,144,30,0.051,0.205,0
+02:25,Notion e material,145,30,0.176,0.389,0
+02:26,Notion e material,146,30,0.748,19.568,0
+02:27,Notion e material,147,30,0.064,0.188,0
+02:28,Notion e material,148,30,0.097,0.419,0
+02:29,Notion e material,149,30,1.262,15.609,0
+02:30,Notion e material,150,30,0.844,5.159,0
+02:31,Notion e material,151,30,0.586,7.592,0
+02:32,Notion e material,152,30,0.468,7.356,0
+02:33,Notion e material,153,30,0.324,7.567,0
+02:34,Notion e material,154,30,0.472,11.388,0
+02:35,Roteiro e divisão em cenas,155,30,5.747,156.681,1
+02:36,Roteiro e divisão em cenas,156,30,5.423,157.402,0
+02:37,Roteiro e divisão em cenas,157,30,0.08,0.234,0
+02:38,Roteiro e divisão em cenas,158,30,0.154,0.82,0
+02:39,Roteiro e divisão em cenas,159,30,0.104,0.31,0
+02:40,Roteiro e divisão em cenas,160,30,0.126,0.469,0
+02:41,Roteiro e divisão em cenas,161,30,0.068,0.196,0
+02:42,Roteiro e divisão em cenas,162,30,0.066,0.27,0
+02:43,Roteiro e divisão em cenas,163,30,0.212,2.137,0
+02:44,Roteiro e divisão em cenas,164,30,0.172,1.847,0
+02:45,Roteiro e divisão em cenas,165,30,0.089,1.103,0
+02:46,Roteiro e divisão em cenas,166,30,0.182,2.493,0
+02:47,Roteiro e divisão em cenas,167,30,6.461,189.875,1
+02:48,Roteiro e divisão em cenas,168,30,0.076,0.369,0
+02:49,Roteiro e divisão em cenas,169,30,0.066,0.191,0
+02:50,Roteiro e divisão em cenas,170,30,0.074,0.7,0
+02:51,Roteiro e divisão em cenas,171,30,0.063,0.145,0
+02:52,Roteiro e divisão em cenas,172,30,0.098,0.286,0
+02:53,Roteiro e divisão em cenas,173,30,0.042,0.096,0
+02:54,Roteiro e divisão em cenas,174,30,0.055,0.407,0
+02:55,Roteiro e divisão em cenas,175,30,0.068,0.179,0
+02:56,Roteiro e divisão em cenas,176,30,0.126,0.614,0
+02:57,Roteiro e divisão em cenas,177,30,0.082,0.409,0
+02:58,Roteiro e divisão em cenas,178,30,0.061,0.214,0
+02:59,Roteiro e divisão em cenas,179,30,0.076,0.356,0
+03:00,Roteiro e divisão em cenas,180,30,0.292,3.143,0
+03:01,Roteiro e divisão em cenas,181,30,0.111,0.316,0
+03:02,Roteiro e divisão em cenas,182,30,0.089,0.309,0
+03:03,Roteiro e divisão em cenas,183,30,0.08,0.212,0
+03:04,Roteiro e divisão em cenas,184,30,0.071,0.386,0
+03:05,Roteiro e divisão em cenas,185,30,0.096,0.424,0
+03:06,Roteiro e divisão em cenas,186,30,0.054,0.381,0
+03:07,Roteiro e divisão em cenas,187,30,0.096,0.492,0
+03:08,Roteiro e divisão em cenas,188,30,0.57,4.018,0
+03:09,Roteiro e divisão em cenas,189,30,0.152,0.423,0
+03:10,Roteiro e divisão em cenas,190,30,0.121,0.404,0
+03:11,Roteiro e divisão em cenas,191,30,0.073,0.197,0
+03:12,Roteiro e divisão em cenas,192,30,0.102,0.25,0
+03:13,Roteiro e divisão em cenas,193,30,0.196,4.193,0
+03:14,Roteiro e divisão em cenas,194,30,0.129,0.422,0
+03:15,Roteiro e divisão em cenas,195,30,0.104,0.454,0
+03:16,Roteiro e divisão em cenas,196,30,0.082,0.336,0
+03:17,Roteiro e divisão em cenas,197,30,0.25,4.949,0
+03:18,Roteiro e divisão em cenas,198,30,0.159,1.459,0
+03:19,Roteiro e divisão em cenas,199,30,0.092,0.24,0
+03:20,Roteiro e divisão em cenas,200,30,0.098,0.406,0
+03:21,Roteiro e divisão em cenas,201,30,0.056,0.138,0
+03:22,Roteiro e divisão em cenas,202,30,0.116,0.249,0
+03:23,Roteiro e divisão em cenas,203,30,0.063,0.11,0
+03:24,Roteiro e divisão em cenas,204,30,0.08,0.272,0
+03:25,Roteiro e divisão em cenas,205,30,0.071,0.136,0
+03:26,Roteiro e divisão em cenas,206,30,0.253,5.192,0
+03:27,Roteiro e divisão em cenas,207,30,0.345,4.143,0
+03:28,Roteiro e divisão em cenas,208,30,0.057,0.241,0
+03:29,Roteiro e divisão em cenas,209,30,0.115,0.363,0
+03:30,Roteiro e divisão em cenas,210,30,0.092,0.273,0
+03:31,Roteiro e divisão em cenas,211,30,0.068,0.195,0
+03:32,Roteiro e divisão em cenas,212,30,0.066,0.433,0
+03:33,Roteiro e divisão em cenas,213,30,0.068,0.428,0
+03:34,Roteiro e divisão em cenas,214,30,0.118,0.358,0
+03:35,Roteiro e divisão em cenas,215,30,0.118,0.343,0
+03:36,Roteiro e divisão em cenas,216,30,0.144,0.844,0
+03:37,Roteiro e divisão em cenas,217,30,0.098,0.213,0
+03:38,Roteiro e divisão em cenas,218,30,0.095,0.241,0
+03:39,Roteiro e divisão em cenas,219,30,0.084,0.157,0
+03:40,Roteiro e divisão em cenas,220,30,0.124,0.241,0
+03:41,Roteiro e divisão em cenas,221,30,0.091,0.438,0
+03:42,Roteiro e divisão em cenas,222,30,0.109,0.422,0
+03:43,Roteiro e divisão em cenas,223,30,0.092,0.327,0
+03:44,Roteiro e divisão em cenas,224,30,0.12,0.5,0
+03:45,Roteiro e divisão em cenas,225,30,0.136,0.417,0
+03:46,Roteiro e divisão em cenas,226,30,0.265,3.775,0
+03:47,Roteiro e divisão em cenas,227,30,0.135,0.826,0
+03:48,Roteiro e divisão em cenas,228,30,0.531,4.104,0
+03:49,Roteiro e divisão em cenas,229,30,0.055,0.216,0
+03:50,Roteiro e divisão em cenas,230,30,0.09,0.248,0
+03:51,Roteiro e divisão em cenas,231,30,0.147,0.357,0
+03:52,Roteiro e divisão em cenas,232,30,0.175,0.455,0
+03:53,Roteiro e divisão em cenas,233,30,0.1,0.466,0
+03:54,Roteiro e divisão em cenas,234,30,0.117,0.499,0
+03:55,Roteiro e divisão em cenas,235,30,0.035,0.113,0
+03:56,Roteiro e divisão em cenas,236,30,0.066,0.273,0
+03:57,Roteiro e divisão em cenas,237,30,0.126,0.38,0
+03:58,Roteiro e divisão em cenas,238,30,0.129,0.252,0
+03:59,Roteiro e divisão em cenas,239,30,0.112,0.444,0
+04:00,Roteiro e divisão em cenas,240,30,0.112,0.263,0
+04:01,Roteiro e divisão em cenas,241,30,0.082,0.196,0
+04:02,Roteiro e divisão em cenas,242,30,1.485,38.038,1
+04:03,Narração e ajustes de voz,243,30,1.673,31.944,1
+04:04,Narração e ajustes de voz,244,30,0.119,0.398,0
+04:05,Narração e ajustes de voz,245,30,0.119,0.488,0
+04:06,Narração e ajustes de voz,246,30,0.09,0.252,0
+04:07,Narração e ajustes de voz,247,30,6.145,177.003,1
+04:08,Narração e ajustes de voz,248,30,6.101,177.077,1
+04:09,Narração e ajustes de voz,249,30,0.165,0.365,0
+04:10,Narração e ajustes de voz,250,30,0.1,0.303,0
+04:11,Narração e ajustes de voz,251,30,0.112,1.978,0
+04:12,Narração e ajustes de voz,252,30,0.186,1.051,0
+04:13,Narração e ajustes de voz,253,30,0.093,0.348,0
+04:14,Narração e ajustes de voz,254,30,0.218,2.488,0
+04:15,Narração e ajustes de voz,255,30,0.112,0.731,0
+04:16,Narração e ajustes de voz,256,30,0.049,0.265,0
+04:17,Narração e ajustes de voz,257,30,0.133,2.622,0
+04:18,Narração e ajustes de voz,258,30,0.086,0.224,0
+04:19,Narração e ajustes de voz,259,30,0.143,0.269,0
+04:20,Narração e ajustes de voz,260,30,0.161,0.585,0
+04:21,Narração e ajustes de voz,261,30,0.136,0.268,0
+04:22,Narração e ajustes de voz,262,30,0.109,0.19,0
+04:23,Narração e ajustes de voz,263,30,0.042,0.102,0
+04:24,Narração e ajustes de voz,264,30,0.085,0.3,0
+04:25,Narração e ajustes de voz,265,30,0.114,0.395,0
+04:26,Narração e ajustes de voz,266,30,0.068,0.248,0
+04:27,Narração e ajustes de voz,267,30,0.104,0.263,0
+04:28,Narração e ajustes de voz,268,30,0.097,0.259,0
+04:29,Narração e ajustes de voz,269,30,0.057,0.155,0
+04:30,Narração e ajustes de voz,270,30,0.076,0.847,0
+04:31,Narração e ajustes de voz,271,30,0.027,0.06,0
+04:32,Narração e ajustes de voz,272,30,0.031,0.169,0
+04:33,Narração e ajustes de voz,273,30,0.025,0.058,0
+04:34,Narração e ajustes de voz,274,30,0.03,0.055,0
+04:35,Narração e ajustes de voz,275,30,0.041,0.337,0
+04:36,Narração e ajustes de voz,276,30,0.159,0.598,0
+04:37,Narração e ajustes de voz,277,30,0.103,0.393,0
+04:38,Narração e ajustes de voz,278,30,0.164,0.346,0
+04:39,Narração e ajustes de voz,279,30,0.129,0.455,0
+04:40,Narração e ajustes de voz,280,30,0.095,0.488,0
+04:41,Narração e ajustes de voz,281,30,0.103,0.388,0
+04:42,Narração e ajustes de voz,282,30,0.081,0.325,0
+04:43,Narração e ajustes de voz,283,30,0.09,0.285,0
+04:44,Narração e ajustes de voz,284,30,0.11,0.344,0
+04:45,Narração e ajustes de voz,285,30,0.094,0.254,0
+04:46,Narração e ajustes de voz,286,30,0.214,0.544,0
+04:47,Narração e ajustes de voz,287,30,0.145,0.467,0
+04:48,Narração e ajustes de voz,288,30,0.104,0.358,0
+04:49,Narração e ajustes de voz,289,30,0.139,0.366,0
+04:50,Narração e ajustes de voz,290,30,0.084,0.296,0
+04:51,Narração e ajustes de voz,291,30,0.091,0.263,0
+04:52,Narração e ajustes de voz,292,30,0.142,0.451,0
+04:53,Narração e ajustes de voz,293,30,0.077,0.317,0
+04:54,Narração e ajustes de voz,294,30,0.061,0.279,0
+04:55,Narração e ajustes de voz,295,30,0.054,0.232,0
+04:56,Narração e ajustes de voz,296,30,0.086,0.301,0
+04:57,Narração e ajustes de voz,297,30,0.109,0.392,0
+04:58,Narração e ajustes de voz,298,30,0.077,0.199,0
+04:59,Narração e ajustes de voz,299,30,0.122,0.297,0
+05:00,Narração e ajustes de voz,300,30,0.301,5.483,0
+05:01,Narração e ajustes de voz,301,30,0.264,4.459,0
+05:02,Narração e ajustes de voz,302,30,0.032,0.061,0
+05:03,Narração e ajustes de voz,303,30,0.103,0.42,0
+05:04,Narração e ajustes de voz,304,30,0.111,0.291,0
+05:05,Narração e ajustes de voz,305,30,0.072,0.444,0
+05:06,Narração e ajustes de voz,306,30,0.043,0.154,0
+05:07,Narração e ajustes de voz,307,30,0.97,13.169,0
+05:08,Preparação das cenas e dos prompts,308,30,0.211,3.643,0
+05:09,Preparação das cenas e dos prompts,309,30,0.052,0.202,0
+05:10,Preparação das cenas e dos prompts,310,30,0.1,0.462,0
+05:11,Preparação das cenas e dos prompts,311,30,0.063,0.116,0
+05:12,Preparação das cenas e dos prompts,312,30,0.062,0.264,0
+05:13,Preparação das cenas e dos prompts,313,30,0.09,0.27,0
+05:14,Preparação das cenas e dos prompts,314,30,0.139,0.307,0
+05:15,Preparação das cenas e dos prompts,315,30,0.134,0.851,0
+05:16,Preparação das cenas e dos prompts,316,30,0.147,0.533,0
+05:17,Preparação das cenas e dos prompts,317,30,0.369,3.68,0
+05:18,Preparação das cenas e dos prompts,318,30,0.21,3.535,0
+05:19,Preparação das cenas e dos prompts,319,30,0.05,0.16,0
+05:20,Preparação das cenas e dos prompts,320,30,0.056,0.442,0
+05:21,Preparação das cenas e dos prompts,321,30,0.102,0.387,0
+05:22,Preparação das cenas e dos prompts,322,30,0.095,0.404,0
+05:23,Preparação das cenas e dos prompts,323,30,0.309,2.86,0
+05:24,Preparação das cenas e dos prompts,324,30,0.076,0.346,0
+05:25,Preparação das cenas e dos prompts,325,30,0.105,0.934,0
+05:26,Preparação das cenas e dos prompts,326,30,0.073,0.402,0
+05:27,Preparação das cenas e dos prompts,327,30,0.121,0.978,0
+05:28,Preparação das cenas e dos prompts,328,30,0.622,3.748,0
+05:29,Preparação das cenas e dos prompts,329,30,0.589,5.404,0
+05:30,Preparação das cenas e dos prompts,330,30,0.039,0.088,0
+05:31,Preparação das cenas e dos prompts,331,30,0.123,0.408,0
+05:32,Preparação das cenas e dos prompts,332,30,0.07,0.269,0
+05:33,Preparação das cenas e dos prompts,333,30,0.116,0.498,0
+05:34,Preparação das cenas e dos prompts,334,30,0.14,0.471,0
+05:35,Preparação das cenas e dos prompts,335,30,0.143,0.491,0
+05:36,Preparação das cenas e dos prompts,336,30,0.444,5.391,0
+05:37,Preparação das cenas e dos prompts,337,30,0.164,0.421,0
+05:38,Preparação das cenas e dos prompts,338,30,0.256,2.719,0
+05:39,Preparação das cenas e dos prompts,339,30,1.524,15.836,0
+05:40,Preparação das cenas e dos prompts,340,30,0.201,0.884,0
+05:41,Preparação das cenas e dos prompts,341,30,0.142,0.377,0
+05:42,Preparação das cenas e dos prompts,342,30,7.589,171.583,1
+05:43,Configuração e prompts no Flow,343,30,4.814,43.984,1
+05:44,Configuração e prompts no Flow,344,30,0.119,1.152,0
+05:45,Configuração e prompts no Flow,345,30,0.211,3.409,0
+05:46,Configuração e prompts no Flow,346,30,2.372,45.392,1
+05:47,Configuração e prompts no Flow,347,30,0.194,0.713,0
+05:48,Configuração e prompts no Flow,348,30,0.056,0.152,0
+05:49,Configuração e prompts no Flow,349,30,0.06,0.28,0
+05:50,Configuração e prompts no Flow,350,30,0.072,0.125,0
+05:51,Configuração e prompts no Flow,351,30,0.047,0.091,0
+05:52,Configuração e prompts no Flow,352,30,0.075,0.254,0
+05:53,Configuração e prompts no Flow,353,30,0.403,1.131,0
+05:54,Configuração e prompts no Flow,354,30,0.318,1.688,0
+05:55,Configuração e prompts no Flow,355,30,0.067,0.215,0
+05:56,Configuração e prompts no Flow,356,30,0.029,0.178,0
+05:57,Configuração e prompts no Flow,357,30,0.167,3.773,0
+05:58,Configuração e prompts no Flow,358,30,0.052,0.232,0
+05:59,Configuração e prompts no Flow,359,30,0.117,0.451,0
+06:00,Configuração e prompts no Flow,360,30,0.139,0.342,0
+06:01,Configuração e prompts no Flow,361,30,0.149,0.716,0
+06:02,Configuração e prompts no Flow,362,30,0.128,0.762,0
+06:03,Configuração e prompts no Flow,363,30,0.118,0.41,0
+06:04,Configuração e prompts no Flow,364,30,0.101,0.357,0
+06:05,Configuração e prompts no Flow,365,30,0.087,0.254,0
+06:06,Configuração e prompts no Flow,366,30,0.113,0.293,0
+06:07,Configuração e prompts no Flow,367,30,0.093,0.633,0
+06:08,Configuração e prompts no Flow,368,30,0.104,0.718,0
+06:09,Configuração e prompts no Flow,369,30,0.118,0.375,0
+06:10,Configuração e prompts no Flow,370,30,0.169,0.52,0
+06:11,Configuração e prompts no Flow,371,30,0.084,0.334,0
+06:12,Configuração e prompts no Flow,372,30,0.07,0.283,0
+06:13,Configuração e prompts no Flow,373,30,0.084,0.171,0
+06:14,Configuração e prompts no Flow,374,30,0.078,0.29,0
+06:15,Configuração e prompts no Flow,375,30,0.193,3.896,0
+06:16,Configuração e prompts no Flow,376,30,0.086,0.352,0
+06:17,Configuração e prompts no Flow,377,30,7.611,212.171,1
+06:18,Configuração e prompts no Flow,378,30,0.073,0.147,0
+06:19,Configuração e prompts no Flow,379,30,0.115,0.519,0
+06:20,Configuração e prompts no Flow,380,30,0.077,0.295,0
+06:21,Configuração e prompts no Flow,381,30,0.116,0.583,0
+06:22,Configuração e prompts no Flow,382,30,0.131,0.571,0
+06:23,Configuração e prompts no Flow,383,30,7.232,211.507,1
+06:24,Configuração e prompts no Flow,384,30,0.138,2.25,0
+06:25,Configuração e prompts no Flow,385,30,0.054,0.145,0
+06:26,Configuração e prompts no Flow,386,30,0.078,0.145,0
+06:27,Configuração e prompts no Flow,387,30,0.091,0.211,0
+06:28,Configuração e prompts no Flow,388,30,0.067,0.18,0
+06:29,Configuração e prompts no Flow,389,30,0.054,0.111,0
+06:30,Configuração e prompts no Flow,390,30,0.097,0.216,0
+06:31,Configuração e prompts no Flow,391,30,0.096,0.231,0
+06:32,Configuração e prompts no Flow,392,30,0.082,0.183,0
+06:33,Configuração e prompts no Flow,393,30,0.069,0.189,0
+06:34,Configuração e prompts no Flow,394,30,0.23,2.814,0
+06:35,Configuração e prompts no Flow,395,30,0.108,0.323,0
+06:36,Configuração e prompts no Flow,396,30,0.1,0.445,0
+06:37,Configuração e prompts no Flow,397,30,0.155,0.303,0
+06:38,Configuração e prompts no Flow,398,30,0.126,0.238,0
+06:39,Configuração e prompts no Flow,399,30,0.064,0.173,0
+06:40,Configuração e prompts no Flow,400,30,0.234,3.303,0
+06:41,Configuração e prompts no Flow,401,30,0.161,0.404,0
+06:42,Configuração e prompts no Flow,402,30,7.146,210.721,1
+06:43,Configuração e prompts no Flow,403,30,0.807,6.609,0
+06:44,Configuração e prompts no Flow,404,30,0.091,0.322,0
+06:45,Configuração e prompts no Flow,405,30,0.1,0.573,0
+06:46,Configuração e prompts no Flow,406,30,0.147,0.541,0
+06:47,Configuração e prompts no Flow,407,30,0.105,0.339,0
+06:48,Configuração e prompts no Flow,408,30,0.076,0.274,0
+06:49,Configuração e prompts no Flow,409,30,0.049,0.189,0
+06:50,Configuração e prompts no Flow,410,30,0.292,6.242,0
+06:51,Configuração e prompts no Flow,411,30,0.07,0.248,0
+06:52,Configuração e prompts no Flow,412,30,0.27,5.993,0
+06:53,Configuração e prompts no Flow,413,30,0.076,0.273,0
+06:54,Configuração e prompts no Flow,414,30,0.101,0.205,0
+06:55,Configuração e prompts no Flow,415,30,0.076,0.717,0
+06:56,Configuração e prompts no Flow,416,30,0.066,0.266,0
+06:57,Configuração e prompts no Flow,417,30,0.068,0.202,0
+06:58,Configuração e prompts no Flow,418,30,0.067,0.248,0
+06:59,Configuração e prompts no Flow,419,30,0.054,0.186,0
+07:00,Configuração e prompts no Flow,420,30,0.132,0.532,0
+07:01,Configuração e prompts no Flow,421,30,7.117,211.499,1
+07:02,Configuração e prompts no Flow,422,30,0.144,2.613,0
+07:03,Configuração e prompts no Flow,423,30,0.106,1.074,0
+07:04,Configuração e prompts no Flow,424,30,0.079,0.228,0
+07:05,Configuração e prompts no Flow,425,30,7.467,204.895,1
+07:06,Configuração e prompts no Flow,426,30,0.059,0.863,0
+07:07,Configuração e prompts no Flow,427,30,0.087,0.846,0
+07:08,Configuração e prompts no Flow,428,30,0.088,0.343,0
+07:09,Configuração e prompts no Flow,429,30,0.267,5.976,0
+07:10,Configuração e prompts no Flow,430,30,7.249,208.599,1
+07:11,Configuração e prompts no Flow,431,30,0.049,0.174,0
+07:12,Configuração e prompts no Flow,432,30,0.043,0.184,0
+07:13,Configuração e prompts no Flow,433,30,0.042,0.117,0
+07:14,Configuração e prompts no Flow,434,30,0.087,0.662,0
+07:15,Configuração e prompts no Flow,435,30,0.048,0.084,0
+07:16,Configuração e prompts no Flow,436,30,0.064,0.192,0
+07:17,Configuração e prompts no Flow,437,30,0.033,0.089,0
+07:18,Configuração e prompts no Flow,438,30,0.067,0.584,0
+07:19,Configuração e prompts no Flow,439,30,0.038,0.078,0
+07:20,Configuração e prompts no Flow,440,30,0.148,0.347,0
+07:21,Configuração e prompts no Flow,441,30,0.084,0.293,0
+07:22,Configuração e prompts no Flow,442,30,0.089,0.178,0
+07:23,Configuração e prompts no Flow,443,30,0.112,0.436,0
+07:24,Configuração e prompts no Flow,444,30,0.098,0.398,0
+07:25,Configuração e prompts no Flow,445,30,0.036,0.215,0
+07:26,Configuração e prompts no Flow,446,30,0.058,0.129,0
+07:27,Configuração e prompts no Flow,447,30,0.151,2.959,0
+07:28,Configuração e prompts no Flow,448,30,0.101,0.349,0
+07:29,Configuração e prompts no Flow,449,30,0.093,0.352,0
+07:30,Configuração e prompts no Flow,450,30,0.075,0.185,0
+07:31,Configuração e prompts no Flow,451,30,0.106,0.283,0
+07:32,Configuração e prompts no Flow,452,30,0.064,0.375,0
+07:33,Configuração e prompts no Flow,453,30,0.06,0.154,0
+07:34,Configuração e prompts no Flow,454,30,0.048,0.097,0
+07:35,Configuração e prompts no Flow,455,30,0.083,0.281,0
+07:36,Configuração e prompts no Flow,456,30,0.151,2.662,0
+07:37,Configuração e prompts no Flow,457,30,0.06,0.205,0
+07:38,Configuração e prompts no Flow,458,30,0.075,0.166,0
+07:39,Configuração e prompts no Flow,459,30,0.075,0.253,0
+07:40,Configuração e prompts no Flow,460,30,7.033,208.604,1
+07:41,Configuração e prompts no Flow,461,30,0.062,0.192,0
+07:42,Configuração e prompts no Flow,462,30,0.069,0.189,0
+07:43,Configuração e prompts no Flow,463,30,0.072,0.121,0
+07:44,Configuração e prompts no Flow,464,30,0.134,0.537,0
+07:45,Configuração e prompts no Flow,465,30,2.054,6.746,0
+07:46,Configuração e prompts no Flow,466,30,2.05,8.193,0
+07:47,Configuração e prompts no Flow,467,30,0.197,4.32,0
+07:48,Configuração e prompts no Flow,468,30,0.074,0.29,0
+07:49,Configuração e prompts no Flow,469,30,2.075,7.771,0
+07:50,Configuração e prompts no Flow,470,30,2.012,7.924,0
+07:51,Configuração e prompts no Flow,471,30,2.388,7.806,0
+07:52,Configuração e prompts no Flow,472,30,1.376,6.98,0
+07:53,Configuração e prompts no Flow,473,30,0.297,5.628,0
+07:54,Configuração e prompts no Flow,474,30,0.106,0.234,0
+07:55,Configuração e prompts no Flow,475,30,0.127,0.287,0
+07:56,Configuração e prompts no Flow,476,30,0.146,0.465,0
+07:57,Configuração e prompts no Flow,477,30,0.105,0.242,0
+07:58,Configuração e prompts no Flow,478,30,6.864,203.674,1
+07:59,Configuração e prompts no Flow,479,30,0.054,0.215,0
+08:00,Configuração e prompts no Flow,480,30,0.089,0.466,0
+08:01,Configuração e prompts no Flow,481,30,0.233,3.354,0
+08:02,Configuração e prompts no Flow,482,30,0.029,0.122,0
+08:03,Configuração e prompts no Flow,483,30,0.185,3.545,0
+08:04,Configuração e prompts no Flow,484,30,0.081,0.293,0
+08:05,Configuração e prompts no Flow,485,30,0.067,0.28,0
+08:06,Configuração e prompts no Flow,486,30,0.069,0.225,0
+08:07,Configuração e prompts no Flow,487,30,0.064,0.253,0
+08:08,Configuração e prompts no Flow,488,30,0.104,0.368,0
+08:09,Configuração e prompts no Flow,489,30,0.142,0.322,0
+08:10,Configuração e prompts no Flow,490,30,0.17,0.604,0
+08:11,Configuração e prompts no Flow,491,30,0.174,0.521,0
+08:12,Configuração e prompts no Flow,492,30,0.218,2.5,0
+08:13,Configuração e prompts no Flow,493,30,0.137,0.517,0
+08:14,Configuração e prompts no Flow,494,30,0.067,0.12,0
+08:15,Configuração e prompts no Flow,495,30,0.087,0.206,0
+08:16,Configuração e prompts no Flow,496,30,0.135,0.363,0
+08:17,Configuração e prompts no Flow,497,30,0.217,2.527,0
+08:18,Configuração e prompts no Flow,498,30,0.082,0.259,0
+08:19,Configuração e prompts no Flow,499,30,0.053,0.233,0
+08:20,Configuração e prompts no Flow,500,30,2.154,61.83,1
+08:21,Imagens geradas no Flow,501,30,0.065,0.157,0
+08:22,Imagens geradas no Flow,502,30,2.208,21.649,0
+08:23,Imagens geradas no Flow,503,30,0.645,18.195,0
+08:24,Imagens geradas no Flow,504,30,0.067,0.528,0
+08:25,Imagens geradas no Flow,505,30,0.801,21.168,0
+08:26,Imagens geradas no Flow,506,30,0.139,0.278,0
+08:27,Imagens geradas no Flow,507,30,1.156,18.503,0
+08:28,Imagens geradas no Flow,508,30,3.51,22.559,0
+08:29,Imagens geradas no Flow,509,30,2.53,18.444,0
+08:30,Imagens geradas no Flow,510,30,4.002,21.711,0
+08:31,Imagens geradas no Flow,511,30,0.829,21.606,0
+08:32,Imagens geradas no Flow,512,30,0.115,0.564,0
+08:33,Imagens geradas no Flow,513,30,3.767,24.135,0
+08:34,Imagens geradas no Flow,514,30,0.06,0.16,0
+08:35,Imagens geradas no Flow,515,30,0.849,21.341,0
+08:36,Imagens geradas no Flow,516,30,0.127,0.527,0
+08:37,Imagens geradas no Flow,517,30,3.019,23.647,0
+08:38,Imagens geradas no Flow,518,30,0.155,0.999,0
+08:39,Imagens geradas no Flow,519,30,0.128,0.349,0
+08:40,Imagens geradas no Flow,520,30,4.991,22.917,0
+08:41,Imagens geradas no Flow,521,30,4.286,27.338,1
+08:42,Imagens geradas no Flow,522,30,11.938,57.203,1
+08:43,Imagens geradas no Flow,523,30,6.161,35.824,2
+08:44,Imagens geradas no Flow,524,30,1.769,35.955,0
+08:45,Imagens geradas no Flow,525,30,0.14,0.324,0
+08:46,Imagens geradas no Flow,526,30,0.302,2.43,0
+08:47,Imagens geradas no Flow,527,30,5.049,147.938,1
+08:48,Prompt de animação,528,30,0.224,3.55,0
+08:49,Prompt de animação,529,30,0.041,0.13,0
+08:50,Prompt de animação,530,30,0.1,0.416,0
+08:51,Prompt de animação,531,30,0.091,0.277,0
+08:52,Prompt de animação,532,30,0.143,0.576,0
+08:53,Prompt de animação,533,30,0.083,0.271,0
+08:54,Prompt de animação,534,30,0.063,0.386,0
+08:55,Prompt de animação,535,30,0.301,7.333,0
+08:56,Prompt de animação,536,30,0.062,0.279,0
+08:57,Prompt de animação,537,30,0.083,0.249,0
+08:58,Prompt de animação,538,30,0.078,0.182,0
+08:59,Prompt de animação,539,30,0.094,0.254,0
+09:00,Prompt de animação,540,30,0.111,0.453,0
+09:01,Prompt de animação,541,30,1.168,6.926,0
+09:02,Prompt de animação,542,30,0.355,6.262,0
+09:03,Prompt de animação,543,30,0.859,7.049,0
+09:04,Prompt de animação,544,30,1.031,6.673,0
+09:05,Prompt de animação,545,30,0.135,0.506,0
+09:06,Prompt de animação,546,30,0.215,2.109,0
+09:07,Prompt de animação,547,30,0.16,2.128,0
+09:08,Prompt de animação,548,30,0.052,0.395,0
+09:09,Prompt de animação,549,30,0.085,0.273,0
+09:10,Prompt de animação,550,30,0.102,0.333,0
+09:11,Prompt de animação,551,30,0.075,0.259,0
+09:12,Prompt de animação,552,30,5.549,154.494,1
+09:13,Animação e alternativas,553,30,0.04,0.073,0
+09:14,Animação e alternativas,554,30,0.028,0.155,0
+09:15,Animação e alternativas,555,30,0.272,5.943,0
+09:16,Animação e alternativas,556,30,0.098,0.439,0
+09:17,Animação e alternativas,557,30,0.319,1.609,0
+09:18,Animação e alternativas,558,30,0.035,0.089,0
+09:19,Animação e alternativas,559,30,0.053,0.201,0
+09:20,Animação e alternativas,560,30,0.088,0.341,0
+09:21,Animação e alternativas,561,30,0.056,0.311,0
+09:22,Animação e alternativas,562,30,0.184,1.098,0
+09:23,Animação e alternativas,563,30,9.347,219.17,1
+09:24,Animação e alternativas,564,30,0.071,0.375,0
+09:25,Animação e alternativas,565,30,0.157,1.1,0
+09:26,Animação e alternativas,566,30,0.081,0.46,0
+09:27,Animação e alternativas,567,30,0.064,0.452,0
+09:28,Animação e alternativas,568,30,0.099,0.869,0
+09:29,Animação e alternativas,569,30,0.032,0.155,0
+09:30,Animação e alternativas,570,30,0.15,0.985,0
+09:31,Animação e alternativas,571,30,5.493,161.355,1
+09:32,Animação e alternativas,572,30,0.049,0.525,0
+09:33,Animação e alternativas,573,30,0.105,0.741,0
+09:34,Animação e alternativas,574,30,0.063,0.178,0
+09:35,Animação e alternativas,575,30,0.047,0.125,0
+09:36,Animação e alternativas,576,30,0.084,0.524,0
+09:37,Animação e alternativas,577,30,0.117,0.344,0
+09:38,Animação e alternativas,578,30,0.092,0.311,0
+09:39,Animação e alternativas,579,30,0.035,0.115,0
+09:40,Animação e alternativas,580,30,0.054,0.294,0
+09:41,Animação e alternativas,581,30,0.113,0.362,0
+09:42,Animação e alternativas,582,30,0.138,1.219,0
+09:43,Animação e alternativas,583,30,0.097,0.88,0
+09:44,Animação e alternativas,584,30,0.043,0.394,0
+09:45,Animação e alternativas,585,30,0.07,0.884,0
+09:46,Animação e alternativas,586,30,0.094,1.541,0
+09:47,Animação e alternativas,587,30,0.039,0.122,0
+09:48,Animação e alternativas,588,30,0.079,0.31,0
+09:49,Animação e alternativas,589,30,0.072,0.124,0
+09:50,Animação e alternativas,590,30,0.123,0.336,0
+09:51,Animação e alternativas,591,30,0.257,3.951,0
+09:52,Animação e alternativas,592,30,0.147,0.47,0
+09:53,Animação e alternativas,593,30,0.098,0.279,0
+09:54,Animação e alternativas,594,30,0.212,3.346,0
+09:55,Animação e alternativas,595,30,0.109,0.385,0
+09:56,Animação e alternativas,596,30,0.104,0.422,0
+09:57,Animação e alternativas,597,30,0.06,0.134,0
+09:58,Animação e alternativas,598,30,0.062,0.165,0
+09:59,Animação e alternativas,599,30,0.056,0.124,0
+10:00,Animação e alternativas,600,30,0.1,0.36,0
+10:01,Animação e alternativas,601,30,0.077,0.279,0
+10:02,Animação e alternativas,602,30,0.053,0.123,0
+10:03,Animação e alternativas,603,30,0.07,0.247,0
+10:04,Animação e alternativas,604,30,0.076,0.372,0
+10:05,Animação e alternativas,605,30,0.232,2.901,0
+10:06,Animação e alternativas,606,30,0.197,4.003,0
+10:07,Animação e alternativas,607,30,0.094,1.042,0
+10:08,Animação e alternativas,608,30,4.494,25.756,0
+10:09,Animação e alternativas,609,30,10.173,54.334,1
+10:10,Animação e alternativas,610,30,0.156,0.453,0
+10:11,Animação e alternativas,611,30,0.127,0.343,0
+10:12,Animação e alternativas,612,30,0.115,0.548,0
+10:13,Animação e alternativas,613,30,0.053,0.094,0
+10:14,Animação e alternativas,614,30,0.16,0.922,0
+10:15,Animação e alternativas,615,30,0.154,0.302,0
+10:16,Animação e alternativas,616,30,0.109,0.522,0
+10:17,Animação e alternativas,617,30,0.1,0.252,0
+10:18,Animação e alternativas,618,30,0.126,0.928,0
+10:19,Animação e alternativas,619,30,0.139,0.432,0
+10:20,Animação e alternativas,620,30,0.123,0.353,0
+10:21,Animação e alternativas,621,30,0.14,1.118,0
+10:22,Animação e alternativas,622,30,0.287,1.038,0
+10:23,Animação e alternativas,623,30,7.301,156.697,1
+10:24,Animação e alternativas,624,30,1.138,11.187,0
+10:25,Animação e alternativas,625,30,0.085,0.21,0
+10:26,Animação e alternativas,626,30,0.162,0.566,0
+10:27,Animação e alternativas,627,30,0.478,11.172,0
+10:28,Animação e alternativas,628,30,0.164,0.916,0
+10:29,Animação e alternativas,629,30,0.151,0.608,0
+10:30,Animação e alternativas,630,30,0.274,1.071,0
+10:31,Animação e alternativas,631,30,0.855,12.137,0
+10:32,Animação e alternativas,632,30,0.17,0.704,0
+10:33,Animação e alternativas,633,30,0.162,0.863,0
+10:34,Animação e alternativas,634,30,0.164,0.537,0
+10:35,Animação e alternativas,635,30,0.129,0.345,0
+10:36,Animação e alternativas,636,30,0.102,0.357,0
+10:37,Animação e alternativas,637,30,0.137,0.365,0
+10:38,Animação e alternativas,638,30,0.356,1.102,0
+10:39,Animação e alternativas,639,30,0.926,10.07,0
+10:40,Animação e alternativas,640,30,0.153,0.456,0
+10:41,Animação e alternativas,641,30,0.117,0.302,0
+10:42,Animação e alternativas,642,30,0.119,0.503,0
+10:43,Animação e alternativas,643,30,0.253,4.986,0
+10:44,Animação e alternativas,644,30,0.08,0.454,0
+10:45,Animação e alternativas,645,30,0.164,0.48,0
+10:46,Animação e alternativas,646,30,0.172,0.391,0
+10:47,Animação e alternativas,647,30,0.154,0.426,0
+10:48,Animação e alternativas,648,30,5.515,156.4,1
+10:49,Animação e alternativas,649,30,0.217,1.621,0
+10:50,Animação e alternativas,650,30,0.047,0.149,0
+10:51,Animação e alternativas,651,30,0.12,0.34,0
+10:52,Animação e alternativas,652,30,0.123,0.591,0
+10:53,Animação e alternativas,653,30,0.065,0.164,0
+10:54,Animação e alternativas,654,30,0.072,0.18,0
+10:55,Animação e alternativas,655,30,0.142,0.46,0
+10:56,Animação e alternativas,656,30,0.097,0.348,0
+10:57,Animação e alternativas,657,30,0.095,0.88,0
+10:58,Animação e alternativas,658,30,0.197,0.503,0
+10:59,Animação e alternativas,659,30,0.112,0.286,0
+11:00,Animação e alternativas,660,30,0.123,0.467,0
+11:01,Animação e alternativas,661,30,0.11,0.276,0
+11:02,Animação e alternativas,662,30,0.098,0.349,0
+11:03,Animação e alternativas,663,30,0.065,0.156,0
+11:04,Animação e alternativas,664,30,0.081,0.276,0
+11:05,Animação e alternativas,665,30,0.093,0.3,0
+11:06,Animação e alternativas,666,30,0.084,0.215,0
+11:07,Animação e alternativas,667,30,0.084,0.273,0
+11:08,Animação e alternativas,668,30,0.075,0.27,0
+11:09,Animação e alternativas,669,30,0.113,0.335,0
+11:10,Animação e alternativas,670,30,0.132,0.323,0
+11:11,Animação e alternativas,671,30,0.125,0.287,0
+11:12,Animação e alternativas,672,30,0.164,0.38,0
+11:13,Animação e alternativas,673,30,0.16,0.367,0
+11:14,Animação e alternativas,674,30,0.121,0.251,0
+11:15,Animação e alternativas,675,30,0.094,0.219,0
+11:16,Animação e alternativas,676,30,0.149,0.417,0
+11:17,Animação e alternativas,677,30,0.165,0.683,0
+11:18,Animação e alternativas,678,30,0.102,0.258,0
+11:19,Animação e alternativas,679,30,0.115,0.347,0
+11:20,Animação e alternativas,680,30,0.174,2.554,0
+11:21,Animação e alternativas,681,30,0.099,0.349,0
+11:22,Animação e alternativas,682,30,0.096,0.266,0
+11:23,Animação e alternativas,683,30,6.767,31.675,1
+11:24,Prévia e exportação de clipes,684,30,2.475,32.041,1
+11:25,Prévia e exportação de clipes,685,30,2.966,9.765,0
+11:26,Prévia e exportação de clipes,686,30,2.284,9.501,0
+11:27,Prévia e exportação de clipes,687,30,2.968,22.821,0
+11:28,Prévia e exportação de clipes,688,30,0.158,0.552,0
+11:29,Prévia e exportação de clipes,689,30,0.66,16.303,0
+11:30,Prévia e exportação de clipes,690,30,3.38,63.047,1
+11:31,Prévia e exportação de clipes,691,30,0.233,1.268,0
+11:32,Prévia e exportação de clipes,692,30,0.458,1.089,0
+11:33,Prévia e exportação de clipes,693,30,0.33,1.843,0
+11:34,Prévia e exportação de clipes,694,30,0.169,1.15,0
+11:35,Prévia e exportação de clipes,695,30,1.538,41.137,1
+11:36,Prévia e exportação de clipes,696,30,2.01,38.791,1
+11:37,Prévia e exportação de clipes,697,30,2.06,26.431,1
+11:38,Prévia e exportação de clipes,698,30,2.722,26.221,1
+11:39,Prévia e exportação de clipes,699,30,0.086,0.265,0
+11:40,Prévia e exportação de clipes,700,30,1.767,17.092,0
+11:41,Prévia e exportação de clipes,701,30,1.596,28.369,1
+11:42,Prévia e exportação de clipes,702,30,1.54,18.259,0
+11:43,Prévia e exportação de clipes,703,30,1.89,37.823,1
+11:44,Prévia e exportação de clipes,704,30,2.114,23.909,0
+11:45,Prévia e exportação de clipes,705,30,3.28,21.061,0
+11:46,Prévia e exportação de clipes,706,30,0.865,20.148,0
+11:47,Prévia e exportação de clipes,707,30,0.657,6.016,0
+11:48,Prévia e exportação de clipes,708,30,1.981,18.525,0
+11:49,Prévia e exportação de clipes,709,30,3.201,24.702,0
+11:50,Prévia e exportação de clipes,710,30,0.063,0.172,0
+11:51,Prévia e exportação de clipes,711,30,0.053,0.223,0
+11:52,Prévia e exportação de clipes,712,30,0.103,0.546,0
+11:53,Prévia e exportação de clipes,713,30,0.093,0.216,0
+11:54,Prévia e exportação de clipes,714,30,0.063,0.385,0
+11:55,Prévia e exportação de clipes,715,30,0.138,1.833,0
+11:56,Prévia e exportação de clipes,716,30,5.875,173.297,1
+11:57,Prévia e exportação de clipes,717,30,0.227,4.181,0
+11:58,Prévia e exportação de clipes,718,30,0.059,0.167,0
+11:59,Prévia e exportação de clipes,719,30,0.016,0.032,0
+12:00,Prévia e exportação de clipes,720,30,0.047,0.375,0
+12:01,Prévia e exportação de clipes,721,30,0.071,0.241,0
+12:02,Prévia e exportação de clipes,722,30,0.023,0.103,0
+12:03,Prévia e exportação de clipes,723,30,0.014,0.038,0
+12:04,Prévia e exportação de clipes,724,30,0.116,1.89,0
+12:05,Prévia e exportação de clipes,725,30,0.257,5.396,0
+12:06,Prévia e exportação de clipes,726,30,5.771,165.775,1
+12:07,Prévia e exportação de clipes,727,30,0.159,0.372,0
+12:08,Prévia e exportação de clipes,728,30,0.156,0.772,0
+12:09,Prévia e exportação de clipes,729,30,0.337,6.173,0
+12:10,Prévia e exportação de clipes,730,30,0.126,0.539,0
+12:11,Prévia e exportação de clipes,731,30,0.153,0.594,0
+12:12,Prévia e exportação de clipes,732,30,0.307,3.039,0
+12:13,Prévia e exportação de clipes,733,30,0.11,0.285,0
+12:14,Prévia e exportação de clipes,734,30,0.085,0.223,0
+12:15,Prévia e exportação de clipes,735,30,0.115,0.288,0
+12:16,Prévia e exportação de clipes,736,30,6.555,39.309,2
+12:17,Prévia e exportação de clipes,737,30,0.247,1.209,0
+12:18,Prévia e exportação de clipes,738,30,5.121,39.754,1
+12:19,Prévia e exportação de clipes,739,30,0.523,1.531,0
+12:20,Prévia e exportação de clipes,740,30,0.118,1.101,0
+12:21,Prévia e exportação de clipes,741,30,2.208,20.61,0
+12:22,Prévia e exportação de clipes,742,30,0.212,3.072,0
+12:23,Prévia e exportação de clipes,743,30,0.437,6.139,0
+12:24,Prévia e exportação de clipes,744,30,0.562,5.604,0
+12:25,Prévia e exportação de clipes,745,30,0.573,7.012,0
+12:26,Prévia e exportação de clipes,746,30,1.387,15.81,0
+12:27,Prévia e exportação de clipes,747,30,0.845,11.947,0
+12:28,Prévia e exportação de clipes,748,30,0.451,1.564,0
+12:29,Prévia e exportação de clipes,749,30,2.068,17.927,0
+12:30,Prévia e exportação de clipes,750,30,0.786,14.406,0
+12:31,Prévia e exportação de clipes,751,30,0.134,0.747,0
+12:32,Prévia e exportação de clipes,752,30,1.81,19.373,0
+12:33,Prévia e exportação de clipes,753,30,3.441,31.742,1
+12:34,Prévia e exportação de clipes,754,30,0.703,2.129,0
+12:35,Prévia e exportação de clipes,755,30,6.215,182.412,1
+12:36,Prévia e exportação de clipes,756,30,0.115,0.394,0
+12:37,Prévia e exportação de clipes,757,30,0.127,0.205,0
+12:38,Prévia e exportação de clipes,758,30,0.149,0.54,0
+12:39,Prévia e exportação de clipes,759,30,0.155,0.555,0
+12:40,Prévia e exportação de clipes,760,30,0.129,0.591,0
+12:41,Prévia e exportação de clipes,761,30,0.077,0.223,0
+12:42,Prévia e exportação de clipes,762,30,0.068,0.174,0
+12:43,Prévia e exportação de clipes,763,30,0.063,0.176,0
+12:44,Prévia e exportação de clipes,764,30,0.115,0.724,0
+12:45,Prévia e exportação de clipes,765,30,0.1,0.24,0
+12:46,Prévia e exportação de clipes,766,30,0.117,0.263,0
+12:47,Prévia e exportação de clipes,767,30,0.086,0.215,0
+12:48,Prévia e exportação de clipes,768,30,0.143,0.507,0
+12:49,Prévia e exportação de clipes,769,30,0.106,0.255,0
+12:50,Prévia e exportação de clipes,770,30,0.071,0.204,0
+12:51,Prévia e exportação de clipes,771,30,0.101,0.288,0
+12:52,Prévia e exportação de clipes,772,30,0.064,0.15,0
+12:53,Prévia e exportação de clipes,773,30,0.062,0.159,0
+12:54,Prévia e exportação de clipes,774,30,0.094,0.367,0
+12:55,Prévia e exportação de clipes,775,30,0.069,0.215,0
+12:56,Prévia e exportação de clipes,776,30,0.112,0.344,0
+12:57,Prévia e exportação de clipes,777,30,0.159,0.366,0
+12:58,Prévia e exportação de clipes,778,30,0.1,0.334,0
+12:59,Prévia e exportação de clipes,779,30,0.068,0.229,0
+13:00,Prévia e exportação de clipes,780,30,0.147,0.476,0
+13:01,Prévia e exportação de clipes,781,30,6.794,180.712,1
+13:02,Montagem no CapCut,782,30,0.934,16.883,0
+13:03,Montagem no CapCut,783,30,0.2,2.138,0
+13:04,Montagem no CapCut,784,30,0.697,5.118,0
+13:05,Montagem no CapCut,785,30,0.489,2.284,0
+13:06,Montagem no CapCut,786,30,1.325,16.951,0
+13:07,Montagem no CapCut,787,30,1.058,21.791,0
+13:08,Montagem no CapCut,788,30,0.18,2.175,0
+13:09,Montagem no CapCut,789,30,0.338,4.962,0
+13:10,Montagem no CapCut,790,30,0.248,1.513,0
+13:11,Montagem no CapCut,791,30,0.232,0.747,0
+13:12,Montagem no CapCut,792,30,0.134,0.791,0
+13:13,Montagem no CapCut,793,30,0.154,1.042,0
+13:14,Montagem no CapCut,794,30,0.242,6.218,0
+13:15,Montagem no CapCut,795,30,0.18,2.748,0
+13:16,Montagem no CapCut,796,30,0.073,0.482,0
+13:17,Montagem no CapCut,797,30,0.129,2.304,0
+13:18,Montagem no CapCut,798,30,0.267,1.615,0
+13:19,Montagem no CapCut,799,30,0.04,0.226,0
+13:20,Montagem no CapCut,800,30,0.12,2.344,0
+13:21,Montagem no CapCut,801,30,0.215,0.915,0
+13:22,Montagem no CapCut,802,30,0.224,1.199,0
+13:23,Montagem no CapCut,803,30,0.101,0.466,0
+13:24,Montagem no CapCut,804,30,0.244,4.925,0
+13:25,Montagem no CapCut,805,30,0.063,0.157,0
+13:26,Montagem no CapCut,806,30,0.136,0.471,0
+13:27,Montagem no CapCut,807,30,0.175,0.584,0
+13:28,Montagem no CapCut,808,30,0.445,4.883,0
+13:29,Montagem no CapCut,809,30,0.331,1.303,0
+13:30,Montagem no CapCut,810,30,0.211,0.815,0
+13:31,Montagem no CapCut,811,30,0.135,0.685,0
+13:32,Montagem no CapCut,812,30,0.174,0.988,0
+13:33,Montagem no CapCut,813,30,0.037,0.086,0
+13:34,Montagem no CapCut,814,30,0.107,1.928,0
+13:35,Montagem no CapCut,815,30,0.603,7.226,0
+13:36,Montagem no CapCut,816,30,0.518,6.714,0
+13:37,Montagem no CapCut,817,30,0.394,7.086,0
+13:38,Montagem no CapCut,818,30,0.344,4.758,0
+13:39,Montagem no CapCut,819,30,0.248,0.753,0
+13:40,Montagem no CapCut,820,30,0.267,1.197,0
+13:41,Montagem no CapCut,821,30,0.104,0.398,0
+13:42,Montagem no CapCut,822,30,0.379,4.922,0
+13:43,Montagem no CapCut,823,30,0.351,1.266,0
+13:44,Montagem no CapCut,824,30,0.194,0.584,0
+13:45,Montagem no CapCut,825,30,0.369,5.918,0
+13:46,Montagem no CapCut,826,30,0.099,0.364,0
+13:47,Montagem no CapCut,827,30,0.19,0.585,0
+13:48,Montagem no CapCut,828,30,0.299,0.668,0
+13:49,Montagem no CapCut,829,30,0.056,0.615,0
+13:50,Montagem no CapCut,830,30,0.399,5.104,0
+13:51,Montagem no CapCut,831,30,0.845,12.398,0
+13:52,Montagem no CapCut,832,30,0.688,10.688,0
+13:53,Montagem no CapCut,833,30,0.215,2.425,0
+13:54,Montagem no CapCut,834,30,0.045,0.202,0
+13:55,Montagem no CapCut,835,30,0.276,7.29,0
+13:56,Montagem no CapCut,836,30,0.971,6.103,0
+13:57,Montagem no CapCut,837,30,0.317,8.388,0
+13:58,Montagem no CapCut,838,30,0.253,0.85,0
+13:59,Montagem no CapCut,839,30,0.064,0.168,0
+14:00,Montagem no CapCut,840,30,0.06,0.455,0
+14:01,Montagem no CapCut,841,30,0.071,0.261,0
+14:02,Montagem no CapCut,842,30,0.489,7.098,0
+14:03,Montagem no CapCut,843,30,0.116,0.3,0
+14:04,Montagem no CapCut,844,30,0.321,1.216,0
+14:05,Montagem no CapCut,845,30,0.195,1.094,0
+14:06,Montagem no CapCut,846,30,0.41,5.03,0
+14:07,Montagem no CapCut,847,30,0.252,1.822,0
+14:08,Montagem no CapCut,848,30,0.49,6.466,0
+14:09,Montagem no CapCut,849,30,0.038,0.072,0
+14:10,Montagem no CapCut,850,30,0.176,2.481,0
+14:11,Montagem no CapCut,851,30,0.1,0.179,0
+14:12,Montagem no CapCut,852,30,0.103,0.545,0
+14:13,Montagem no CapCut,853,30,0.084,0.218,0
+14:14,Montagem no CapCut,854,30,0.101,0.374,0
+14:15,Montagem no CapCut,855,30,0.106,0.366,0
+14:16,Montagem no CapCut,856,30,0.139,0.468,0
+14:17,Montagem no CapCut,857,30,0.097,0.194,0
+14:18,Montagem no CapCut,858,30,0.392,3.276,0
+14:19,Montagem no CapCut,859,30,0.104,0.34,0
+14:20,Montagem no CapCut,860,30,0.272,1.049,0
+14:21,Montagem no CapCut,861,30,0.27,1.204,0
+14:22,Montagem no CapCut,862,30,0.229,2.943,0
+14:23,Montagem no CapCut,863,30,0.369,1.186,0
+14:24,Montagem no CapCut,864,30,0.166,0.638,0
+14:25,Montagem no CapCut,865,30,0.282,0.701,0
+14:26,Montagem no CapCut,866,30,0.328,5.85,0
+14:27,Montagem no CapCut,867,30,0.225,0.689,0
+14:28,Montagem no CapCut,868,30,0.518,4.551,0
+14:29,Montagem no CapCut,869,30,0.409,1.83,0
+14:30,Montagem no CapCut,870,30,0.032,0.071,0
+14:31,Montagem no CapCut,871,30,0.033,0.125,0
+14:32,Montagem no CapCut,872,30,0.409,5.336,0
+14:33,Montagem no CapCut,873,30,0.67,8.957,0
+14:34,Montagem no CapCut,874,30,0.528,5.838,0
+14:35,Montagem no CapCut,875,30,0.663,6.199,0
+14:36,Montagem no CapCut,876,30,0.258,0.638,0
+14:37,Montagem no CapCut,877,30,0.763,17.986,0
+14:38,Montagem no CapCut,878,30,0.052,0.569,0
+14:39,Montagem no CapCut,879,30,0.297,3.181,0
+14:40,Montagem no CapCut,880,30,0.228,2.414,0
+14:41,Montagem no CapCut,881,30,0.709,18.606,0
+14:42,Montagem no CapCut,882,30,0.581,1.855,0
+14:43,Montagem no CapCut,883,30,0.127,0.459,0
+14:44,Montagem no CapCut,884,30,0.773,19.421,0
+14:45,Montagem no CapCut,885,30,0.927,20.834,0
+14:46,Montagem no CapCut,886,30,0.122,0.434,0
+14:47,Montagem no CapCut,887,30,0.261,0.582,0
+14:48,Montagem no CapCut,888,30,0.135,0.522,0
+14:49,Montagem no CapCut,889,30,0.207,0.66,0
+14:50,Montagem no CapCut,890,30,0.12,0.264,0
+14:51,Montagem no CapCut,891,30,0.098,0.248,0
+14:52,Montagem no CapCut,892,30,0.226,0.901,0
+14:53,Montagem no CapCut,893,30,0.205,0.452,0
+14:54,Montagem no CapCut,894,30,0.156,0.523,0
+14:55,Montagem no CapCut,895,30,0.171,0.7,0
+14:56,Montagem no CapCut,896,30,0.18,2.749,0
+14:57,Montagem no CapCut,897,30,0.158,0.311,0
+14:58,Montagem no CapCut,898,30,0.348,1.212,0
+14:59,Montagem no CapCut,899,30,0.213,1.109,0
+15:00,Montagem no CapCut,900,30,0.294,3.008,0
+15:01,Montagem no CapCut,901,30,0.327,1.227,0
+15:02,Montagem no CapCut,902,30,0.103,0.299,0
+15:03,Montagem no CapCut,903,30,0.071,0.193,0
+15:04,Montagem no CapCut,904,30,0.06,0.45,0
+15:05,Montagem no CapCut,905,30,0.067,0.197,0
+15:06,Montagem no CapCut,906,30,0.128,0.319,0
+15:07,Montagem no CapCut,907,30,0.094,0.317,0
+15:08,Montagem no CapCut,908,30,0.088,0.425,0
+15:09,Montagem no CapCut,909,30,0.088,0.176,0
+15:10,Montagem no CapCut,910,30,0.144,0.354,0
+15:11,Montagem no CapCut,911,30,0.147,0.559,0
+15:12,Montagem no CapCut,912,30,0.267,0.79,0
+15:13,Montagem no CapCut,913,30,0.339,5.846,0
+15:14,Montagem no CapCut,914,30,0.258,0.839,0
+15:15,Montagem no CapCut,915,30,0.294,4.515,0
+15:16,Montagem no CapCut,916,30,0.564,2.594,0
+15:17,Montagem no CapCut,917,30,0.12,0.447,0
+15:18,Montagem no CapCut,918,30,0.481,4.639,0
+15:19,Montagem no CapCut,919,30,0.086,0.333,0
+15:20,Montagem no CapCut,920,30,0.252,0.616,0
+15:21,Montagem no CapCut,921,30,0.072,0.319,0
+15:22,Montagem no CapCut,922,30,0.063,0.19,0
+15:23,Montagem no CapCut,923,30,0.741,4.749,0
+15:24,Montagem no CapCut,924,30,0.175,0.848,0
+15:25,Montagem no CapCut,925,30,0.054,0.148,0
+15:26,Montagem no CapCut,926,30,0.073,0.497,0
+15:27,Montagem no CapCut,927,30,0.061,0.266,0
+15:28,Montagem no CapCut,928,30,0.474,5.584,0
+15:29,Montagem no CapCut,929,30,0.52,2.328,0
+15:30,Montagem no CapCut,930,30,0.409,5.946,0
+15:31,Montagem no CapCut,931,30,0.216,0.673,0
+15:32,Montagem no CapCut,932,30,0.192,0.872,0
+15:33,Montagem no CapCut,933,30,0.461,5.088,0
+15:34,Montagem no CapCut,934,30,0.367,1.996,0
+15:35,Montagem no CapCut,935,30,0.151,0.724,0
+15:36,Montagem no CapCut,936,30,0.12,0.536,0
+15:37,Montagem no CapCut,937,30,0.088,0.258,0
+15:38,Montagem no CapCut,938,30,0.282,0.761,0
+15:39,Montagem no CapCut,939,30,3.114,67.488,1
+15:40,Conclusão e retorno ao Notion,940,30,2.042,9.207,0
+15:41,Conclusão e retorno ao Notion,941,30,1.135,2.864,0
+15:42,Conclusão e retorno ao Notion,942,30,1.643,4.789,0
+15:43,Conclusão e retorno ao Notion,943,30,2.202,7.275,0
+15:44,Conclusão e retorno ao Notion,944,30,2.35,8.747,0
+15:45,Conclusão e retorno ao Notion,945,30,1.614,4.432,0
+15:46,Conclusão e retorno ao Notion,946,30,2.955,5.729,0
+15:47,Conclusão e retorno ao Notion,947,30,2.129,5.16,0
+15:48,Conclusão e retorno ao Notion,948,30,3.372,10.911,0
+15:49,Conclusão e retorno ao Notion,949,30,2.761,10.109,0
+15:50,Conclusão e retorno ao Notion,950,30,2.352,7.54,0
+15:51,Conclusão e retorno ao Notion,951,30,2.338,5.166,0
+15:52,Conclusão e retorno ao Notion,952,30,3.005,9.88,0
+15:53,Conclusão e retorno ao Notion,953,30,1.432,3.957,0
+15:54,Conclusão e retorno ao Notion,954,30,2.62,8.179,0
+15:55,Conclusão e retorno ao Notion,955,30,2.707,7.676,0
+15:56,Conclusão e retorno ao Notion,956,30,1.236,2.272,0
+15:57,Conclusão e retorno ao Notion,957,30,1.512,5.13,0
+15:58,Conclusão e retorno ao Notion,958,30,1.723,5.852,0
+15:59,Conclusão e retorno ao Notion,959,30,3.067,8.237,0
+16:00,Conclusão e retorno ao Notion,960,30,2.896,8.675,0
+16:01,Conclusão e retorno ao Notion,961,30,2.088,6.921,0
+16:02,Conclusão e retorno ao Notion,962,30,2.115,4.611,0
+16:03,Conclusão e retorno ao Notion,963,30,1.308,3.83,0
+16:04,Conclusão e retorno ao Notion,964,30,1.01,2.282,0
+16:05,Conclusão e retorno ao Notion,965,30,2.942,7.202,0
+16:06,Conclusão e retorno ao Notion,966,30,2.22,9.134,0
+16:07,Conclusão e retorno ao Notion,967,30,1.023,3.807,0
+16:08,Conclusão e retorno ao Notion,968,30,1.16,3.347,0
+16:09,Conclusão e retorno ao Notion,969,30,1.23,3.122,0
+16:10,Conclusão e retorno ao Notion,970,30,1.591,4.177,0
+16:11,Conclusão e retorno ao Notion,971,30,1.079,2.985,0
+16:12,Conclusão e retorno ao Notion,972,30,6.721,156.422,1
+16:13,Conclusão e retorno ao Notion,973,30,5.487,34.966,2
+16:14,Conclusão e retorno ao Notion,974,30,1.193,18.61,0
+16:15,Conclusão e retorno ao Notion,975,30,0.129,0.43,0
+16:16,Conclusão e retorno ao Notion,976,30,0.116,0.325,0
+16:17,Conclusão e retorno ao Notion,977,30,0.096,0.205,0
+16:18,Conclusão e retorno ao Notion,978,30,0.121,0.283,0
+16:19,Conclusão e retorno ao Notion,979,30,5.207,154.294,1
+16:20,Conclusão e retorno ao Notion,980,30,2.253,5.754,0
+16:21,Conclusão e retorno ao Notion,981,30,1.261,6.017,0
+16:22,Conclusão e retorno ao Notion,982,30,3.004,6.99,0
+16:23,Conclusão e retorno ao Notion,983,30,2.8,6.754,0
+16:24,Conclusão e retorno ao Notion,984,30,3.429,42.557,1
+16:25,Conclusão e retorno ao Notion,985,30,1.506,4.361,0
+16:26,Conclusão e retorno ao Notion,986,30,1.949,5.538,0
+16:27,Conclusão e retorno ao Notion,987,30,2.045,6.925,0
+16:28,Conclusão e retorno ao Notion,988,30,2.769,16.096,0
+16:29,Conclusão e retorno ao Notion,989,30,2.202,4.551,0
+16:30,Conclusão e retorno ao Notion,990,30,1.891,5.283,0
+16:31,Conclusão e retorno ao Notion,991,30,1.82,17.055,0
+16:32,Conclusão e retorno ao Notion,992,30,1.223,4.611,0
+16:33,Conclusão e retorno ao Notion,993,30,1.478,2.694,0
+16:34,Conclusão e retorno ao Notion,994,30,1.612,5.814,0
+16:35,Conclusão e retorno ao Notion,995,30,1.912,6.664,0
+16:36,Conclusão e retorno ao Notion,996,30,0.943,1.604,0
+16:37,Conclusão e retorno ao Notion,997,30,0.747,1.264,0
+16:38,Conclusão e retorno ao Notion,998,30,0.945,2.272,0
+16:39,Conclusão e retorno ao Notion,999,30,1.663,10.181,0
+16:40,Conclusão e retorno ao Notion,1000,30,3.255,7.772,0
+16:41,Conclusão e retorno ao Notion,1001,30,0.751,1.629,0
+16:42,Conclusão e retorno ao Notion,1002,30,0.964,2.712,0
+16:43,Conclusão e retorno ao Notion,1003,30,1.822,2.782,0
+16:44,Conclusão e retorno ao Notion,1004,17,0.888,4.596,0

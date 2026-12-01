@@ -1,0 +1,721 @@
+{
+  "versao": 1,
+  "episodio": "piloto-gpt-empuxo",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 83.789,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [
+    {
+      "arquivo": "musicas/correnteza-original.wav",
+      "trilha_id": "dbc7b1352d88ea2fa75f505d",
+      "titulo": "correnteza-original",
+      "inicio": 0.0,
+      "fim": 83.789,
+      "entrada": 0.0,
+      "volume_db": -24,
+      "ducking": true,
+      "fade_s": 1.5,
+      "fade_in_s": 1.5,
+      "fade_out_s": 1.5,
+      "credito": null
+    }
+  ],
+  "audio_trilha": {
+    "modo": "video",
+    "ducking_intensidade": 6,
+    "motivo": "biblioteca local, cobre a duração do vídeo"
+  },
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 0.78,
+      "paragrafo": 1,
+      "fonte": "pb_24255",
+      "entrada": 14.669,
+      "selecao": "clip",
+      "busca": "loaded container ship passing through harbor",
+      "confianca": 0.2881,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_23008",
+          "entrada": 6.141,
+          "score": 0.2819
+        },
+        {
+          "fonte": "pb_23008",
+          "entrada": 1.027,
+          "score": 0.2739
+        },
+        {
+          "fonte": "pb_23008",
+          "entrada": 11.254,
+          "score": 0.2724
+        }
+      ],
+      "saida": 15.449,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "dv001",
+      "tipo": "motion",
+      "habilidade": "contraste_flutuacao",
+      "inicio": 0.78,
+      "fim": 4.9,
+      "paragrafo": 1,
+      "props": {
+        "navio": "Navio",
+        "objeto": "Parafuso"
+      },
+      "midias": {},
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "transcricao",
+          "texto": "navio de aço consere flutuar enquanto um parafuso de aço afunda",
+          "inicio": 0.78,
+          "fim": 3.82
+        },
+        "ancora_s": 0.78
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.9,
+      "fim": 10.04,
+      "paragrafo": 1,
+      "fonte": "pb_23008",
+      "entrada": 5.114,
+      "selecao": "clip",
+      "busca": "loaded container ship passing through harbor",
+      "confianca": 0.2819,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_23008",
+          "entrada": 0.0,
+          "score": 0.2739
+        },
+        {
+          "fonte": "pb_23008",
+          "entrada": 10.227,
+          "score": 0.2724
+        },
+        {
+          "fonte": "pb_24255",
+          "entrada": 1.067,
+          "score": 0.2294
+        }
+      ],
+      "saida": 10.254,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 10.04,
+      "fim": 12.66,
+      "paragrafo": 1,
+      "fonte": "ia_18382e6924",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "loaded container ship passing through harbor",
+      "confianca": 0.2953,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 2.62,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 12.66,
+      "fim": 15.941,
+      "paragrafo": 1,
+      "fonte": "pb_23008",
+      "entrada": 0.916,
+      "selecao": "clip",
+      "busca": "loaded container ship passing through harbor",
+      "confianca": 0.2739,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_23008",
+          "entrada": 11.143,
+          "score": 0.2724
+        },
+        {
+          "fonte": "pb_24255",
+          "entrada": 1.996,
+          "score": 0.2294
+        },
+        {
+          "fonte": "pb_24255",
+          "entrada": 8.954,
+          "score": 0.2209
+        }
+      ],
+      "saida": 4.197,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 15.941,
+      "fim": 18.08,
+      "paragrafo": 2,
+      "fonte": "pb_23544",
+      "entrada": 11.61,
+      "selecao": "clip",
+      "busca": "container ship hull at waterline harbor",
+      "confianca": 0.2728,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_23544",
+          "entrada": 6.354,
+          "score": 0.2599
+        },
+        {
+          "fonte": "pb_23544",
+          "entrada": 1.099,
+          "score": 0.2569
+        },
+        {
+          "fonte": "pb_23544",
+          "entrada": 22.12,
+          "score": 0.2392
+        }
+      ],
+      "saida": 13.749,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "dv002",
+      "tipo": "motion",
+      "habilidade": "empuxo",
+      "inicio": 18.08,
+      "fim": 22.58,
+      "paragrafo": 2,
+      "props": {
+        "titulo": "cargueiro flutua",
+        "empuxo": "Empuxo",
+        "peso": "peso",
+        "contexto": "peso dele puxa para baixo e a água empurra para cima com a mesma força"
+      },
+      "midias": {},
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "transcricao",
+          "texto": "cargueiro flutua em equilíbrio, o peso dele puxa para baixo e a água empurra para cima com a mesma força",
+          "inicio": 16.42,
+          "fim": 21.72
+        },
+        "ancora_s": 18.08
+      },
+      "template": "DiagramaEmpuxo"
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 22.58,
+      "fim": 25.52,
+      "paragrafo": 2,
+      "fonte": "ia_qa_casco",
+      "entrada": 0.25,
+      "selecao": "manual",
+      "busca": "container ship hull at waterline harbor",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_23544",
+          "entrada": 0.128,
+          "score": 0.2569
+        },
+        {
+          "fonte": "pb_23544",
+          "entrada": 21.15,
+          "score": 0.2392
+        },
+        {
+          "fonte": "pb_3713",
+          "entrada": 0.019,
+          "score": 0.2364
+        }
+      ],
+      "saida": 3.19,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 25.52,
+      "fim": 27.98,
+      "paragrafo": 2,
+      "fonte": "ia_32807d358e",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "container ship hull at waterline harbor",
+      "confianca": 0.298,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 2.46,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 27.98,
+      "fim": 32.088,
+      "paragrafo": 2,
+      "fonte": "pb_23008",
+      "entrada": 0.4,
+      "selecao": "manual",
+      "busca": "container ship hull at waterline harbor",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_23544",
+          "entrada": 21.596,
+          "score": 0.2392
+        },
+        {
+          "fonte": "pb_3713",
+          "entrada": 0.465,
+          "score": 0.2364
+        },
+        {
+          "fonte": "pb_3713",
+          "entrada": 5.486,
+          "score": 0.2306
+        }
+      ],
+      "saida": 4.508,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 32.088,
+      "fim": 35.088,
+      "paragrafo": 3,
+      "fonte": "ia_e5e5f20560",
+      "entrada": 2.25,
+      "selecao": "clip",
+      "busca": "steel bolt close up underwater sinking",
+      "confianca": 0.2984,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 5.25,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 35.088,
+      "fim": 36.76,
+      "paragrafo": 3,
+      "fonte": "ia_qa_parafuso",
+      "entrada": 0.05,
+      "selecao": "manual",
+      "busca": "steel bolt close up underwater sinking",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_189018",
+          "entrada": 10.95,
+          "score": 0.144
+        },
+        {
+          "fonte": "pb_30470",
+          "entrada": 2.204,
+          "score": 0.1417
+        },
+        {
+          "fonte": "pb_189018",
+          "entrada": 6.236,
+          "score": 0.1372
+        }
+      ],
+      "saida": 1.722,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 36.76,
+      "fim": 41.94,
+      "paragrafo": 3,
+      "fonte": "ia_qa_parafuso",
+      "entrada": 1.4,
+      "selecao": "manual",
+      "busca": "steel bolt close up underwater sinking",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_30470",
+          "entrada": 0.45,
+          "score": 0.1417
+        },
+        {
+          "fonte": "pb_189018",
+          "entrada": 4.714,
+          "score": 0.1372
+        }
+      ],
+      "saida": 6.58,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 41.94,
+      "fim": 44.36,
+      "paragrafo": 3,
+      "fonte": "ia_qa_casco",
+      "entrada": 1,
+      "selecao": "manual",
+      "busca": "steel bolt close up underwater sinking",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [],
+      "saida": 3.42,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 44.36,
+      "fim": 49.732,
+      "paragrafo": 3,
+      "fonte": "pb_23008",
+      "entrada": 2,
+      "selecao": "manual",
+      "busca": "steel bolt close up underwater sinking",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_189018",
+          "entrada": 4.714,
+          "score": 0.1372
+        }
+      ],
+      "saida": 7.372,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 49.732,
+      "fim": 52.8,
+      "paragrafo": 4,
+      "fonte": "ia_0ee74635e0",
+      "entrada": 2.216,
+      "selecao": "clip",
+      "busca": "aluminum foil boat floating in bowl",
+      "confianca": 0.344,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 5.284,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 52.8,
+      "fim": 54.64,
+      "paragrafo": 4,
+      "fonte": "ia_qa_folha",
+      "entrada": 0.3,
+      "selecao": "manual",
+      "busca": "aluminum foil boat floating in bowl",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_44598",
+          "entrada": 1.52,
+          "score": 0.2429
+        },
+        {
+          "fonte": "pb_181376",
+          "entrada": 12.27,
+          "score": 0.2414
+        },
+        {
+          "fonte": "pb_181376",
+          "entrada": 6.994,
+          "score": 0.2324
+        }
+      ],
+      "saida": 2.14,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 54.64,
+      "fim": 59.9,
+      "paragrafo": 4,
+      "fonte": "ia_qa_barquinho",
+      "entrada": 0.7,
+      "selecao": "manual",
+      "busca": "aluminum foil boat floating in bowl",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_181376",
+          "entrada": 10.56,
+          "score": 0.2414
+        },
+        {
+          "fonte": "pb_181376",
+          "entrada": 5.284,
+          "score": 0.2324
+        },
+        {
+          "fonte": "pb_44598",
+          "entrada": 4.5,
+          "score": 0.2283
+        }
+      ],
+      "saida": 5.96,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 59.9,
+      "fim": 62.08,
+      "paragrafo": 4,
+      "fonte": "usr_foil_esquema",
+      "entrada": 0.25,
+      "selecao": "manual",
+      "busca": "aluminum foil boat floating in bowl",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [],
+      "saida": 2.43,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 62.08,
+      "fim": 66.14,
+      "paragrafo": 4,
+      "fonte": "ia_qa_barquinho",
+      "entrada": 1.4,
+      "selecao": "manual",
+      "busca": "aluminum foil boat floating in bowl",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [
+        {
+          "fonte": "pb_181376",
+          "entrada": 5.884,
+          "score": 0.2324
+        },
+        {
+          "fonte": "pb_44598",
+          "entrada": 5.29,
+          "score": 0.2283
+        }
+      ],
+      "saida": 5.46,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 66.14,
+      "fim": 68.131,
+      "paragrafo": 4,
+      "fonte": "ia_0ee74635e0",
+      "entrada": 5.509,
+      "selecao": "clip",
+      "busca": "aluminum foil boat floating in bowl",
+      "confianca": 0.344,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 7.5,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 68.131,
+      "fim": 71.131,
+      "paragrafo": 5,
+      "fonte": "pb_23759",
+      "entrada": 14.6,
+      "selecao": "clip",
+      "busca": "dock crane loading containers onto ship",
+      "confianca": 0.2875,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_23759",
+          "entrada": 8.217,
+          "score": 0.2762
+        },
+        {
+          "fonte": "pb_23759",
+          "entrada": 1.733,
+          "score": 0.2482
+        },
+        {
+          "fonte": "pb_21113",
+          "entrada": 1.0,
+          "score": 0.181
+        }
+      ],
+      "saida": 17.6,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 71.131,
+      "fim": 72.82,
+      "paragrafo": 5,
+      "fonte": "pb_23759",
+      "entrada": 8.873,
+      "selecao": "clip",
+      "busca": "dock crane loading containers onto ship",
+      "confianca": 0.2762,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "pb_23759",
+          "entrada": 2.389,
+          "score": 0.2482
+        },
+        {
+          "fonte": "pb_21113",
+          "entrada": 1.656,
+          "score": 0.181
+        }
+      ],
+      "saida": 10.562,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 72.82,
+      "fim": 77.98,
+      "paragrafo": 5,
+      "fonte": "pb_24255",
+      "entrada": 3.25,
+      "selecao": "manual",
+      "busca": "dock crane loading containers onto ship",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [],
+      "saida": 8.41,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 77.98,
+      "fim": 80.7,
+      "paragrafo": 5,
+      "fonte": "ia_2b9b939ac2",
+      "entrada": 2.39,
+      "selecao": "clip",
+      "busca": "dock crane loading containers onto ship",
+      "confianca": 0.2813,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 5.11,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 80.7,
+      "fim": 83.789,
+      "paragrafo": 5,
+      "fonte": "pb_23008",
+      "entrada": 4,
+      "selecao": "manual",
+      "busca": "dock crane loading containers onto ship",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "editado na timeline",
+      "candidatos": [],
+      "saida": 7.089,
+      "movimento": "deriva_esq"
+    }
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio).",
+  "direcao_visual": {
+    "versao": 1,
+    "estilo": "explicador-visual",
+    "motor": "algoritmo"
+  },
+  "mistura": {
+    "alvo_imagens_pct": 30,
+    "origem_imagens": "ia",
+    "imagens_pct": 52.2,
+    "imagens_s": 39.23,
+    "clipes_s": 75.17
+  },
+  "para_revisar": []
+}

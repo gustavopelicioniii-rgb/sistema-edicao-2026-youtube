@@ -21,6 +21,8 @@ episodios/*/fontes/pb_*
 imagens_ia_cache/
 painel_entradas/
 studio_dados/
+bibliotecas/*/material/
+episodios/*/material/
 painel/canal-*
 
 # Estado privado e arquivos gerados localmente
@@ -33,3 +35,14 @@ episodios/*/narracao.wav
 episodios/*/fontes/*.mp4
 episodios/*/fontes/imagens/
 episodios/*/musicas/
+# mídia dos episódios fica só no disco (o git guarda roteiro, timeline e configuração)
+episodios/*/fontes/**/*.jpg
+episodios/*/fontes/**/*.jpeg
+episodios/*/fontes/**/*.png
+episodios/*/fontes/**/*.webp
+episodios/*/fontes/**/*.mp4
+episodios/*/fontes/**/*.mov
+episodios/*/material/
+episodios/*/musicas/
+episodios/*/*.wav
+episodios/*/*.mp3

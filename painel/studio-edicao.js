@@ -1,7 +1,8 @@
 "use strict";
 
 (() => {
-  const campos = ["inicio", "fim", "fonte", "entrada", "movimento", "revisar"];
+  const campos = ["inicio", "fim", "fonte", "entrada", "movimento", "revisar", "diagrama", "substituir_motion"];
+  const empuxoPadrao = {titulo: "Por que o navio flutua?", empuxo: "Empuxo", peso: "Peso"};
   const movimentos = [
     ["nenhum", "Sem movimento"], ["zoom_in", "Aproximar"], ["zoom_out", "Afastar"],
     ["punch", "Zoom fixo"], ["deriva_esq", "Deriva à esquerda"], ["deriva_dir", "Deriva à direita"],
@@ -22,6 +23,94 @@
       (preciso ? "." + String(ms % 1000).padStart(3, "0") : "");
   };
 
+  const normalizar = (valor) => String(valor ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").trim().toLowerCase();
+  const propria = new Set(["proprio", "propria", "acervo proprio", "imagem propria", "material proprio"]);
+  const semLicenca = new Set(["", "-", "—", "desconhecida", "nao informada", "informe com --licenca"]);
+  const mesmoTrecho = (a, b) => a.fonte === b.fonte && Math.abs((a.entrada ?? 0) - (b.entrada ?? 0)) <= .0011;
+
+  function notaClip(item) {
+    const nota = item.selecao === "clip" ? item.confianca : item.selecao === "manual" ?
+      item.candidatos?.find(c => mesmoTrecho(c, item))?.score : null;
+    return Number.isFinite(nota) ? nota : null;
+  }
+
+  function revisarTrechos(takes, fontes, fps, duracao, politica = {}) {
+    const janela = 30;
+    const tolerancia = 1 / fps;
+    const recentes = new Map();
+    const lista = [];
+    let coberto = 0;
+    takes.forEach((take, indice) => {
+      const avisos = [];
+      if (take.inicio > coberto + tolerancia) {
+        lista.push({indice, inicio: coberto, fim: take.inicio, avisos: ["Sem imagem. Confira o corte entre as cenas."]});
+      }
+      coberto = Math.max(coberto, take.fim);
+      const nota = notaClip(take);
+      const abaixo = nota !== null && (take.selecao === "clip" && /^score CLIP .* abaixo do limiar/.test(take.motivo) ||
+        Number.isFinite(politica.clip_limiar) && nota < politica.clip_limiar);
+      if (take.revisar && !take.aprovada && (take.revisao_ia || !abaixo)) {
+        avisos.push(take.revisao_ia || take.motivo || "Cena marcada para revisão. Confira a imagem com a fala.");
+      }
+      if (abaixo) avisos.push("Baixa relação entre imagem e fala (CLIP " + nota.toFixed(2) + "). Confira as sugestões ou troque a mídia.");
+      const midias = take.tipo === "clipe" ? [["", take]] : Object.entries(take.midias || {});
+      const janelas = [];
+      for (const [papel, media] of midias) {
+        const sufixo = papel ? " (" + papel + ")" : "";
+        if (!media || !Object.hasOwn(fontes, media.fonte)) {
+          avisos.push("Fonte indisponível" + sufixo + ". Restaure o arquivo ou troque a mídia.");
+          continue;
+        }
+        const src = fontes[media.fonte];
+        const origem = normalizar(src.origem_declarada ?? src.origem);
+        const licenca = normalizar(src.licenca);
+        if (politica.uso_comercial === true && src.uso_comercial === false) {
+          avisos.push("A licença restringe uso comercial" + sufixo + ". Confira a permissão ou substitua a mídia.");
+        } else if (semLicenca.has(licenca) && !propria.has(origem) && !["usuario", "ia"].includes(src.imagem)) {
+          const origemIncerta = ["", "local", "acervo", "desconhecida"].includes(origem);
+          avisos.push((origemIncerta ? "Origem e licença não registradas" : "Licença da fonte não registrada") +
+            sufixo + ". Identifique a procedência ou substitua a mídia.");
+        }
+        const entrada = media.entrada || 0;
+        const fim = entrada + (take.fim - take.inicio) * (media.velocidade || 1);
+        const anteriores = (recentes.get(media.fonte) || []).filter(a => take.inicio - a.tempo < janela);
+        if (anteriores.some(a => Math.min(a.fim, fim) - Math.max(a.entrada, entrada) >= .5)) {
+          avisos.push("Repete um trecho da mesma fonte em menos de 30 s" + sufixo + ". Experimente outra entrada ou mídia.");
+        }
+        janelas.push([media.fonte, {entrada, fim, tempo: take.inicio}]);
+      }
+      for (const [id, trecho] of janelas) {
+        const anteriores = (recentes.get(id) || []).filter(a => take.inicio - a.tempo < janela);
+        recentes.set(id, [...anteriores, trecho]);
+      }
+      if (avisos.length) lista.push({indice, inicio: take.inicio, fim: take.fim, avisos: [...new Set(avisos)]});
+    });
+    if (takes.length && duracao > coberto + tolerancia) {
+      lista.push({indice: takes.length - 1, inicio: coberto, fim: duracao, avisos: ["Sem imagem no fim. Confira o último corte."]});
+    }
+    return lista;
+  }
+
+  function preservarCena(historico, atual, takes, indice, sincronizado) {
+    const proximo = { ...historico };
+    const trocarCampos = (item, campo) => {
+      if (!item) return;
+      const trecho = { ...proximo[item.id] };
+      if (Object.hasOwn(atual[item.id] || {}, campo)) trecho[campo] = atual[item.id][campo];
+      else delete trecho[campo];
+      if (Object.keys(trecho).length) proximo[item.id] = trecho;
+      else delete proximo[item.id];
+    };
+    const id = takes[indice].id;
+    if (atual[id]) proximo[id] = atual[id];
+    else delete proximo[id];
+    trocarCampos(takes[indice - 1], "fim");
+    const seguinte = takes[indice + 1];
+    trocarCampos(seguinte, "inicio");
+    if (sincronizado && seguinte?.tipo === "clipe") trocarCampos(seguinte, "entrada");
+    return proximo;
+  }
+
   async function request(rota, dados) {
     const opcoes = dados === undefined ? {} : {
       method: "POST", headers: {
@@ -35,7 +124,7 @@
     return corpo;
   }
 
-  async function edicao(alvo, param) {
+  async function edicao(alvo, param, { embutido = false } = {}) {
     const pai = typeof alvo === "string" ? document.querySelector(alvo) : alvo;
     if (!pai) return;
     const raiz = document.createElement("section");
@@ -59,10 +148,10 @@
       return;
     }
     if (!raiz.isConnected) return;
-    montar(raiz, dados, rota);
+    montar(raiz, dados, rota, embutido);
   }
 
-  function montar(raiz, dados, rota) {
+  function montar(raiz, dados, rota, embutido) {
     const tl = dados.timeline;
     const total = tl.duracao;
     const sincronizado = Boolean(tl.sincronizado);
@@ -77,10 +166,16 @@
     let versao = dados.rascunho?.versao ?? null;
     let base = dados.base;
     let alteracoes = {};
+    let revisoes = dados.rascunho?.conflito ? {} : dados.rascunho?.revisoes || {};
+    let alertas = [];
     let salvas = JSON.stringify(dados.rascunho?.alteracoes || {});
-    let pendenteEscolha = Boolean(dados.rascunho);
+    let pendenteEscolha = Boolean(dados.rascunho?.conflito || Object.keys(dados.rascunho?.alteracoes || {}).length);
     let gravando = false;
     let aplicando = false;
+    let revisando = false;
+    let previa = dados.previa;
+    let preparandoPrevia = false;
+    let timerPrevia = 0;
     let saindo = false;
     let timer = 0;
     let fila = Promise.resolve();
@@ -92,21 +187,37 @@
     const img = (u, classe = "") => seguro(u) ?
       '<img class="' + classe + '" src="' + esc(u) + '" loading="lazy" decoding="async" alt="">' : "";
 
-    raiz.innerHTML = '<header class="ed-topo"><div><a class="ed-voltar" href="#/video/' + esc(rota) + '">' +
-      '‹ Voltar ao vídeo</a><h1>Editor de timeline</h1><p class="ed-subtitulo">' + esc(dados.titulo) + '</p></div>' +
+    const voltar = embutido ? "" : '<a class="ed-voltar" href="#/video/' + esc(rota) + '">‹ Voltar ao vídeo</a>';
+    raiz.innerHTML = '<header class="ed-topo"><div>' + voltar +
+      '<h1>Editor de timeline</h1><p class="ed-subtitulo">' + esc(dados.titulo) + '</p></div>' +
       '<div class="ed-comandos"><button class="os-button" data-ev="undo" title="Ctrl+Z">Desfazer</button>' +
       '<button class="os-button" data-ev="redo" title="Ctrl+Shift+Z">Refazer</button>' +
+
       '<button class="os-button primary" data-ev="apply">Aplicar e renderizar</button></div></header>' +
-      '<div class="ed-rascunho" hidden></div><p class="ed-status" role="status" aria-live="polite"></p>' +
+      '<div class="ed-rascunho" hidden></div><div class="ed-feedback"><p class="ed-status" role="status"></p>' +
+      '<a class="ed-voltar" data-abertura href="#/video/' + esc(rota) + '" hidden>Revisar abertura na página do vídeo</a></div>' +
+      '<section class="ed-painel ed-previa" aria-label="Prévia por intervalo"><div class="ed-previa-config">' +
+      '<h2>Prévia do trecho</h2><label>Início (s) <input data-previa-inicio type="number" min="0" step="0.001" value="0"></label>' +
+      '<label>Fim (s) <input data-previa-fim type="number" min="0" step="0.001" value="' + round(Math.min(total,30)) + '"></label>' +
+      '<button type="button" class="os-button" data-ev="intervalo-cena">Usar cena atual</button>' +
+      '<button type="button" class="os-button" data-ev="previa">Gerar prévia</button>' +
+      '<button type="button" class="os-button" data-ev="comparar" title="Gera versões da timeline salva e do rascunho">Gerar comparação A/B</button></div>' +
+      '<p class="ed-nota">Até 120 s. A e B usam o mesmo intervalo.</p></section>' +
+      '<details class="ed-painel ed-storyboard" open><summary>Storyboard <small>' + takes.length + ' cenas</small></summary>' +
+      '<ol data-storyboard aria-label="Cenas do vídeo"></ol></details>' +
       '<div class="ed-workbench"><section class="ed-painel ed-monitor" aria-label="Monitor">' +
       '<header class="ed-barra"><h2>Monitor</h2><div class="ed-segmentado">' +
       '<button class="os-button" data-ev="render">Render atual</button>' +
+      '<button class="os-button" data-ev="ver-original" hidden>A · Salva</button>' +
+      '<button class="os-button" data-ev="ver-previa" hidden>Prévia do trecho</button>' +
       '<button class="os-button" data-ev="source">Fonte do take</button></div></header>' +
       '<div class="ed-view"><video playsinline preload="metadata" aria-label="Prévia do episódio"></video>' +
       '<p class="ed-fallback" hidden></p></div><div class="ed-transporte">' +
       '<button class="os-button" data-ev="play" title="Espaço">Reproduzir</button>' +
       '<output class="ed-time">00:00.000</output><span class="ed-monitor-label"></span></div></section>' +
       '<aside class="ed-painel ed-inspector" aria-label="Inspetor do take"></aside></div>' +
+      '<details class="ed-painel ed-revisoes" open><summary>Trechos para revisar <span data-revisao-total></span></summary>' +
+      '<ol data-revisoes></ol><p data-sem-revisoes hidden>Nenhum trecho sinalizado.</p></details>' +
       '<section class="ed-painel ed-timeline" aria-label="Linha do tempo"><header class="ed-barra">' +
       '<div><h2>Linha do tempo</h2><span class="ed-nota">' + takes.length + ' takes · ' + tempo(total) + '</span></div>' +
       '<div class="ed-zoom"><label>Zoom <input type="range" min="8" max="180" value="' + zoom + '" data-zoom></label>' +
@@ -135,15 +246,29 @@
     const status = $(raiz, ".ed-status");
     const controle = (id) => $(raiz, '[data-ev="' + id + '"]');
     const temMudancas = () => Object.keys(alteracoes).length > 0;
+    const ocupado = () => pendenteEscolha || aplicando || revisando;
+    const bordaEditavel = (i) => takes[i + 1] && !takes[i].aprovada && !takes[i + 1].aprovada;
+    const noTrecho = () => modo === "previa" || modo === "original";
+    const previaAntiga = () => previa && (previa.base !== base || previa.versao_rascunho !== versao ||
+      JSON.stringify(alteracoes) !== salvas);
     const mensagem = (texto, erro = false) => {
       status.textContent = texto;
       status.classList.toggle("ed-erro", erro);
     };
 
     function controles() {
-      controle("undo").disabled = pendenteEscolha || aplicando || !desfazer.length;
-      controle("redo").disabled = pendenteEscolha || aplicando || !refazer.length;
-      controle("apply").disabled = pendenteEscolha || aplicando || !temMudancas();
+      controle("undo").disabled = ocupado() || !desfazer.length;
+      controle("redo").disabled = ocupado() || !refazer.length;
+      controle("apply").disabled = ocupado() || preparandoPrevia || (!temMudancas() && !Object.keys(revisoes).length);
+      controle("apply").textContent = !temMudancas() && Object.keys(revisoes).length ? "Salvar aprovações" : "Aplicar e renderizar";
+      controle("previa").disabled = ocupado() || preparandoPrevia;
+      controle("comparar").disabled = controle("previa").disabled || !temMudancas();
+      if (controle("revisar-cena")) controle("revisar-cena").disabled = ocupado() || preparandoPrevia;
+      controle("ver-original").hidden = !seguro(previa?.url_original);
+      controle("ver-original").setAttribute("aria-pressed", modo === "original");
+      controle("ver-previa").textContent = previa?.url_original ? "B · Rascunho" : "Prévia do trecho";
+      controle("ver-previa").hidden = !previa;
+      controle("ver-previa").setAttribute("aria-pressed", modo === "previa");
       controle("render").disabled = !dados.renders.length;
       controle("render").setAttribute("aria-pressed", modo === "render");
       controle("source").setAttribute("aria-pressed", modo === "fonte");
@@ -152,7 +277,56 @@
     }
 
     function reconstruir() {
-      takes = originais.map((item) => ({ ...item, ...alteracoes[item.id] }));
+      takes = originais.map((item) => {
+        const mudancas = alteracoes[item.id];
+        const cena = { ...item, ...mudancas,
+          aprovada: pendenteEscolha ? item.aprovada === true : revisoes[item.id] ?? item.aprovada === true };
+        if (mudancas?.substituir_motion) {
+          cena.tipo = "clipe";
+          for (const campo of ["template", "midias", "props", "habilidade", "direcao_visual", "origem"]) delete cena[campo];
+        }
+        if (mudancas?.diagrama) Object.assign(cena, {habilidade:"empuxo", template:"DiagramaEmpuxo",
+          props:mudancas.diagrama, midias:{}, revisar:false, revisao_ia:null, motivo:"Diagrama de empuxo escolhido na timeline"});
+        if (cena.tipo === "clipe" && ["fonte", "entrada", "inicio", "fim"].some(campo => cena[campo] !== item[campo])) {
+          cena.selecao = "manual";
+          cena.motivo = "editado na timeline";
+          if (cena.fonte !== item.fonte || cena.entrada !== item.entrada) cena.revisao_ia = null;
+        }
+        return cena;
+      });
+      desenharRevisoes();
+      desenharStoryboard();
+    }
+
+    function desenharRevisoes() {
+      alertas = revisarTrechos(takes, dados.fontes, fps, total, dados.politica_revisao);
+      $(raiz,"[data-revisao-total]").textContent = alertas.length;
+      $(raiz,"[data-sem-revisoes]").hidden = alertas.length > 0;
+      $(raiz,"[data-revisoes]").innerHTML = alertas.map(({inicio, fim, avisos}, i) =>
+        '<li><button type="button" class="ed-ir-trecho" data-revisao="' + i + '"><b>' +
+        tempo(inicio, true) + ' – ' + tempo(fim, true) + '</b><span>' + esc(avisos.join(" · ")) + '</span></button></li>').join("");
+    }
+
+    function falaDaCena(item) {
+      return dados.palavras.filter(p => p.inicio < item.fim && p.fim > item.inicio).map(p => p.p).join(" ") ||
+        dados.paragrafos.find(p => p.i === item.paragrafo)?.texto || "";
+    }
+
+    function desenharStoryboard() {
+      $(raiz,"[data-storyboard]").innerHTML = takes.map((item, i) => {
+        const midia = fonte(item.fonte);
+        const nome = item.habilidade === "empuxo" ? "Diagrama de empuxo" :
+          midia.nome || item.props?.principal || item.template || item.fonte || "Sem fonte";
+        const quadro = item.tipo === "clipe" && (item.fonte === originais[i].fonte
+          ? dados.miniaturas[item.id]?.take || midia.miniatura : midia.miniatura);
+        return '<li><button type="button" class="ed-cena" data-cena="' + i + '"' +
+          (i === selecionado ? ' aria-current="true"' : "") + '>' +
+          '<span class="ed-cena-quadro">' + (img(quadro) || '<span> ' +
+          (item.tipo === "motion" ? "Gráfico" : "Take") + '</span>') + '</span>' +
+          '<span class="ed-cena-texto"><small>' + tempo(item.inicio, true) + ' — ' + tempo(item.fim, true) +
+          '</small><strong>' + esc(nome) + '</strong><span>' + esc(falaDaCena(item)) + '</span>' +
+          (item.aprovada ? '<small class="ed-revisao-aprovada">Aprovada · travada</small>' : '') + '</span></button></li>';
+      }).join("");
     }
 
     function corpo() {
@@ -184,13 +358,20 @@
     }
 
     function atualizar(mudancas) {
-      if (pendenteEscolha || aplicando) return;
+      if (ocupado()) return;
+      if (mudancas.some(([indice]) => takes[indice].aprovada)) {
+        mensagem("Destrave a cena antes de editá-la.", true);
+        return;
+      }
       const novo = { ...alteracoes };
       for (const [indice, parcial] of mudancas) {
         const item = originais[indice];
         const valores = { ...novo[item.id], ...parcial };
+        if (parcial.substituir_motion) delete valores.diagrama;
         for (const campo of campos) {
-          if ((campo === "revisar" ? Boolean(item[campo]) : item[campo]) === valores[campo]) delete valores[campo];
+          if (campo === "diagrama") {
+            if (item.habilidade === "empuxo" && JSON.stringify(item.props) === JSON.stringify(valores[campo])) delete valores[campo];
+          } else if ((campo === "revisar" ? Boolean(item[campo]) : item[campo]) === valores[campo]) delete valores[campo];
         }
         if (Object.keys(valores).length) novo[item.id] = valores;
         else delete novo[item.id];
@@ -204,10 +385,16 @@
     }
 
     function historico(de, para) {
-      if (pendenteEscolha || aplicando || !de.length) return;
-      para.push(alteracoes);
-      alteracoes = de.pop();
-      posEdicao();
+      if (ocupado()) return;
+      while (de.length) {
+        const candidato = de.pop();
+        if (JSON.stringify(candidato) === JSON.stringify(alteracoes)) continue;
+        para.push(alteracoes);
+        alteracoes = candidato;
+        posEdicao();
+        return;
+      }
+      controles();
     }
 
     function posEdicao() {
@@ -215,6 +402,7 @@
       atualizarSelecao();
       posicao = clamp(posicao, takes[selecionado].inicio, takes[selecionado].fim);
       if (modo === "fonte") ajustarMonitor(posicao, video.paused === false);
+      if (noTrecho()) rotularPrevia();
       desenho();
       agendar();
     }
@@ -243,10 +431,19 @@
       tocarAoAbrir = false;
     }
 
+    function rotularPrevia() {
+      const nome = modo === "original" ? "A · Salva" : previa.url_original ? "B · Rascunho" : "Prévia";
+      const sufixo = previaAntiga() ? " · versão anterior" : "";
+      $(raiz, ".ed-monitor-label").textContent = nome + " · " + tempo(previa.inicio_s, true) +
+        " – " + tempo(previa.fim_s, true) + sufixo;
+    }
+
     function ajustarMonitor(pos, reproduzir = false) {
       const item = takes[selecionado];
       const ehFonte = modo === "fonte";
-      const arquivo = ehFonte ? fonte(item.fonte) : dados.renders[0];
+      const arquivo = ehFonte ? fonte(item.fonte) : noTrecho()
+        ? {url:modo === "original" ? previa.url_original : previa.url} : dados.renders[0];
+      if (noTrecho()) pos = clamp(pos, previa.inicio_s, previa.fim_s);
       const url = seguro(arquivo?.url);
       const disponivel = Boolean(url);
       const poster = seguro((ehFonte ? arquivo?.miniatura : null) || dados.miniaturas[item.id]?.take);
@@ -256,7 +453,8 @@
       fallback.hidden = disponivel;
       fallback.textContent = ehFonte ? (item.tipo === "motion" ? "Veja esta peça de motion no render atual." :
         "Fonte de prévia indisponível.") : "O episódio ainda não tem um render.";
-      $(raiz, ".ed-monitor-label").textContent = arquivo?.nome || "";
+      if (noTrecho()) rotularPrevia();
+      else $(raiz, ".ed-monitor-label").textContent = arquivo?.nome || "";
       playhead(pos);
       if (!disponivel) {
         video.pause();
@@ -265,7 +463,8 @@
       }
       inicioMidia = ehFonte ? entrada(item) : 0;
       fimMidia = ehFonte ? saida(item) : null;
-      buscaMidia = ehFonte ? inicioMidia + (pos - item.inicio) * velocidade(item) : pos;
+      buscaMidia = ehFonte ? inicioMidia + (pos - item.inicio) * velocidade(item)
+        : noTrecho() ? pos - previa.inicio_s : pos;
       tocarAoAbrir = reproduzir;
       video.playbackRate = ehFonte ? clamp(velocidade(item), 0.0625, 16) : 1;
       video.muted = ehFonte;
@@ -292,7 +491,7 @@
         } else {
           playhead(clamp(item.inicio + (local - inicioMidia) / velocidade(item), item.inicio, item.fim));
         }
-      } else playhead(video.currentTime);
+      } else playhead(video.currentTime + (noTrecho() ? previa.inicio_s : 0));
     }
 
     function vigiarVideo() {
@@ -352,11 +551,16 @@
       const item = takes[selecionado];
       const src = fonte(item.fonte);
       const ehClipe = item.tipo === "clipe";
-      const editaFonte = ehClipe && !sincronizado && !pendenteEscolha && !aplicando;
-      const editaTempo = selecionado < takes.length - 1 && !pendenteEscolha && !aplicando;
-      const par = dados.paragrafos.find((p) => p.i === item.paragrafo);
-      const trecho = dados.palavras.filter((p) => p.inicio < item.fim && p.fim > item.inicio)
-        .map((p) => p.p).join(" ");
+      const habilitado = !ocupado() && !item.aprovada;
+      const editaFonte = ehClipe && !sincronizado && habilitado;
+      const trocavel = ehClipe || !!item.direcao_visual;
+      const editaTempo = bordaEditavel(selecionado) && habilitado;
+      const trecho = falaDaCena(item);
+      const permiteEmpuxo = ["CartaoTitulo","CartaoData","DiagramaEmpuxo"].includes(item.template) || item.habilidade === "empuxo";
+      const diagrama = item.habilidade === "empuxo" ? item.props : null;
+      const camposEmpuxo = diagrama ? '<div class="ed-fields">' + [["titulo","Título",48],["empuxo","Força para cima",18],["peso","Força para baixo",18]]
+        .map(([campo,rotulo,limite]) => '<label>' + rotulo + '<input data-diagrama="' + campo + '" maxlength="' +
+          limite + '" value="' + esc(diagrama[campo]) + '"' + (habilitado ? "" : " disabled") + '></label>').join("") + '</div>' : "";
       const opcoes = (item.candidatos || []).map((c, i) => ({ ...c, indice: i }))
         .filter((c) => fonte(c.fonte).url);
       const sugestoes = opcoes.slice(0, 12).map((c) => {
@@ -369,24 +573,30 @@
       }).join("");
       const notas = [
         ["Busca", src.busca || item.busca],
-        ["Nota CLIP", item.confianca == null || item.fonte !== originais[selecionado].fonte ||
-          item.entrada !== originais[selecionado].entrada ?
-          opcoes.find((c) => c.fonte === item.fonte && c.entrada === item.entrada)?.score?.toFixed(2) :
-          Number(item.confianca).toFixed(2)],
+        ["Motivo da montagem", item.revisao_ia || item.motivo || "—"],
+        ["Base do gráfico", item.direcao_visual?.evidencia?.texto ||
+          item.direcao_visual?.evidencia?.trechos?.map(t => t.texto).join(" → ")],
+        ["Ponto na fala", Number.isFinite(item.direcao_visual?.ancora_s) ? tempo(item.direcao_visual.ancora_s, true) : ""],
+        ["Nota CLIP", notaClip(item)?.toFixed(2)],
         ["Origem", src.origem],
         ["Licença", src.licenca],
       ].filter(([, valor]) => valor != null && valor !== "");
-      inspetor.innerHTML = '<div class="ed-barra"><h2>Take ' + (selecionado + 1) +
+      const avisos = alertas.find(a => a.indice === selecionado && a.inicio === item.inicio && a.fim === item.fim)?.avisos;
+      inspetor.innerHTML = '<div class="ed-barra"><h2 tabindex="-1">Cena ' + (selecionado + 1) +
         '</h2><span class="ed-nota">' + tempo(item.inicio, true) + ' – ' + tempo(item.fim, true) + '</span></div>' +
         '<div class="ed-inside"><div class="ed-inspector-lead"><strong>' + esc(src.nome || item.template ||
-          item.fonte || "Fonte indisponível") + '</strong>' + (item.revisar ? '<span class="ed-badge amber">Revisar</span>' : "") +
+          item.fonte || "Fonte indisponível") + '</strong>' + (item.aprovada ? '<span class="ed-badge ed-revisao-aprovada">Aprovada · travada</span>' :
+            avisos ? '<span class="ed-badge amber">Revisar</span>' : "") +
         '</div>' + (item.paragrafo ? '<p class="ed-nota">Parágrafo ' + esc(item.paragrafo) + '</p>' : "") +
-        (trecho || par?.texto ? '<p class="ed-fala">' + esc(trecho || par.texto) + '</p>' : "") +
+        (trecho ? '<p class="ed-fala">' + esc(trecho) + '</p>' : "") +
+        '<div class="ed-comandos ed-inspector-acoes"><button type="button" class="os-button" data-ev="revisar-cena">' +
+        (item.aprovada ? 'Destravar cena' : 'Aprovar e travar') + '</button></div>' +
+        (avisos ? '<ul class="ed-avisos-cena">' + avisos.map(aviso => '<li>' + esc(aviso) + '</li>').join('') + '</ul>' : '') +
         (notas.length ? '<dl class="ed-meta">' + notas.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>')
           .join("") + '</dl>' : "") +
         '<div class="ed-fields">' + (ehClipe ? '<label>Entrada <input data-campo="entrada" type="number" min="0" step="0.001" value="' +
           esc(entrada(item)) + '"' + (editaFonte ? "" : " disabled") + '></label>' +
-          '<label>Movimento <select data-campo="movimento"' + (pendenteEscolha || aplicando ? " disabled" : "") + '>' +
+          '<label>Movimento <select data-campo="movimento"' + (habilitado ? "" : " disabled") + '>' +
           movimentos.map(([k, v]) => '<option value="' + k + '"' +
             (k === (item.movimento || "nenhum") ? " selected" : "") + '>' + v + '</option>').join("") +
           '</select></label>' : "") +
@@ -394,14 +604,18 @@
           ' <input data-campo="' + (src.imagem ? "duracao" : "corte") + '" type="number" min="0" step="0.001" value="' +
           (src.imagem ? round(item.fim - item.inicio) : item.fim) + '"' + (editaTempo ? "" : " disabled") + '></label></div>' +
         (sincronizado && ehClipe ? '<p class="ed-nota">A entrada acompanha a fala neste corte sincronizado.</p>' : "") +
-        '<div class="ed-comandos ed-inspector-acoes">' + (ehClipe ? '<button class="os-button" data-ev="gallery"' +
-          (editaFonte ? "" : " disabled") + '>Trocar por…</button>' : "") +
-        '<button class="os-button" data-ev="review"' + (item.revisar && !pendenteEscolha && !aplicando ? "" : " disabled") +
-        '>Marcar como revisado</button></div>' +
+        '<div class="ed-comandos ed-inspector-acoes">' + (trocavel ? '<button class="os-button" data-ev="gallery"' +
+          (!sincronizado && habilitado ? "" : " disabled") + '>' + (ehClipe ? "Trocar por…" : "Substituir gráfico por clipe…") + '</button>' : "") +
+        (item.revisar && !item.aprovada ? '<button class="os-button" data-ev="review"' + (habilitado ? "" : " disabled") +
+        '>Marcar como revisado</button>' : '') + (permiteEmpuxo && !diagrama ?
+          '<button type="button" class="os-button" data-ev="diagrama"' + (habilitado ? "" : " disabled") + '>Usar diagrama de empuxo</button>' : "") +
+        '</div>' + camposEmpuxo +
         (sugestoes ? '<h3>Sugestões</h3><div class="ed-sugestoes">' + sugestoes + '</div>' : "") + '</div>';
       const anterior = $(track, '[aria-current="true"]');
       if (anterior) anterior.removeAttribute("aria-current");
       $(track, '[data-take="' + selecionado + '"]')?.setAttribute("aria-current", "true");
+      $(raiz,"[data-cena][aria-current]")?.removeAttribute("aria-current");
+      $(raiz,'[data-cena="' + selecionado + '"]')?.setAttribute("aria-current","true");
       controles();
     }
 
@@ -414,13 +628,19 @@
 
     function trocar(indice, id, inicio = 0) {
       const item = takes[indice];
-      if (!item || item.tipo !== "clipe" || sincronizado || pendenteEscolha || aplicando) return;
+      if (!item || (item.tipo !== "clipe" && !item.direcao_visual) || sincronizado || ocupado()) return;
+      if (item.aprovada) {
+        mensagem("Destrave a cena antes de trocar a fonte.", true);
+        return;
+      }
       if (!fonteAceita(item, id, inicio)) {
         mensagem("O clipe selecionado precisa cobrir toda a duração do take.", true);
         return;
       }
       selecionado = indice;
-      atualizar([[indice, { fonte: id, entrada: round(inicio), revisar: false }]]);
+      const troca = {fonte: id, entrada: round(inicio), revisar: false};
+      if (originais[indice].tipo === "motion") troca.substituir_motion = true;
+      atualizar([[indice, troca]]);
     }
 
     function sugerir(indice) {
@@ -431,6 +651,7 @@
 
     function proximaSugestao() {
       const item = takes[selecionado];
+      if (ocupado() || item.aprovada) return;
       const candidatas = item.candidatos || [];
       if (!candidatas.length) return;
       const atual = candidatas.findIndex((c) => c.fonte === item.fonte && Math.abs(c.entrada - entrada(item)) < 0.001);
@@ -491,6 +712,10 @@
     }
 
     function moverCorte(indice, ponto) {
+      if (!bordaEditavel(indice)) {
+        mensagem("Destrave as cenas neste corte antes de movê-lo.", true);
+        return;
+      }
       if (ponto == null) {
         mensagem("As fontes dos dois takes precisam ter margem para mover este corte.", true);
         return;
@@ -514,14 +739,15 @@
         const src = fonte(item.fonte);
         const quadro = item.fonte === originais[i].fonte && Math.abs(entrada(item) - entrada(originais[i])) < 0.001 ?
           dados.miniaturas[item.id]?.take || src.miniatura : src.miniatura;
-        const rotulo = 'Take ' + (i + 1) + ' · ' + (src.nome || item.template || item.fonte || "Sem fonte");
+        const rotulo = 'Cena ' + (i + 1) + ' · ' + (src.nome || item.template || item.fonte || "Sem fonte");
+        const estado = item.aprovada ? " · Aprovada e travada" : item.revisar ? " · Revisar" : "";
         return '<div class="ed-take-slot"' + bloco(item.inicio, item.fim) +
-          '><button type="button" class="ed-take' + (item.revisar ? " revisar" : "") + '" data-take="' + i + '"' +
-          (i === selecionado ? ' aria-current="true"' : "") + ' title="' + esc(rotulo) + '" aria-label="' +
-          esc(rotulo + (item.revisar ? " · Revisar" : "")) + '">' + img(quadro, "ed-frame") +
+          '><button type="button" class="ed-take' + (item.aprovada ? " aprovada" : item.revisar ? " revisar" : "") + '" data-take="' + i + '"' +
+          (i === selecionado ? ' aria-current="true"' : "") + ' title="' + esc(rotulo + estado) + '" aria-label="' +
+          esc(rotulo + estado) + '">' + img(quadro, "ed-frame") +
           '<span class="ed-take-num">' + (i + 1) + '</span>' + (src.imagem ? '<span class="ed-take-badge">' +
             (src.imagem === "ia" ? "IA" : "Sua imagem") + '</span>' : "") + '</button>' +
-          (i + 1 < takes.length ? '<span class="ed-corte" data-corte="' + i + '" title="Arraste o corte"></span>' : "") + '</div>';
+          (bordaEditavel(i) ? '<span class="ed-corte" data-corte="' + i + '" title="Arraste o corte"></span>' : "") + '</div>';
       }).join("");
       const partes = (lista, label) => lista.map((p) => '<span class="ed-intervalo"' +
         bloco(clamp(p.inicio, 0, total), clamp(p.fim, 0, total)) + ' title="' + esc(label(p)) + '">' +
@@ -572,12 +798,12 @@
     let gesto = null;
     let suprimirClique = false;
     track.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 || pendenteEscolha || aplicando) return;
+      if (e.button !== 0 || ocupado()) return;
       const borda = e.target.closest("[data-corte]");
       const take = e.target.closest("[data-take]");
       if (!borda && (!take || !e.altKey || sincronizado)) return;
       const i = Number(borda?.dataset.corte ?? take.dataset.take);
-      if (!borda && takes[i].tipo !== "clipe") return;
+      if (borda ? !bordaEditavel(i) : takes[i].tipo !== "clipe" || takes[i].aprovada) return;
       gesto = { i, tipo: borda ? "corte" : "slip", id: e.pointerId, x: e.clientX, valor: null,
         origem: borda ? takes[i].fim : entrada(takes[i]), moveu: false };
       e.preventDefault();
@@ -617,13 +843,15 @@
     const tipoDrag = "application/x-studio-take";
     track.addEventListener("dragover", (e) => {
       const alvo = e.target.closest("[data-take]");
-      if (!alvo || !fonteArrastada || takes[Number(alvo.dataset.take)].tipo !== "clipe") return;
+      const item = takes[Number(alvo?.dataset.take)];
+      if (!fonteArrastada || ocupado() || sincronizado || item?.tipo !== "clipe" || item.aprovada) return;
       e.preventDefault();
       e.dataTransfer.dropEffect = "copy";
     }, sinal);
     track.addEventListener("drop", (e) => {
       const alvo = e.target.closest("[data-take]");
-      if (!alvo || !fonteArrastada || e.dataTransfer.getData(tipoDrag) !== fonteArrastada) return;
+      if (!alvo || !fonteArrastada || takes[Number(alvo.dataset.take)].aprovada ||
+          e.dataTransfer.getData(tipoDrag) !== fonteArrastada) return;
       e.preventDefault();
       trocar(Number(alvo.dataset.take), fonteArrastada);
       galeria.close();
@@ -670,8 +898,39 @@
         '<button class="os-button" data-ev="descartar">Descartar rascunho</button></div>';
     }
 
+    async function revisarCena() {
+      if (ocupado() || preparandoPrevia) return;
+      const indice = selecionado;
+      const cena = takes[indice];
+      const acao = cena.aprovada ? "destravar" : "aprovar";
+      revisando = true;
+      atualizarSelecao();
+      try {
+        await persistir();
+        const resposta = await request(rota + "/rascunho", {
+          base, versao_rascunho: versao, revisao_cena: {id: cena.id, acao},
+        });
+        versao = resposta.rascunho?.versao ?? null;
+        revisoes = resposta.rascunho?.revisoes || {};
+        dados.rascunho = resposta.rascunho;
+        if (acao === "aprovar") {
+          const preservar = passo => preservarCena(passo, alteracoes, takes, indice, sincronizado);
+          desfazer = desfazer.map(preservar);
+          refazer = refazer.map(preservar);
+        }
+        reconstruir();
+        desenho();
+        if (noTrecho()) rotularPrevia();
+        mensagem(acao === "aprovar" ? "Cena " + (indice + 1) + " aprovada e travada." : "Cena " + (indice + 1) + " destravada.");
+      } finally {
+        revisando = false;
+        atualizarSelecao();
+        if (indice === selecionado && document.activeElement === document.body) controle("revisar-cena").focus();
+      }
+    }
+
     async function aplicar() {
-      if (!temMudancas() || aplicando || pendenteEscolha) return;
+      if ((!temMudancas() && !Object.keys(revisoes).length) || ocupado() || preparandoPrevia) return;
       aplicando = true;
       atualizarSelecao();
       try {
@@ -680,14 +939,20 @@
         const resposta = await request(rota + "/aplicar", corpo());
         base = resposta.base;
         versao = null;
-        originais = takes.map((item) => ({ ...item }));
+        originais = resposta.video;
         alteracoes = {};
+        revisoes = {};
         salvas = "{}";
         desfazer = [];
         refazer = [];
         dados.rascunho = null;
-        mensagem("Timeline aplicada. Render adicionado à fila.");
-        acompanharRender(resposta.trabalho?.id);
+        reconstruir();
+        desenho();
+        if (noTrecho()) rotularPrevia();
+        $(raiz, "[data-abertura]").hidden = true;
+        mensagem(resposta.trabalho?.tipo === "abertura" ? "Timeline aplicada. Uma nova abertura será preparada para aprovação." :
+          resposta.trabalho ? "Timeline aplicada. Render adicionado à fila." : "Aprovações salvas na timeline.");
+        acompanharRender(resposta.trabalho);
       } catch (erro) {
         mensagem(erro.message, true);
       } finally {
@@ -696,16 +961,22 @@
       }
     }
 
-    function acompanharRender(id) {
-      if (!id) return;
+    function acompanharRender(trabalho) {
+      if (!trabalho?.id) return;
       clearTimeout(renderTimer);
       async function consultar() {
         if (saindo) return;
         try {
-          const resposta = await fetch("/api/trabalho/" + encodeURIComponent(id), { signal: navegador.signal });
+          const resposta = await fetch("/api/trabalho/" + encodeURIComponent(trabalho.id), { signal: navegador.signal });
           if (!resposta.ok) return;
           const tarefa = await resposta.json();
+          const abertura = (tarefa.tipo || trabalho.tipo) === "abertura";
           if (tarefa.status === "ok") {
+            if (abertura) {
+              $(raiz, "[data-abertura]").hidden = false;
+              if (!temMudancas() && !revisando) mensagem("Nova abertura pronta. Revise e aprove na página do vídeo.");
+              return;
+            }
             const atual = await request(rota);
             dados.renders = atual.renders;
             if (modo === "render") ajustarMonitor(posicao);
@@ -713,8 +984,9 @@
             if (!temMudancas()) mensagem("Render atualizado. Abra Render atual para conferir.");
           } else if (["na_fila", "rodando"].includes(tarefa.status)) {
             renderTimer = setTimeout(consultar, 1800);
-          } else if (!temMudancas()) {
-            mensagem("O render terminou com estado " + tarefa.status + ". Confira o acompanhamento.", true);
+          } else if (!temMudancas() && !revisando) {
+            mensagem((abertura ? "A preparação da abertura" : "O render") + " terminou com estado " +
+              tarefa.status + ". Confira o acompanhamento.", true);
           }
         } catch (erro) {
           if (!saindo && !temMudancas()) mensagem(erro.message, true);
@@ -723,16 +995,79 @@
       renderTimer = setTimeout(consultar, 1800);
     }
 
+    async function gerarPrevia(comparar = false) {
+      preparandoPrevia = true;
+      controles();
+      mensagem(comparar ? "Preparando a comparação A/B…" : "Preparando a prévia do trecho…");
+      try {
+        await persistir();
+        const inicio = $(raiz, "[data-previa-inicio]").valueAsNumber;
+        const fim = $(raiz, "[data-previa-fim]").valueAsNumber;
+        if (!Number.isFinite(inicio) || !Number.isFinite(fim) || inicio < 0 || fim <= inicio || fim > total + .001 || fim - inicio > 120)
+          throw new Error("Escolha início e fim dentro do episódio, com até 120 segundos.");
+        const resposta = await request(rota + "/previa", {...corpo(), inicio, fim, comparar});
+        const concluir = (erro) => {
+          preparandoPrevia = false;
+          controles();
+          if (erro) {
+            mensagem(erro.message, true);
+            return;
+          }
+          previa = resposta;
+          modo = "previa";
+          ajustarMonitor(previa.inicio_s);
+          mensagem("Prévia pronta para assistir.");
+        };
+        async function consultar() {
+          if (saindo) return;
+          try {
+            const r = await fetch("/api/trabalho/" + encodeURIComponent(resposta.trabalho.id), {signal: navegador.signal});
+            if (!r.ok) throw new Error("Não foi possível consultar a prévia.");
+            const tarefa = await r.json();
+            if (tarefa.status === "ok") concluir();
+            else if (["na_fila","rodando"].includes(tarefa.status)) {
+              mensagem(tarefa.progresso?.msg || "Prévia na fila…");
+              timerPrevia = setTimeout(consultar, 1000);
+            } else {
+              throw new Error(tarefa.linhas?.slice(-1)[0] || "A prévia terminou com estado " + tarefa.status + ".");
+            }
+          } catch (erro) {
+            if (!saindo) concluir(erro);
+          }
+        }
+        await consultar();
+      } catch (erro) {
+        preparandoPrevia = false;
+        controles();
+        throw erro;
+      }
+    }
+
     async function acao(id) {
       const arco = takes[selecionado];
       if (id === "play") reproduzir();
       if (id === "undo") historico(desfazer, refazer);
       if (id === "redo") historico(refazer, desfazer);
       if (id === "apply") await aplicar();
+      if (id === "revisar-cena") await revisarCena();
+      if (id === "previa") await gerarPrevia();
+      if (id === "intervalo-cena") {
+        $(raiz,"[data-previa-inicio]").value = round(arco.inicio);
+        $(raiz,"[data-previa-fim]").value = round(Math.min(arco.fim, arco.inicio + 120));
+      }
+      if (id === "comparar") await gerarPrevia(true);
+      if (id === "diagrama") atualizar([[selecionado, {diagrama:{...empuxoPadrao}}]]);
+      if ((id === "ver-previa" || id === "ver-original") && previa) {
+        const continuar = noTrecho() && !video.paused;
+        modo = id === "ver-original" ? "original" : "previa";
+        const dentro = posicao >= previa.inicio_s && posicao < previa.fim_s;
+        ajustarMonitor(dentro ? posicao : previa.inicio_s, continuar);
+      }
       if (id === "render") { modo = "render"; ajustarMonitor(posicao); }
       if (id === "source") { modo = "fonte"; ajustarMonitor(clamp(posicao, arco.inicio, arco.fim)); }
       if (id === "review") atualizar([[selecionado, { revisar: false }]]);
       if (id === "gallery") {
+        if (ocupado() || arco.aprovada) return;
         buscaGaleria.value = "";
         listarGaleria();
         galeria.show();
@@ -742,18 +1077,22 @@
       if (id === "continuar" || id === "descartar") {
         if (!pendenteEscolha) return;
         if (id === "descartar") {
-          if (!window.confirm("Descartar as alterações deste rascunho?")) return;
+          const conflitoRevisoes = dados.rascunho.conflito && Object.keys(dados.rascunho.revisoes || {}).length;
+          if (!window.confirm(conflitoRevisoes ? "Descartar as alterações e aprovações da versão anterior?" :
+            "Descartar as alterações deste rascunho?")) return;
           const resposta = await request(rota + "/rascunho", { ...corpo(), alteracoes: {} });
           versao = resposta.rascunho?.versao ?? null;
+          revisoes = resposta.rascunho?.revisoes || {};
+          dados.rascunho = resposta.rascunho;
           salvas = "{}";
           mensagem("Rascunho descartado");
         } else {
           alteracoes = dados.rascunho.alteracoes;
-          reconstruir();
-          desenho();
           mensagem("Rascunho carregado");
         }
         pendenteEscolha = false;
+        reconstruir();
+        desenho();
         avisoRascunho();
         atualizarSelecao();
       }
@@ -764,6 +1103,16 @@
       const btn = e.target.closest("button");
       if (btn?.disabled) return;
       if (btn?.dataset.ev) acao(btn.dataset.ev).catch((erro) => mensagem(erro.message, true));
+      else if (btn?.dataset.cena != null) selecionar(Number(btn.dataset.cena), false, true);
+      else if (btn?.dataset.revisao != null) {
+        const alerta = alertas[Number(btn.dataset.revisao)];
+        selecionar(alerta.indice, false);
+        if (alerta.inicio !== takes[alerta.indice].inicio) {
+          if (dados.renders.length) { modo = "render"; ajustarMonitor(alerta.inicio); }
+          else playhead(alerta.inicio);
+        }
+        $(inspetor, "h2").focus();
+      }
       else if (btn?.dataset.take != null) selecionar(Number(btn.dataset.take), true);
       else if (btn?.dataset.sugestao != null) sugerir(Number(btn.dataset.sugestao));
       else if (btn?.dataset.fonte) {
@@ -786,6 +1135,14 @@
       scroll.scrollLeft = Math.max(0, proporcao * zoom - scroll.clientWidth / 2);
     }, sinal);
     raiz.addEventListener("change", (e) => {
+      const campoDiagrama = e.target.dataset.diagrama;
+      if (campoDiagrama) {
+        const item = takes[selecionado];
+        if (item.habilidade === "empuxo" && e.target.value.trim())
+          atualizar([[selecionado, {diagrama:{...item.props,[campoDiagrama]:e.target.value.trim()}}]]);
+        else e.target.value = item.props[campoDiagrama];
+        return;
+      }
       const campo = e.target.dataset.campo;
       if (!campo || e.target.value === "") return;
       if (campo === "entrada") slip(selecionado, e.target.valueAsNumber);
@@ -822,7 +1179,7 @@
     }, sinal);
 
     function rascunhoPendente() {
-      return pendenteEscolha || gravando || aplicando || temMudancas();
+      return pendenteEscolha || gravando || aplicando || revisando || temMudancas();
     }
     window.addEventListener("beforeunload", (e) => {
       if (raiz.isConnected && rascunhoPendente()) {
@@ -851,16 +1208,20 @@
       cancelAnimationFrame(videoClock);
       cancelAnimationFrame(quadroOnda);
       clearTimeout(renderTimer);
+      clearTimeout(timerPrevia);
       video.pause();
     });
-    desmontar.observe(raiz.parentNode, { childList: true });
+    const area = raiz.closest("#conteudo") || raiz.parentNode;
+    desmontar.observe(area, { childList: true, subtree: true });
 
     avisoRascunho();
+    reconstruir();
     desenho();
     atualizarSelecao();
     ajustarMonitor(0);
     raiz.focus({ preventScroll: true });
   }
 
-  window.StudioEdicao = { edicao };
+  if (typeof module !== "undefined") module.exports = { revisarTrechos, preservarCena };
+  else window.StudioEdicao = { edicao };
 })();

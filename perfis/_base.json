@@ -115,8 +115,9 @@
     },
     "monetizado": true,
     "trilhas": ["trilhas"],
+    "trilha": {"climas": [], "modo": "video"},
     "llm": {
-      "_provedores": "auto (Claude pela API se houver ANTHROPIC_API_KEY; senão o Claude Code instalado, no seu plano; senão Ollama) | claude | claude-code | ollama | manual",
+      "_provedores": "auto (Claude pela API se houver ANTHROPIC_API_KEY; senão o Claude Code instalado, no seu plano; senão Ollama) | codex (conta ChatGPT) | claude | claude-code | ollama | manual",
       "claude_code_modelo": "",
       "provedor": "ollama",
       "modelo": "claude-opus-5-5",

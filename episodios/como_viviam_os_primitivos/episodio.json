@@ -1,0 +1,27 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "como viviam os primitivos?",
+  "sobrescrever_perfil": {
+    "estilo_video": {
+      "id": "explicador-visual",
+      "motor": "codex",
+      "formato": "horizontal",
+      "legenda": "canal",
+      "autorizar_ia": true,
+      "teto_chamadas": 0
+    },
+    "estudio": {
+      "midia": {
+        "mistura": {
+          "imagens_pct": 50.0,
+          "origem_imagens": "usuario_e_ia"
+        }
+      }
+    }
+  },
+  "estudio": {
+    "tema": "como viviam os primitivos?",
+    "referencia": "https://www.youtube.com/watch?v=r6oWufG6lQc&pp=ygUdY29tbyBvcyBwcmUgaGlzdG9yaWNvcyB2aXZpYW0%3D",
+    "duracao_min": 11.0
+  }
+}

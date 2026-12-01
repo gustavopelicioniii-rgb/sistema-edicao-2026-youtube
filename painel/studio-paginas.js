@@ -233,9 +233,15 @@
         sub.className = "sp-pilha";
         box.innerHTML = '<div class="sp-entrega-topo"><div><h2>' + esc(titulo(atual) || nome) + '</h2>' +
           acoes(d.perfil ? '<span class="sp-nota">' + esc(d.perfil) + '</span>' : "", situacao(d.trabalho?.status || d.status),
-            botao("Atualizar", 'data-sp-recarregar'), link("Abrir episódio ↗", detalhe(nome), "sp-botao")) + '</div></div>';
+            botao("Atualizar", 'data-sp-recarregar'), link("Abrir episódio ↗", detalhe(nome), "sp-botao"),
+            etapa === "midia" && !ativa ? '<button class="botao perigo" type="button" data-sp-excluir>Excluir vídeo</button>' : "") + '</div></div>';
         box.append(sub);
         ligacao(box, "[data-sp-recarregar]", () => abrir(nome));
+        $("[data-sp-excluir]", box)?.addEventListener("click", (ev) => {
+          StudioUI.excluirVideo(ev.currentTarget, nome, titulo(atual), () => {
+            if (s.isConnected) return producao(alvo, param, etapa, descricao, renderizar);
+          });
+        });
         if (d.etapas?.[etapa]?.erro) sub.insertAdjacentHTML("afterbegin", aviso("Erro na etapa", d.etapas[etapa].erro, "", "vermelho"));
         const saida = document.createElement("div");
         saida.className = "sp-pilha";

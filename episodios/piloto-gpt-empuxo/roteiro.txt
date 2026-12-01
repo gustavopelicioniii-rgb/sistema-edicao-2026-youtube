@@ -1,0 +1,29 @@
+// Roteiro gerado por 'fv roteiro' (codex/padrão da conta) em 2026-11-29 01:58.
+// Tema: Como um navio de aço consegue flutuar? Abra com a pergunta de um parafuso de aço que afunda e um cargueiro que flutua. Explique com clareza: quando o navio flutua em equilíbrio, o empuxo da água equilibra o peso do navio, e o peso da água deslocada é igual ao peso dele. Mostre um teste mental com folha de papel-alumínio. Use quatro ou cinco parágrafos, linguagem brasileira natural e buscas concretas como cargo ship water, ocean container ship, steel bolt close up, foil boat floating. Evite datas e números sem fonte.
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: ia_18382e6924, pb_23008, pb_24255
+@busca: loaded container ship passing through harbor
+Como um navio de aço consegue flutuar enquanto um parafuso de aço afunda? Parece estranho quando você vê um cargueiro cheio de contêineres passando pelo porto. Mas dá pra entender o que acontece ali só de imaginar uma folha de papel-alumínio dentro de uma tigela com água.
+
+// fv midia
+@fontes: ia_32807d358e, pb_23544, pb_3713
+@busca: container ship hull at waterline harbor
+Quando o cargueiro flutua em equilíbrio, o peso dele puxa pra baixo e a água empurra pra cima com a mesma força. Esse empurrão é o empuxo. E ele tem uma medida bem concreta. A água que o casco desloca pesa exatamente o mesmo que o navio com toda a carga.
+
+// fv midia
+@fontes: ia_e5e5f20560, pb_189018, pb_30470
+@busca: steel bolt close up underwater sinking
+O parafuso é maciço e ocupa pouco espaço. Mesmo todo submerso, ele desloca água de menos pro empuxo sustentar seu peso. Já o casco do cargueiro tem um interior cheio de espaços com ar. Isso permite deslocar um volume enorme de água com só uma parte do casco submersa.
+
+// fv midia
+@fontes: ia_0ee74635e0, pb_181376, pb_27539, pb_44598
+@busca: aluminum foil boat floating in bowl
+Agora imagine dobrar o papel-alumínio até formar um barquinho com bordas altas. Ele flutua mantendo um espaço cheio de ar acima da água. Se você apertar a mesma folha até virar uma bolinha bem compacta, ela pode afundar. O peso é o mesmo, mas o volume de água que ela consegue deslocar diminui.
+
+// fv midia
+@fontes: ia_2b9b939ac2, pb_23759, pb_21113
+@busca: dock crane loading containers onto ship
+É por isso que o formato do casco faz tanta diferença. Quanto mais carga entra no navio, mais fundo ele fica na água pra deslocar o volume extra que sustenta esse peso. Que outro veículo gigante você quer entender? Conta aí nos comentários.

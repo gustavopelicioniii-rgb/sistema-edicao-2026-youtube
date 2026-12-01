@@ -7,12 +7,14 @@ re-renderiza só aquele segmento. Depois: concat -> legendas -> mixagem -> MP4.
 from __future__ import annotations
 
 import shutil
+import tempfile
 from pathlib import Path
 
 from .episodio import FORMATOS, Episodio
 from .fontes import fontes_registradas
 from .legendas import gerar_ass
-from .util import (MOTION, ErroFluxo, assinatura_arquivo, exigir, gravar_json, hash_curto, ler_json, log, progresso, rodar)
+from .util import (MOTION, ErroFluxo, assinatura_arquivo, exigir, ffprobe, gravar_json, hash_curto, ler_json, log,
+                   progresso, rodar, rodar_ffmpeg_com_progresso)
 
 CODEC_SEG = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
              "-video_track_timescale", "15360", "-an"]
@@ -71,6 +73,7 @@ def _seg_clipe(ep, item, fonte, n, W, H, fps, perfil, efeitos, pasta) -> Path:
                        "fs": cfg_ef.get("flash_s", 0.25)}
     out = pasta / f"{item['id']}_{hash_curto(chave)}.mp4"
     if out.exists():
+        log(f"[render] {item['id']} recuperado do cache")
         return out
     vf = vf_base or _filtro_quadro(W, H, fps, enq)
     if vel != 1.0:
@@ -83,8 +86,10 @@ def _seg_clipe(ep, item, fonte, n, W, H, fps, perfil, efeitos, pasta) -> Path:
         vf += "," + filtro_flash(n / fps, cfg_ef.get("flash_s", 0.25))
     if trans == "fade" and ts > 0 and n / fps > 2 * ts:
         vf += f",fade=t=in:st=0:d={ts},fade=t=out:st={n / fps - ts:.3f}:d={ts}"
+    tmp = out.with_suffix(".tmp.mp4")
     rodar([exigir("ffmpeg"), "-y", "-v", "error", "-ss", f"{item['entrada']:.3f}", "-i", fonte["caminho"],
-           "-filter_complex", vf, "-frames:v", n, "-r", fps, *CODEC_SEG, out])
+           "-filter_complex", vf, "-frames:v", n, "-r", fps, *CODEC_SEG, tmp])
+    tmp.replace(out)
     return out
 
 
@@ -106,43 +111,69 @@ def _remotion(template: str, props_json: Path, public_dir: Path, out: Path) -> N
 
 def _hash_templates() -> str:
     """Muda quando o código dos templates muda, invalidando o cache de motion."""
-    arquivos = sorted((MOTION / "src").glob("*.ts*"))
-    return hash_curto({a.name: a.read_text(encoding="utf-8") for a in arquivos})
+    arquivos = sorted(p for p in (MOTION / "src").rglob("*") if p.is_file())
+    return hash_curto({p.relative_to(MOTION).as_posix(): assinatura_arquivo(p) | {"ns": p.stat().st_mtime_ns}
+                       for p in arquivos})
 
 
 def _seg_motion(ep, item, fontes, n, W, H, fps, perfil, pasta) -> Path:
+    from .habilidades import preparar_item
+    if "habilidade" in item:
+        item = preparar_item(item, fontes)
     midias = item.get("midias", {})
+    assinaturas = {}
+    for slot, ref in midias.items():
+        fonte = fontes.get(ref["fonte"])
+        if not fonte or not Path(fonte["caminho"]).is_file():
+            raise ErroFluxo(f"{item['id']}: fonte '{ref['fonte']}' indisponível")
+        arquivo = Path(fonte["caminho"])
+        assinaturas[slot] = {**ref, "arquivo": assinatura_arquivo(arquivo), "ns": arquivo.stat().st_mtime_ns}
+    lut = None
+    if item.get("habilidade") == "cor":
+        nome = item["props"]["arquivo"]
+        lut = MOTION / "luts" / nome
+        if Path(nome).name != nome or not lut.is_file():
+            raise ErroFluxo("LUT não disponível no catálogo local")
     chave = {"template": item["template"], "codigo": _hash_templates(), "props": item.get("props", {}),
-             "n": n, "W": W, "H": H, "fps": fps,
-             "tema": perfil["identidade"],
-             "midias": {k: {**v, "sig": assinatura_arquivo(Path(fontes[v["fonte"]]["caminho"]))} for k, v in midias.items()},
-             "v": 2}
-    h = hash_curto(chave)
-    out = pasta / f"{item['id']}_{h}.mp4"
+             "n": n, "W": W, "H": H, "fps": fps, "tema": perfil["identidade"], "midias": assinaturas,
+             "lut": lut.read_text() if lut else None}
+    out = pasta / f"{item['id']}_{hash_curto(chave)}.mp4"
     if out.exists():
+        log(f"[render] {item['id']} recuperado do cache")
         return out
-    pub = ep.trabalho / "motion" / f"{item['id']}_{h}"
-    pub.mkdir(parents=True, exist_ok=True)
     dur = n / fps
-    props = {"largura": W, "altura": H, "fps": fps, "duracao_s": dur, "tema": perfil["identidade"],
-             **item.get("props", {})}
-    for nome, m in midias.items():
-        if m["fonte"] not in fontes:
-            raise ErroFluxo(f"{item['id']}: fonte '{m['fonte']}' não registrada")
-        arq = pub / f"{nome}.mp4"
-        if not arq.exists():
-            rodar([exigir("ffmpeg"), "-y", "-v", "error", "-ss", f"{m['entrada']:.3f}", "-i", fontes[m["fonte"]]["caminho"],
-                   "-t", f"{dur + 0.5:.3f}", "-vf", f"scale=1280:-2,fps={fps},tpad=stop_mode=clone:stop_duration=5",
-                   "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", arq])
-        props[nome] = {"arquivo": arq.name}
-    props_json = pub / "props.json"
-    gravar_json(props_json, props)
-    bruto = pub / "remotion.mp4"
-    log(f"[render] Remotion {item['template']} ({item['id']}, {dur:.2f}s)")
-    _remotion(item["template"], props_json, pub, bruto)
-    rodar([exigir("ffmpeg"), "-y", "-v", "error", "-i", bruto, "-vf",
-           f"scale={W}:{H},setsar=1,fps={fps},format=yuv420p,tpad=stop_mode=clone:stop_duration=2",
-           "-frames:v", n, "-r", fps, *CODEC_SEG, out])
+    props = {**item.get("props", {}), "largura": W, "altura": H, "fps": fps,
+             "duracao_s": dur, "tema": perfil["identidade"]}
+    with tempfile.TemporaryDirectory(dir=pasta) as tmp:
+        trabalho = Path(tmp)
+        pub = trabalho / "public"
+        pub.mkdir()
+        for nome, ref in midias.items():
+            fonte = Path(fontes[ref["fonte"]]["caminho"])
+            # Nomes internos independem do texto da timeline.
+            arq = pub / f"midia-{len(list(pub.iterdir()))}.mp4"
+            if nome == "primeiro_plano" and item.get("habilidade") == "parallax_foto":
+                arq = arq.with_suffix(".png")
+                rodar([exigir("ffmpeg"), "-v", "error", "-i", fonte, "-frames:v", 1, arq])
+            else:
+                rodar([exigir("ffmpeg"), "-v", "error", "-ss", ref.get("entrada", 0), "-i", fonte,
+                       "-vf", f"scale=1280:-2,fps={fps},tpad=stop_mode=clone:stop={n + fps}",
+                       "-t", f"{dur + 0.5:.3f}", "-an", "-c:v", "libx264", "-preset", "veryfast",
+                       "-pix_fmt", "yuv420p", arq])
+            props[nome] = {"arquivo": arq.name}
+        props_json = trabalho / "props.json"
+        gravar_json(props_json, props)
+        bruto = trabalho / "remotion.mp4"
+        log(f"[render] Remotion {item['template']} ({item['id']}, {dur:.2f}s)")
+        _remotion(item["template"], props_json, pub, bruto)
+        vf = f"scale={W}:{H},setsar=1,fps={fps},format=yuv420p,tpad=stop_mode=clone:stop_duration=2"
+        if lut:
+            shutil.copyfile(lut, trabalho / "cor.cube")
+            vf = "lut3d=file=cor.cube," + vf
+        final = trabalho / "segmento.mp4"
+        rodar([exigir("ffmpeg"), "-v", "error", "-i", bruto, "-vf", vf, "-frames:v", n,
+               "-r", fps, *CODEC_SEG, final], cwd=trabalho)
+        final.replace(out)
     return out
 
 
@@ -193,10 +224,14 @@ def _db(x) -> str:
 
 
 def render(ep: Episodio, formato: str | None = None, ate: float | None = None, nome_saida: str | None = None,
-           enquadramento: str | None = None) -> Path:
-    if not ep.timeline.exists():
-        raise ErroFluxo("timeline.json não existe: rode 'fv timeline' antes")
-    tl = ler_json(ep.timeline)
+           enquadramento: str | None = None, *, timeline: dict | None = None,
+           destino_previa: Path | None = None, intermediarios: Path | None = None, inicio: float = 0.0) -> Path:
+    if timeline is None:
+        if not ep.timeline.exists():
+            raise ErroFluxo("timeline.json não existe: rode 'fv timeline' antes")
+        timeline = ler_json(ep.timeline)
+    tl = timeline
+    trabalho = intermediarios or ep.trabalho
     perfil = ep.perfil(tl["perfil"])
     if enquadramento:
         perfil["vertical"]["enquadramento"] = enquadramento
@@ -206,20 +241,32 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
     W, H = FORMATOS[formato]
     fps = int(tl["fps"])
     fontes = fontes_registradas(ep)
-    dur = min(tl["duracao"], ate) if ate else tl["duracao"]
-    total_frames = round(dur * fps)
+    fim = min(tl["duracao"], ate) if ate else tl["duracao"]
+    primeiro_frame = round(inicio * fps)
+    ultimo_frame = round(fim * fps)
+    if primeiro_frame < 0 or ultimo_frame <= primeiro_frame:
+        raise ErroFluxo("O intervalo precisa conter ao menos um quadro.")
+    inicio, fim = primeiro_frame / fps, ultimo_frame / fps
+    dur = (ultimo_frame - primeiro_frame) / fps
     pasta = ep.trabalho / "segmentos" / formato
     pasta.mkdir(parents=True, exist_ok=True)
 
     # ---------- vídeo
-    segs, cursor = [], 0
-    partes_audio = []  # (fonte|None, entrada, n_quadros, volume_db do item|None)
-    itens = sorted(tl["video"], key=lambda i: i["inicio"])
+    itens = sorted((i for i in tl["video"]
+                    if round(i["inicio"] * fps) < ultimo_frame and round(i["fim"] * fps) > primeiro_frame),
+                   key=lambda i: i["inicio"])
+    # Renderiza as cenas das bordas inteiras para preservar a fase de zoom, motion e fades.
+    # O corte acontece após concatenar, sem afetar a chave de cache dessas cenas.
+    inicio_video = min(primeiro_frame, round(itens[0]["inicio"] * fps)) if itens else primeiro_frame
+    segs, cursor = [], inicio_video
+    partes_audio = []
+    progresso(0, len(itens), f"renderizando takes ({formato})", fase="takes")
     for k_item, item in enumerate(itens, 1):
-        progresso(k_item, len(itens) + 1, f"renderizando o take {item['id']} ({formato})")
         f0 = max(round(item["inicio"] * fps), cursor)
-        f1 = min(round(item["fim"] * fps), total_frames)
-        if f0 >= total_frames:
+        f1 = round(item["fim"] * fps)
+        if not destino_previa:
+            f1 = min(f1, ultimo_frame)
+        if f0 >= ultimo_frame:
             break
         if f0 > cursor:
             log(f"[render] AVISO: buraco de {(f0 - cursor) / fps:.2f}s antes de {item['id']} — preenchido com preto")
@@ -239,14 +286,26 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
             partes_audio.append((None, 0.0, n, None))
         else:
             raise ErroFluxo(f"tipo desconhecido em {item['id']}: {item['tipo']}")
+        progresso(k_item, len(itens), f"take {item['id']} pronto ({formato})", fase="takes",
+                  arquivo=segs[-1].relative_to(ep.pasta).as_posix())
         cursor = f1
-    if cursor < total_frames:
-        segs.append(_seg_preto(total_frames - cursor, W, H, fps, pasta))
-        partes_audio.append((None, 0.0, total_frames - cursor, None))
-    lista = ep.trabalho / f"concat_{formato}.txt"
+    if cursor < ultimo_frame:
+        segs.append(_seg_preto(ultimo_frame - cursor, W, H, fps, pasta))
+        partes_audio.append((None, 0.0, ultimo_frame - cursor, None))
+    lista = trabalho / f"concat_{formato}.txt"
     lista.write_text("".join(f"file '{s.as_posix()}'\n" for s in segs), encoding="utf-8")
-    mudo = ep.trabalho / f"video_mudo_{formato}.mp4"
-    rodar([exigir("ffmpeg"), "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo])
+    mudo = trabalho / f"video_mudo_{formato}.mp4"
+    juntar = [exigir("ffmpeg"), "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lista]
+    envolve_motion = any(i["tipo"] == "motion" for i in itens)
+    mistura_formatos = envolve_motion and (len(itens) < len(segs) or any(i["tipo"] == "clipe" for i in itens))
+    if destino_previa or mistura_formatos:
+        # Takes de vídeo e de motion podem sinalizar faixas de cor diferentes.
+        # Normaliza antes do corte para a troca de parâmetros não reiniciar os filtros de PTS e áudio.
+        filtro = ("scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1,"
+                  "setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709")
+        rodar([*juntar, "-vf", filtro, "-r", fps, *CODEC_SEG, "-preset", "ultrafast", mudo])
+    else:
+        rodar([*juntar, "-c", "copy", mudo])
     log(f"[render] {len(segs)} segmentos concatenados")
 
     # ---------- legendas
@@ -263,14 +322,21 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
             texto = " ".join(p["texto"] for p in ler_roteiro(ep.roteiro))
             palavras, frac = alinhar_ao_roteiro(palavras, texto)
             log(f"[legendas] {frac:.0%} das palavras alinhadas à grafia do roteiro")
-        gerar_ass(palavras, perfil_leg, W, H, ep.trabalho / ass_nome, desloc, dur)
+        gerar_ass(palavras, perfil_leg, W, H, trabalho / ass_nome, desloc, None if destino_previa else fim)
 
     # ---------- áudio + exportação
     ff = [exigir("ffmpeg"), "-y", "-v", "error", "-i", mudo.name]
     filtros, idx = [], 1
     vlabel = "0:v"
+    vf = []
+    if inicio_video:
+        vf.append(f"setpts=PTS+{inicio_video}/{fps}/TB")
     if ass_nome:
-        filtros.append(f"[0:v]subtitles={ass_nome}[v]")
+        vf.append(f"subtitles={ass_nome}")
+    if destino_previa:
+        vf.extend((f"trim=start={inicio:.6f}:end={fim:.6f}", "setpts=PTS-STARTPTS"))
+    if vf:
+        filtros.append("[0:v]" + ",".join(vf) + "[v]")
         vlabel = "[v]"
     nar = tl.get("narracao")
     nar_label = None
@@ -283,14 +349,19 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
     mus = []
     duck = False
     for k, t in enumerate(tl.get("trilha", [])):
-        if t["inicio"] >= dur:
+        if t["inicio"] >= fim:
             continue
-        L = min(t["fim"], dur) - t["inicio"]
+        # A prévia mantém o fade original da trilha, inclusive quando termina no meio da faixa.
+        L = (t["fim"] if destino_previa else min(t["fim"], fim)) - t["inicio"]
         ff += ["-ss", f"{t.get('entrada', 0):.3f}", "-t", f"{L:.3f}", "-i", str(ep.pasta / t["arquivo"])]
-        fd = min(float(t.get("fade_s", 1.0)), L / 3)
+        padrao = float(t.get("fade_s", 1.0))
+        entrada = min(float(t.get("fade_in_s", padrao)), L / 3)
+        saida = min(float(t.get("fade_out_s", padrao)), L / 3)
         ms = int(t["inicio"] * 1000)
+        fades = (f"afade=t=in:st=0:d={entrada:.3f}," if entrada > 0 else "") + (
+            f"afade=t=out:st={L - saida:.3f}:d={saida:.3f}," if saida > 0 else "")
         filtros.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={_db(t['volume_db'])},"
-                       f"afade=t=in:st=0:d={fd:.2f},afade=t=out:st={L - fd:.3f}:d={fd:.2f},adelay={ms}|{ms}[m{k}]")
+                       f"{fades}adelay={ms}|{ms}[m{k}]")
         mus.append(f"[m{k}]")
         duck = duck or t.get("ducking", False)
         idx += 1
@@ -301,9 +372,11 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
         camadas.append(("[mus]", duck))
     af = tl.get("audio_fontes")
     if af and af.get("volume_db") is not None:
-        fa = _audio_das_fontes(partes_audio, fps, ep.trabalho / "audio_fontes", float(af["volume_db"]))
+        fa = _audio_das_fontes(partes_audio, fps, trabalho / "audio_fontes", float(af["volume_db"]))
         ff += ["-i", str(fa)]
-        filtros.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo[fa]")
+        atraso_fonte = round(inicio_video / fps * 48000)
+        atraso = f",adelay={atraso_fonte}S:all=1" if atraso_fonte else ""
+        filtros.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo{atraso}[fa]")
         camadas.append(("[fa]", af.get("ducking", True)))
         idx += 1
     if nar_label and camadas:
@@ -314,7 +387,8 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
         rotulos, k = [nar_label], 0
         for c, d in camadas:
             if d:
-                filtros.append(f"{c}[narK{k}]sidechaincompress=threshold=0.02:ratio={aud['ducking_intensidade']}:"
+                intensidade = (tl.get("audio_trilha") or {}).get("ducking_intensidade", aud["ducking_intensidade"]) if c == "[mus]" else aud["ducking_intensidade"]
+                filtros.append(f"{c}[narK{k}]sidechaincompress=threshold=0.02:ratio={intensidade}:"
                                f"attack=30:release=450[d{k}]")
                 rotulos.append(f"[d{k}]")
                 k += 1
@@ -329,19 +403,26 @@ def render(ep: Episodio, formato: str | None = None, ate: float | None = None, n
     else:
         ff += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
         filtros.append(f"[{idx}:a]anull[mix]")
-    filtros.append(f"[mix]apad,atrim=0:{dur:.3f},loudnorm=I={aud['loudness_lufs']}:TP=-1.5:LRA=11,"
+    filtros.append(f"[mix]apad,atrim=start={inicio:.6f}:end={fim:.6f},asetpts=PTS-STARTPTS,"
+                   f"loudnorm=I={aud['loudness_lufs']}:TP=-1.5:LRA=11,"
                    f"aresample=48000[a]")
     ex = perfil["exportacao"]
-    ep.saida.mkdir(parents=True, exist_ok=True)
     nome = nome_saida or f"{ep.nome}_{perfil['nome']}_{formato}.mp4"
-    destino = ep.saida / nome
-    tmp = ep.trabalho / f"_export_{formato}.mp4"
+    destino = destino_previa or ep.saida / nome
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    tmp = trabalho / f"_export_{formato}.mp4"
+    preset = "veryfast" if destino_previa else ex["preset"]
+    rotulo = "Exportando a prévia" if destino_previa else "Exportando o vídeo final"
     ff += ["-filter_complex", ";".join(filtros), "-map", vlabel, "-map", "[a]",
-           "-c:v", "libx264", "-preset", ex["preset"], "-crf", str(ex["crf"]), "-profile:v", "high",
+           "-c:v", "libx264", "-preset", preset, "-crf", str(ex["crf"]), "-profile:v", "high",
            "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", f"{ex['audio_kbps']}k", "-ar", "48000",
            "-movflags", "+faststart", "-t", f"{dur:.3f}", tmp.name]
     log(f"[render] exportando {W}x{H} {dur:.2f}s -> {destino}")
-    progresso(len(itens) + 1, len(itens) + 1, f"exportando o vídeo final ({formato})")
-    rodar(ff, cwd=ep.trabalho)
+    rodar_ffmpeg_com_progresso(ff, dur, f"{rotulo} ({formato})", cwd=trabalho)
+    if destino_previa or mistura_formatos:
+        faixas = {s["codec_type"]: float(s.get("duration", 0)) for s in ffprobe(tmp)["streams"]}
+        tolerancia = max(.035, 1 / fps)
+        if any(abs(faixas.get(tipo, 0) - dur) > tolerancia for tipo in ("video", "audio")):
+            raise ErroFluxo("A exportação ficou com duração diferente da timeline. Gere o vídeo novamente.")
     shutil.move(str(tmp), destino)
     return destino

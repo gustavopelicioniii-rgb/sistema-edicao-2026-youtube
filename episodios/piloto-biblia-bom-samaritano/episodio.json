@@ -1,0 +1,74 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "O Bom Samaritano",
+  "sobrescrever_perfil": {
+    "legendas": {
+      "ativas": true,
+      "tamanho": 49,
+      "cor_destaque": "#ffca87",
+      "fonte": "Arial",
+      "max_caracteres": 42
+    },
+    "estudio": {
+      "publicacao": {
+        "rodape": "Referência bíblica: Lucas 10:25–37 — https://www.sbb.org.br/biblia/NAA/LUK.10"
+      },
+      "nicho": "Narrativas da Bíblia",
+      "publico": "Adultos interessados em histórias e parábolas bíblicas",
+      "midia": {
+        "mistura": {
+          "imagens_pct": 78,
+          "origem_imagens": "ia"
+        },
+        "max_por_paragrafo": 4,
+        "provedores": [
+          "pixabay",
+          "ia"
+        ],
+        "min_por_paragrafo": 3,
+        "ia": {
+          "estilo": "Landscape 16:9 cinematic hand-painted historical illustration of ancient Judea, restrained biblical graphic novel, textured brushwork, warm ochre sandstone, dusty teal shadows, realistic Middle Eastern faces, period linen robes, natural light, anatomically coherent, no lettering, no graphic blood, no modern objects. When seen, the Samaritan is a mature Levantine man with a short dark beard, teal mantle and muted cream tunic. No panels, no captions."
+        }
+      },
+      "palavras_por_minuto": 148,
+      "thumbnail": {
+        "ia": false
+      },
+      "shorts": {
+        "quantidade": 0
+      },
+      "guia": {},
+      "tom": "Narrativo, sóbrio, acessível em português brasileiro"
+    },
+    "ritmo": {
+      "variacao": [
+        0.7,
+        1.15,
+        0.92,
+        1.25,
+        0.85,
+        1.1
+      ],
+      "take_medio_s": 5.2,
+      "take_max_s": 7.5,
+      "take_min_s": 2.8
+    },
+    "identidade": {
+      "cor_primaria": "#e0a86c",
+      "cor_texto": "#fff4df",
+      "fonte_titulo": "Georgia",
+      "cor_fundo": "#1b2428",
+      "cor_secundaria": "#5d7d80"
+    },
+    "audio": {
+      "trilha_db": -26
+    },
+    "estilo_video": {
+      "id": "explicador-visual"
+    }
+  },
+  "estudio": {
+    "tema": "O Bom Samaritano: quem se fez próximo? Vídeo narrativo ilustrado em português brasileiro, baseado em Lucas 10, versículos 25 a 37. Use 725 a 755 palavras faladas, em 8 parágrafos com 85 a 105 palavras cada, construindo cerca de 5 minutos. Abra dentro do conflito: três viajantes viram o mesmo homem caído, mas só um parou. Depois volte brevemente à pergunta do intérprete da Lei e avance pelo caminho de Jerusalém para Jericó, pelo sacerdote e pelo levita, pelo samaritano que se aproxima, pelos cuidados com azeite e vinho e o transporte no seu animal, pela hospedaria e os dois denários, pela pergunta final de Jesus e por um exemplo moderno apresentado expressamente como aplicação. Mostre a mudança de quem é meu próximo para quem se fez próximo. Faça paráfrase original. Não atribua motivos aos dois que passaram, nem dê nome, raça, classe ou falas inventadas aos personagens. Não indique a espécie do animal como fato do texto. Use tom envolvente, respeitoso e concreto. Sem saudação, sem suspense artificial, sem prefácio, sem CTA comercial. Em cada busca, descreva uma cena bíblica concreta em inglês, com um personagem ou objeto, ação, local, ancient Judea, no modern objects. Para o exemplo atual, peça uma metáfora visual como uma mão estendida, sem carros ou letreiros. Use capítulos curtos em português, título com Bom Samaritano e texto curto de capa.",
+    "duracao_min": 5.0
+  }
+}

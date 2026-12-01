@@ -1,0 +1,7 @@
+# Caminhos de vídeos locais que NÃO devem ser copiados (um por linha).
+# Opcional: id=caminho  (ex.: t1=D:/videos/trailer1.mp4)
+# >>> acervo (gerado por fv midia; não edite entre as marcas)
+us_mat_8af9f6f8adda83c1263b=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/validacao_local_do_catalogo_studio__3b865926ac/fontes/us_mat_8af9f6f8adda83c1263b.mp4
+us_mat_a01620365c9d04985a7d=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/validacao_local_do_catalogo_studio__3b865926ac/fontes/us_mat_a01620365c9d04985a7d.mp4
+us_mat_7e6f135d6192388b0507=C:/Users/empre/Documents/sistema edicao 2026 youtube/episodios/validacao_local_do_catalogo_studio__3b865926ac/fontes/us_mat_7e6f135d6192388b0507.mp4
+# <<< acervo

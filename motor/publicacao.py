@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from .episodio import Episodio
+from .trilhas import creditos_timeline
 from .util import ErroFluxo, duracao, gravar_json, ler_json, log
 
 ROTULOS = {
@@ -22,9 +23,14 @@ ROTULOS = {
 }
 
 
-def itens_de_ia(midia: dict) -> list[dict]:
-    """Imagens geradas por IA que estão em uso no vídeo (midia.json)."""
-    em_uso = {f for p in (midia.get("paragrafos") or {}).values() for f in p.get("fontes", [])}
+def itens_de_ia(midia: dict, timeline: dict | None = None) -> list[dict]:
+    """Lista as imagens de IA usadas no corte, incluindo fundos de motion."""
+    if timeline is None:
+        em_uso = {f for p in (midia.get("paragrafos") or {}).values() for f in p.get("fontes", [])}
+    else:
+        cenas = timeline["video"]
+        em_uso = {cena.get("fonte") for cena in cenas}
+        em_uso.update(ref.get("fonte") for cena in cenas for ref in (cena.get("midias") or {}).values())
     return [it for fid, it in (midia.get("itens") or {}).items() if it.get("gerada_por_ia") and fid in em_uso]
 SITES = {"pexels": ("Pexels", "https://www.pexels.com"), "pixabay": ("Pixabay", "https://pixabay.com")}
 
@@ -45,6 +51,20 @@ def bloco_creditos(creditos: list[dict], rot: dict) -> str:
         autores = ", ".join(dict.fromkeys(c["autor"] for c in itens if c.get("autor")))
         linhas.append(f"{rotulo}: {origens}" + (f" — {rot['autores']}: {autores}" if autores else "") + ".")
     return f"{rot['cred']}:\n" + "\n".join(linhas) if linhas else ""
+
+
+def bloco_creditos_trilha(timeline: dict, rot: dict) -> str:
+    linhas = []
+    for faixa in creditos_timeline(timeline):
+        ident = " — ".join(str(faixa[c]) for c in ("titulo", "autor") if faixa.get(c))
+        declaracao = str(faixa.get("credito") or ident)
+        detalhes = [str(faixa[c]) for c in ("origem", "licenca", "site") if faixa.get(c)]
+        detalhes = [d for d in detalhes if d not in declaracao]
+        if detalhes:
+            declaracao = " · ".join([declaracao, *detalhes])
+        if declaracao:
+            linhas.append(declaracao)
+    return f"{rot['musica']}:\n" + "\n".join(linhas) if linhas else ""
 
 
 def hms(s: float) -> str:
@@ -123,7 +143,7 @@ def _marcas(ep: Episodio, tl: dict, dados: dict) -> list[tuple[float, str]]:
     return marcas
 
 
-def gerar(ep: Episodio) -> dict:
+def gerar(ep: Episodio, *, preferencia: dict | None = None) -> dict:
     tl = ler_json(ep.timeline)
     perfil = ep.perfil(tl["perfil"])
     idioma = perfil["idioma"] if perfil["idioma"] in ROTULOS else "en"
@@ -137,6 +157,8 @@ def gerar(ep: Episodio) -> dict:
     dur = duracao(video)
     avisos = []
     anterior = ler_json(ep.saida / "publicacao.json", {}) if (ep.saida / "publicacao.json").exists() else {}
+    if preferencia:
+        anterior = {**anterior, **preferencia}
     titulos = dados.get("titulos") or [ep.config.get("titulo") or ep.nome]
     from .titulos import conferir
     from .roteirista import texto_thumbnail
@@ -159,12 +181,14 @@ def gerar(ep: Episodio) -> dict:
     if caps:
         partes.append(f"{rot['cap']}:\n" + "\n".join(f"{hms(c['inicio'])} {c['titulo']}" for c in caps))
     midia = ler_json(ep.trabalho / "midia.json", {})
-    ia = itens_de_ia(midia)
+    ia = itens_de_ia(midia, tl)
     if ia:
         partes.append(rot["ia"])
         avisos.append(f"{len(ia)} imagem(ns) gerada(s) por IA no vídeo: se parecerem cenas reais, marque "
                       "'conteúdo alterado ou sintético' no YouTube Studio")
     creditos = midia.get("creditos") or []
+    if "audio_trilha" in tl or any("credito" in faixa for faixa in tl.get("trilha", [])):
+        creditos = [item for item in creditos if item.get("tipo") != "musica"]
     if cfg.get("creditos_midia", True) and creditos:
         partes.append(bloco_creditos(creditos, rot))
     if cfg.get("rodape"):
@@ -172,9 +196,17 @@ def gerar(ep: Episodio) -> dict:
     if hashtags:
         partes.append(" ".join(hashtags))
     descricao = "\n\n".join(p for p in partes if p)
-    if len(descricao) > 5000:
-        avisos.append("descrição passou de 5000 caracteres e foi cortada")
-        descricao = descricao[:5000]
+    credito_trilha = bloco_creditos_trilha(tl, rot)
+    # Reserva espaço para o texto de atribuição informado pelo operador.
+    limite_corpo = 5000 - len(credito_trilha.encode("utf-8")) - 2 if credito_trilha else 5000
+    if limite_corpo < 0:
+        raise ErroFluxo("Os créditos obrigatórios das trilhas excedem o limite da descrição.")
+    if len(descricao.encode("utf-8")) > limite_corpo:
+        avisos.append("descrição reduzida para caber no limite do YouTube"
+                      + (", preservando os créditos da trilha" if credito_trilha else ""))
+        descricao = descricao.encode("utf-8")[:limite_corpo].decode("utf-8", "ignore").rstrip()
+    if credito_trilha:
+        descricao = "\n\n".join(p for p in (descricao, credito_trilha) if p)
     tags = limitar_tags(dados.get("tags") or [])
     if len(tags) < len(dados.get("tags") or []):
         avisos.append(f"tags reduzidas a {len(tags)} para caber em 500 caracteres")
@@ -203,6 +235,9 @@ def gerar(ep: Episodio) -> dict:
     }
     if anterior.get("shorts"):  # gerados pela etapa de Shorts, que roda depois
         pacote["shorts"] = anterior["shorts"]
+    for campo in ("video_id", "youtube"):
+        if campo in anterior:
+            pacote[campo] = anterior[campo]
     gravar_json(ep.saida / "publicacao.json", pacote)
     (ep.saida / "PUBLICAR.md").write_text(publicar_md(pacote), encoding="utf-8")
     log(f"[publicacao] {ep.saida / 'PUBLICAR.md'} — '{titulo}', {len(caps)} capítulos, {len(tags)} tags")

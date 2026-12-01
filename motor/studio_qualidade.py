@@ -130,7 +130,8 @@ def previsao(dados: dict, *, agora: datetime | None = None) -> dict:
     ia = cfg.get("ia") or {}
     modelo = ia.get("modelo") or imagens_ia.MODELO_PADRAO
     passos = int(_numero(ia.get("passos", 4), "Passos", 1, 8))
-    custo = imagens_ia.neurons_estimados(modelo, passos)
+    referencias = ia.get("referencias")
+    custo = imagens_ia.neurons_estimados(modelo, passos, referencias=len(referencias) if isinstance(referencias, list) else 0)
     limite = _numero(ia.get("limite_diario_neurons", imagens_ia.COTA_GRATIS * 0.95),
                     "Limite diário", 0, 1e12)
     try:

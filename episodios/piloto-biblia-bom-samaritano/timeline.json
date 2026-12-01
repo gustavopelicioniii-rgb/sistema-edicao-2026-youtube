@@ -1,0 +1,1403 @@
+{
+  "versao": 1,
+  "episodio": "piloto-biblia-bom-samaritano",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 294.857,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [
+    {
+      "arquivo": "musicas/caminho-de-jerico.wav",
+      "trilha_id": "6f99a4d9a65aa890d0f3a597",
+      "titulo": "caminho-de-jerico",
+      "inicio": 0.0,
+      "fim": 294.857,
+      "entrada": 0.0,
+      "volume_db": -26,
+      "ducking": true,
+      "fade_s": 1.5,
+      "fade_in_s": 1.5,
+      "fade_out_s": 1.5,
+      "credito": null
+    }
+  ],
+  "audio_trilha": {
+    "modo": "video",
+    "ducking_intensidade": 6,
+    "motivo": "biblioteca local, cobre a duração do vídeo"
+  },
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "m001",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 0.0,
+      "fim": 3.9,
+      "paragrafo": 1,
+      "props": {
+        "principal": "O Bom Samaritano",
+        "apoio": "Quem se fez próximo?",
+        "sobrescrito": "Lucas 10:25–37"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_6fd75c8fa4",
+          "entrada": 2.05
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 3.9,
+      "fim": 7.5,
+      "paragrafo": 1,
+      "fonte": "ia_ef7b352d10",
+      "entrada": 2.2,
+      "selecao": "clip",
+      "busca": "Traveler kneels beside roadside casualty, ancient Judea, no modern objects",
+      "confianca": 0.2771,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_7cac725137",
+          "entrada": 2.2,
+          "score": 0.273
+        }
+      ],
+      "saida": 5.8,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 7.5,
+      "fim": 13.54,
+      "paragrafo": 1,
+      "fonte": "ia_7cac725137",
+      "entrada": 0.98,
+      "selecao": "clip",
+      "busca": "Traveler kneels beside roadside casualty, ancient Judea, no modern objects",
+      "confianca": 0.273,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 7.02,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 13.54,
+      "fim": 18.28,
+      "paragrafo": 1,
+      "fonte": "ia_6fd75c8fa4",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler kneels beside roadside casualty, ancient Judea, no modern objects",
+      "confianca": 0.2861,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_ef7b352d10",
+          "entrada": 0.0,
+          "score": 0.2771
+        },
+        {
+          "fonte": "ia_7cac725137",
+          "entrada": 0.0,
+          "score": 0.273
+        }
+      ],
+      "saida": 4.74,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 18.28,
+      "fim": 24.76,
+      "paragrafo": 1,
+      "fonte": "ia_ef7b352d10",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler kneels beside roadside casualty, ancient Judea, no modern objects",
+      "confianca": 0.2771,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_7cac725137",
+          "entrada": 0.0,
+          "score": 0.273
+        }
+      ],
+      "saida": 6.48,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 24.76,
+      "fim": 29.18,
+      "paragrafo": 1,
+      "fonte": "ia_7cac725137",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler kneels beside roadside casualty, ancient Judea, no modern objects",
+      "confianca": 0.273,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 4.42,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 29.18,
+      "fim": 33.759,
+      "paragrafo": 1,
+      "fonte": "ia_6fd75c8fa4",
+      "entrada": 3.421,
+      "selecao": "clip",
+      "busca": "Traveler kneels beside roadside casualty, ancient Judea, no modern objects",
+      "confianca": 0.2861,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_ef7b352d10",
+          "entrada": 3.421,
+          "score": 0.2771
+        },
+        {
+          "fonte": "ia_7cac725137",
+          "entrada": 3.421,
+          "score": 0.273
+        }
+      ],
+      "saida": 8.0,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 33.759,
+      "fim": 37.399,
+      "paragrafo": 2,
+      "fonte": "ia_0865a468a7",
+      "entrada": 2.18,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2894,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_f39d888e63",
+          "entrada": 2.18,
+          "score": 0.2861
+        },
+        {
+          "fonte": "ia_906f89b2e8",
+          "entrada": 2.18,
+          "score": 0.2811
+        }
+      ],
+      "saida": 5.82,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 37.399,
+      "fim": 43.32,
+      "paragrafo": 2,
+      "fonte": "ia_f39d888e63",
+      "entrada": 1.04,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2861,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_906f89b2e8",
+          "entrada": 1.04,
+          "score": 0.2811
+        }
+      ],
+      "saida": 6.961,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 43.32,
+      "fim": 48.0,
+      "paragrafo": 2,
+      "fonte": "ia_906f89b2e8",
+      "entrada": 1.66,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2811,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 6.34,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 48.0,
+      "fim": 54.22,
+      "paragrafo": 2,
+      "fonte": "ia_0865a468a7",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2894,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_f39d888e63",
+          "entrada": 0.0,
+          "score": 0.2861
+        },
+        {
+          "fonte": "ia_906f89b2e8",
+          "entrada": 0.0,
+          "score": 0.2811
+        }
+      ],
+      "saida": 6.22,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 54.22,
+      "fim": 58.44,
+      "paragrafo": 2,
+      "fonte": "ia_f39d888e63",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2861,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_906f89b2e8",
+          "entrada": 0.0,
+          "score": 0.2811
+        }
+      ],
+      "saida": 4.22,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 58.44,
+      "fim": 64.16,
+      "paragrafo": 2,
+      "fonte": "ia_906f89b2e8",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2811,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 5.72,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 64.16,
+      "fim": 68.907,
+      "paragrafo": 2,
+      "fonte": "ia_0865a468a7",
+      "entrada": 3.253,
+      "selecao": "clip",
+      "busca": "Man addresses seated teacher outdoors, ancient Judea, no modern objects",
+      "confianca": 0.2894,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_f39d888e63",
+          "entrada": 3.253,
+          "score": 0.2861
+        },
+        {
+          "fonte": "ia_906f89b2e8",
+          "entrada": 3.253,
+          "score": 0.2811
+        }
+      ],
+      "saida": 8.0,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "m002",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 68.907,
+      "fim": 72.507,
+      "paragrafo": 3,
+      "props": {
+        "principal": "De Jerusalém a Jericó"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_93d0ab52ba",
+          "entrada": 2.2
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 72.507,
+      "fim": 76.3,
+      "paragrafo": 3,
+      "fonte": "ia_af0a511667",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [],
+      "saida": 3.793,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 76.3,
+      "fim": 82.2,
+      "paragrafo": 3,
+      "fonte": "ia_93d0ab52ba",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": 0.3073,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_155bfac743",
+          "entrada": 0.0,
+          "score": 0.2594
+        }
+      ],
+      "saida": 5.9,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 82.2,
+      "fim": 86.9,
+      "paragrafo": 3,
+      "fonte": "ia_8514512e05",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [],
+      "saida": 4.7,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 86.9,
+      "fim": 93.78,
+      "paragrafo": 3,
+      "fonte": "ia_93d0ab52ba",
+      "entrada": 1.12,
+      "selecao": "clip",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": 0.3073,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_155bfac743",
+          "entrada": 1.12,
+          "score": 0.2594
+        }
+      ],
+      "saida": 8.0,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 93.78,
+      "fim": 98.14,
+      "paragrafo": 3,
+      "fonte": "ia_af0a511667",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [],
+      "saida": 4.36,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 98.14,
+      "fim": 103.62,
+      "paragrafo": 3,
+      "fonte": "ia_93d0ab52ba",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": 0.3073,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_155bfac743",
+          "entrada": 0.0,
+          "score": 0.2594
+        }
+      ],
+      "saida": 5.48,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 103.62,
+      "fim": 108.522,
+      "paragrafo": 3,
+      "fonte": "ia_8514512e05",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Robed traveler passes wounded man, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [],
+      "saida": 4.902,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 108.522,
+      "fim": 112.22,
+      "paragrafo": 4,
+      "fonte": "ia_c472a2cebf",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [
+        {
+          "fonte": "ia_7042f3db00",
+          "entrada": 2.151,
+          "score": 0.2594
+        }
+      ],
+      "saida": 3.698,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 112.22,
+      "fim": 118.44,
+      "paragrafo": 4,
+      "fonte": "ia_7042f3db00",
+      "entrada": 0.89,
+      "selecao": "clip",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": 0.2594,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 7.11,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 118.44,
+      "fim": 123.14,
+      "paragrafo": 4,
+      "fonte": "ia_ae41d28334",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": 0.2711,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_7042f3db00",
+          "entrada": 0.0,
+          "score": 0.2594
+        }
+      ],
+      "saida": 4.7,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 123.14,
+      "fim": 129.82,
+      "paragrafo": 4,
+      "fonte": "ia_7042f3db00",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": 0.2594,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 6.68,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 129.82,
+      "fim": 134.3,
+      "paragrafo": 4,
+      "fonte": "ia_b0324451cb",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [
+        {
+          "fonte": "ia_7042f3db00",
+          "entrada": 3.52,
+          "score": 0.2594
+        }
+      ],
+      "saida": 4.48,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 134.3,
+      "fim": 140.1,
+      "paragrafo": 4,
+      "fonte": "ia_7042f3db00",
+      "entrada": 2.2,
+      "selecao": "clip",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": 0.2594,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 8.0,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 140.1,
+      "fim": 143.46,
+      "paragrafo": 4,
+      "fonte": "ia_44e17cfecb",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [
+        {
+          "fonte": "ia_7042f3db00",
+          "entrada": 0.0,
+          "score": 0.2594
+        }
+      ],
+      "saida": 3.36,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 143.46,
+      "fim": 146.772,
+      "paragrafo": 4,
+      "fonte": "ia_7042f3db00",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler bandages wounds beside road, ancient Judea, no modern objects",
+      "confianca": 0.2594,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 3.312,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "m003",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 146.772,
+      "fim": 150.072,
+      "paragrafo": 5,
+      "props": {
+        "principal": "Dois denários"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_df6e50d642",
+          "entrada": 2.35
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 150.072,
+      "fim": 153.9,
+      "paragrafo": 5,
+      "fonte": "ia_84a432809a",
+      "entrada": 2.086,
+      "selecao": "clip",
+      "busca": "Traveler hands innkeeper coins indoors, ancient Judea, no modern objects",
+      "confianca": 0.2803,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_44e17cfecb",
+          "entrada": 2.086,
+          "score": 0.2728
+        },
+        {
+          "fonte": "ia_dc0ebf4cc9",
+          "entrada": 2.086,
+          "score": 0.2602
+        }
+      ],
+      "saida": 5.914,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 153.9,
+      "fim": 159.94,
+      "paragrafo": 5,
+      "fonte": "ia_44e17cfecb",
+      "entrada": 0.98,
+      "selecao": "clip",
+      "busca": "Traveler hands innkeeper coins indoors, ancient Judea, no modern objects",
+      "confianca": 0.2728,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_dc0ebf4cc9",
+          "entrada": 0.98,
+          "score": 0.2602
+        }
+      ],
+      "saida": 7.02,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 159.94,
+      "fim": 164.8,
+      "paragrafo": 5,
+      "fonte": "ia_dc0ebf4cc9",
+      "entrada": 1.57,
+      "selecao": "clip",
+      "busca": "Traveler hands innkeeper coins indoors, ancient Judea, no modern objects",
+      "confianca": 0.2602,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 6.43,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 164.8,
+      "fim": 171.28,
+      "paragrafo": 5,
+      "fonte": "ia_df6e50d642",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler hands innkeeper coins indoors, ancient Judea, no modern objects",
+      "confianca": 0.2843,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_84a432809a",
+          "entrada": 0.0,
+          "score": 0.2803
+        },
+        {
+          "fonte": "ia_44e17cfecb",
+          "entrada": 0.0,
+          "score": 0.2728
+        },
+        {
+          "fonte": "ia_dc0ebf4cc9",
+          "entrada": 0.0,
+          "score": 0.2602
+        }
+      ],
+      "saida": 6.48,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v033",
+      "tipo": "clipe",
+      "inicio": 171.28,
+      "fim": 175.6,
+      "paragrafo": 5,
+      "fonte": "ia_84a432809a",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler hands innkeeper coins indoors, ancient Judea, no modern objects",
+      "confianca": 0.2803,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_44e17cfecb",
+          "entrada": 0.0,
+          "score": 0.2728
+        },
+        {
+          "fonte": "ia_dc0ebf4cc9",
+          "entrada": 0.0,
+          "score": 0.2602
+        }
+      ],
+      "saida": 4.32,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v034",
+      "tipo": "clipe",
+      "inicio": 175.6,
+      "fim": 183.102,
+      "paragrafo": 5,
+      "fonte": "ia_44e17cfecb",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler hands innkeeper coins indoors, ancient Judea, no modern objects",
+      "confianca": 0.2728,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_dc0ebf4cc9",
+          "entrada": 0.0,
+          "score": 0.2602
+        }
+      ],
+      "saida": 7.502,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "m004",
+      "tipo": "motion",
+      "template": "CartaoTitulo",
+      "inicio": 183.102,
+      "fim": 186.802,
+      "paragrafo": 6,
+      "props": {
+        "principal": "Quem se fez próximo?"
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "ia_51fc46f313",
+          "entrada": 2.15
+        }
+      },
+      "revisar": false
+    },
+    {
+      "id": "v035",
+      "tipo": "clipe",
+      "inicio": 186.802,
+      "fim": 190.56,
+      "paragrafo": 6,
+      "fonte": "ia_b7ad7950cd",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [
+        {
+          "fonte": "ia_e052567463",
+          "entrada": 2.121,
+          "score": 0.2806
+        },
+        {
+          "fonte": "ia_b7ad7950cd",
+          "entrada": 2.121,
+          "score": 0.2796
+        }
+      ],
+      "saida": 3.758,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v036",
+      "tipo": "clipe",
+      "inicio": 190.56,
+      "fim": 196.54,
+      "paragrafo": 6,
+      "fonte": "ia_e052567463",
+      "entrada": 1.01,
+      "selecao": "clip",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": 0.2806,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_b7ad7950cd",
+          "entrada": 1.01,
+          "score": 0.2796
+        }
+      ],
+      "saida": 6.99,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v037",
+      "tipo": "clipe",
+      "inicio": 196.54,
+      "fim": 201.54,
+      "paragrafo": 6,
+      "fonte": "ia_b7ad7950cd",
+      "entrada": 1.5,
+      "selecao": "clip",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": 0.2796,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 6.5,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v038",
+      "tipo": "clipe",
+      "inicio": 201.54,
+      "fim": 208.04,
+      "paragrafo": 6,
+      "fonte": "ia_51fc46f313",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": 0.3206,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_f305ce6a81",
+          "entrada": 0.0,
+          "score": 0.2874
+        },
+        {
+          "fonte": "ia_e052567463",
+          "entrada": 0.0,
+          "score": 0.2806
+        },
+        {
+          "fonte": "ia_b7ad7950cd",
+          "entrada": 0.0,
+          "score": 0.2796
+        }
+      ],
+      "saida": 6.5,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v039",
+      "tipo": "clipe",
+      "inicio": 208.04,
+      "fim": 212.42,
+      "paragrafo": 6,
+      "fonte": "ia_f305ce6a81",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": 0.2874,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_e052567463",
+          "entrada": 0.0,
+          "score": 0.2806
+        },
+        {
+          "fonte": "ia_b7ad7950cd",
+          "entrada": 0.0,
+          "score": 0.2796
+        }
+      ],
+      "saida": 4.38,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v040",
+      "tipo": "clipe",
+      "inicio": 212.42,
+      "fim": 218.16,
+      "paragrafo": 6,
+      "fonte": "ia_e052567463",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": 0.2806,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_b7ad7950cd",
+          "entrada": 0.0,
+          "score": 0.2796
+        }
+      ],
+      "saida": 5.74,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v041",
+      "tipo": "clipe",
+      "inicio": 218.16,
+      "fim": 221.899,
+      "paragrafo": 6,
+      "fonte": "ia_b7ad7950cd",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Teacher addresses listener in courtyard, ancient Judea, no modern objects",
+      "confianca": 0.2796,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 3.739,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v042",
+      "tipo": "clipe",
+      "inicio": 221.899,
+      "fim": 225.36,
+      "paragrafo": 7,
+      "fonte": "ia_8c0cea1287",
+      "entrada": 2.269,
+      "selecao": "clip",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": 0.2733,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_042c87ae63",
+          "entrada": 2.269,
+          "score": 0.2731
+        },
+        {
+          "fonte": "ia_263cd9d03b",
+          "entrada": 2.269,
+          "score": 0.272
+        }
+      ],
+      "saida": 5.73,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v043",
+      "tipo": "clipe",
+      "inicio": 225.36,
+      "fim": 231.36,
+      "paragrafo": 7,
+      "fonte": "pb_4723",
+      "entrada": 0.75,
+      "selecao": "manual",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [
+        {
+          "fonte": "ia_263cd9d03b",
+          "entrada": 1.0,
+          "score": 0.272
+        }
+      ],
+      "saida": 6.75,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v044",
+      "tipo": "clipe",
+      "inicio": 231.36,
+      "fim": 236.18,
+      "paragrafo": 7,
+      "fonte": "ia_43a6ae217d",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [],
+      "saida": 4.82,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v045",
+      "tipo": "clipe",
+      "inicio": 236.18,
+      "fim": 242.36,
+      "paragrafo": 7,
+      "fonte": "ia_8c0cea1287",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": 0.2733,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_042c87ae63",
+          "entrada": 0.0,
+          "score": 0.2731
+        },
+        {
+          "fonte": "ia_263cd9d03b",
+          "entrada": 0.0,
+          "score": 0.272
+        }
+      ],
+      "saida": 6.18,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v046",
+      "tipo": "clipe",
+      "inicio": 242.36,
+      "fim": 247.06,
+      "paragrafo": 7,
+      "fonte": "ia_43a6ae217d",
+      "entrada": 0,
+      "selecao": "manual",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "Curadoria do piloto bíblico",
+      "candidatos": [
+        {
+          "fonte": "ia_263cd9d03b",
+          "entrada": 0.0,
+          "score": 0.272
+        }
+      ],
+      "saida": 4.7,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v047",
+      "tipo": "clipe",
+      "inicio": 247.06,
+      "fim": 252.4,
+      "paragrafo": 7,
+      "fonte": "ia_263cd9d03b",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": 0.272,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 5.34,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v048",
+      "tipo": "clipe",
+      "inicio": 252.4,
+      "fim": 256.04,
+      "paragrafo": 7,
+      "fonte": "ia_8c0cea1287",
+      "entrada": 4.36,
+      "selecao": "clip",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": 0.2733,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_042c87ae63",
+          "entrada": 4.36,
+          "score": 0.2731
+        },
+        {
+          "fonte": "ia_263cd9d03b",
+          "entrada": 4.36,
+          "score": 0.272
+        }
+      ],
+      "saida": 8.0,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v049",
+      "tipo": "clipe",
+      "inicio": 256.04,
+      "fim": 259.181,
+      "paragrafo": 7,
+      "fonte": "ia_042c87ae63",
+      "entrada": 4.859,
+      "selecao": "clip",
+      "busca": "Hand reaches toward seated stranger, ancient Judea, no modern objects",
+      "confianca": 0.2731,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_263cd9d03b",
+          "entrada": 4.859,
+          "score": 0.272
+        }
+      ],
+      "saida": 8.0,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v050",
+      "tipo": "clipe",
+      "inicio": 259.181,
+      "fim": 262.66,
+      "paragrafo": 8,
+      "fonte": "ia_48b8069555",
+      "entrada": 2.26,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2786,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_1430001916",
+          "entrada": 2.26,
+          "score": 0.2629
+        },
+        {
+          "fonte": "ia_1b0e9a3f24",
+          "entrada": 2.26,
+          "score": 0.2535
+        }
+      ],
+      "saida": 5.739,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v051",
+      "tipo": "clipe",
+      "inicio": 262.66,
+      "fim": 268.64,
+      "paragrafo": 8,
+      "fonte": "ia_1430001916",
+      "entrada": 1.01,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2629,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "ia_1b0e9a3f24",
+          "entrada": 1.01,
+          "score": 0.2535
+        }
+      ],
+      "saida": 6.99,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v052",
+      "tipo": "clipe",
+      "inicio": 268.64,
+      "fim": 273.1,
+      "paragrafo": 8,
+      "fonte": "ia_1b0e9a3f24",
+      "entrada": 1.77,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2535,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 6.23,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v053",
+      "tipo": "clipe",
+      "inicio": 273.1,
+      "fim": 279.46,
+      "paragrafo": 8,
+      "fonte": "ia_48b8069555",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2786,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_1430001916",
+          "entrada": 0.0,
+          "score": 0.2629
+        },
+        {
+          "fonte": "ia_1b0e9a3f24",
+          "entrada": 0.0,
+          "score": 0.2535
+        }
+      ],
+      "saida": 6.36,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v054",
+      "tipo": "clipe",
+      "inicio": 279.46,
+      "fim": 283.84,
+      "paragrafo": 8,
+      "fonte": "ia_1430001916",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2629,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_1b0e9a3f24",
+          "entrada": 0.0,
+          "score": 0.2535
+        }
+      ],
+      "saida": 4.38,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v055",
+      "tipo": "clipe",
+      "inicio": 283.84,
+      "fim": 289.5,
+      "paragrafo": 8,
+      "fonte": "ia_1b0e9a3f24",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2535,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [],
+      "saida": 5.66,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v056",
+      "tipo": "clipe",
+      "inicio": 289.5,
+      "fim": 294.857,
+      "paragrafo": 8,
+      "fonte": "ia_48b8069555",
+      "entrada": 2.643,
+      "selecao": "clip",
+      "busca": "Traveler supports injured man indoors, ancient Judea, no modern objects",
+      "confianca": 0.2786,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "ia_1430001916",
+          "entrada": 2.643,
+          "score": 0.2629
+        },
+        {
+          "fonte": "ia_1b0e9a3f24",
+          "entrada": 2.643,
+          "score": 0.2535
+        }
+      ],
+      "saida": 8.0,
+      "movimento": "deriva_esq"
+    }
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio).",
+  "direcao_visual": {
+    "versao": 1,
+    "estilo": "explicador-visual",
+    "motor": "algoritmo"
+  },
+  "mistura": {
+    "alvo_imagens_pct": 78,
+    "origem_imagens": "ia",
+    "imagens_pct": 100.0,
+    "imagens_s": 280.36,
+    "clipes_s": 280.36
+  },
+  "para_revisar": []
+}

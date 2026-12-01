@@ -1,0 +1,23 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "Como um navio de aço consegue flutuar? Abra com a pergunta de um parafuso de aço que afunda e um cargueiro que flutua. Explique com clareza: quando o navio flutua em equilíbrio, o empuxo da água equilibra o peso do navio, e o peso da água deslocada é igual ao peso dele. Mostre um teste mental com folha de papel-alumínio. Use quatro ou cinco parágrafos, linguagem brasileira natural e buscas concretas como cargo ship water, ocean container ship, steel bolt close up, foil boat floating. Evite datas e números sem fonte.",
+  "sobrescrever_perfil": {
+    "estilo_video": {
+      "id": "explicador-visual",
+      "motor": "algoritmo",
+      "formato": "horizontal"
+    },
+    "estudio": {
+      "midia": {
+        "mistura": {
+          "imagens_pct": 30.0,
+          "origem_imagens": "ia"
+        }
+      }
+    }
+  },
+  "estudio": {
+    "tema": "Como um navio de aço consegue flutuar? Abra com a pergunta de um parafuso de aço que afunda e um cargueiro que flutua. Explique com clareza: quando o navio flutua em equilíbrio, o empuxo da água equilibra o peso do navio, e o peso da água deslocada é igual ao peso dele. Mostre um teste mental com folha de papel-alumínio. Use quatro ou cinco parágrafos, linguagem brasileira natural e buscas concretas como cargo ship water, ocean container ship, steel bolt close up, foil boat floating. Evite datas e números sem fonte.",
+    "duracao_min": 1.15
+  }
+}

@@ -35,6 +35,31 @@ fechar a janela do `Estudio.cmd` desliga o painel. Pela linha de comando:
 .\fv.ps1 produzir --canal meu-canal --tema "Como funciona um porta-aviões" --duracao 8
 ```
 
+**Revisão antes da exportação.** Na tela Nova produção, escolha **Explicador visual** para destacar medidas,
+cronologias e trechos sobre empuxo ou **Documentário de arquivo** para mostrar cronologias e a origem registrada
+das imagens de arquivo. Por padrão, esses estilos preparam um vídeo de até 20 segundos, títulos e capas JPEG
+para aprovação. A narração e a montagem servem de base para a prévia. A exportação completa começa após
+**Aprovar e exportar**. No storyboard, **Aprovar e travar** protege a cena e as duas bordas de corte.
+Use **Salvar aprovações** para guardar as travas sem renderizar de novo.
+
+Para usar a mesma etapa pela linha de comando, adicione `--estilo explicador-visual --revisar-abertura` a
+`produzir`. Consulte as opções com `.\fv.ps1 abertura <episodio>`. Aprove a opção selecionada usando
+`abertura <episodio> --aprovar --versao <versao> --titulo "<titulo>" --capa thumbnail_1.jpg`. Depois execute
+`produzir <episodio> --de render` para exportar o pacote completo.
+
+**Roteiro pelo GPT.** Com uma sessão da conta ChatGPT ativa no Codex, **GPT (conta ChatGPT)** aparece
+selecionado em Nova produção. Confira a conexão em Configurações. O estúdio usa o login oficial e os
+limites da conta. Pela linha de comando, selecione `--llm codex`. A voz **Piper** roda localmente.
+Na mistura de imagens, escolha **IA** para reservar parte da produção às imagens geradas pela Cloudflare
+e deixe o restante ser escolhido do acervo ou dos bancos habilitados.
+
+**Documentário / Vox.** Selecione o estilo em Nova produção ou use `--estilo documentario-vox`.
+O estúdio alterna recortes de imagem, colagens em papel e mudanças de enquadramento. O título e os capítulos
+do roteiro dão os rótulos das colagens. Quando há fontes de arquivo identificadas, o corte mostra o crédito
+cadastrado. Para escolher o rótulo de um trecho,
+adicione `@destaque: Texto | Data ou seção | Crédito da imagem` antes do parágrafo. O render das colagens
+usa o Remotion e o FFmpeg que já vêm sendo usados no estúdio.
+
 | Etapa | O que faz | Arquivos |
 |---|---|---|
 | `canal` | mede ritmo de cortes, paleta, movimento de câmera, velocidade da fala e duração; com LLM, escreve o guia de estilo do roteiro (padrões, nunca o conteúdo) | `perfis/<canal>.json`, `perfis/estilos/<canal>.md` |

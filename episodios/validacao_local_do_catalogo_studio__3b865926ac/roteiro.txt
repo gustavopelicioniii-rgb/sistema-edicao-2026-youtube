@@ -1,0 +1,19 @@
+// Roteiro gerado por 'fv roteiro' (local/claude-opus-5-5) em 2026-11-28 20:43.
+// Tema: (da referência)
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: us_mat_8af9f6f8adda83c1263b
+@busca: documentary b-roll footage
+O primeiro trecho mostra uma cor vermelha. Observe a diferença entre as três imagens.
+
+// fv midia
+@fontes: us_mat_a01620365c9d04985a7d
+@busca: documentary b-roll footage
+Agora veremos um fundo azul. Ele ocupa toda a largura da tela por alguns segundos.
+
+// fv midia
+@fontes: us_mat_7e6f135d6192388b0507
+@busca: documentary b-roll footage
+Por fim entra o fundo verde. Isso encerra nosso teste de montagem com imagens locais.

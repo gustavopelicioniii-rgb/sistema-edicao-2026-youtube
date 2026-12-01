@@ -270,8 +270,9 @@ class ImagensIA:
             prompt = imagens_ia.prompt_de_cena(consulta, self.cfg.get("estilo"), k)
             out.append({"provedor": self.nome, "id": f"{self.prefixo}_{hash_curto({'p': prompt, 'm': self.cfg['modelo']})}",
                         "prompt": prompt, "modelo": self.cfg["modelo"], "passos": int(self.cfg["passos"]),
+                        "referencias": self.cfg.get("referencias") or [],
                         "pagina": None, "autor": None, "gerada_por_ia": True,
-                        "licenca": "imagem gerada por IA (Cloudflare Workers AI, FLUX.1 schnell — Apache 2.0)"})
+                        "licenca": "imagem gerada por IA (Cloudflare Workers AI)"})
         return out
 
 
@@ -279,9 +280,10 @@ def gerar_clipe_ia(ep: Episodio, perfil: dict, c: dict, k: int) -> None:
     from . import imagens_ia
     from .episodio import FORMATOS
     W, H = FORMATOS[perfil["formato"]]
+    referencias = {"referencias": c["referencias"]} if c.get("referencias") else {}
     img = imagens_ia.gerar_imagem(c["prompt"], ep.trabalho / "imagens_ia" / f"{c['id']}.jpg", c["modelo"], c["passos"],
                                   limite_diario=float((perfil["estudio"]["midia"].get("ia") or {}).get(
-                                      "limite_diario_neurons", imagens_ia.COTA_GRATIS * 0.95)))
+                                      "limite_diario_neurons", imagens_ia.COTA_GRATIS * 0.95)), **referencias)
     dur = max(4.0, min(8.0, float(perfil["ritmo"]["take_max_s"]) + 0.5))
     movimento = None
     if not (perfil.get("efeitos") or {}).get("movimentos"):  # sem movimento no perfil, imagem parada fica sem vida
@@ -401,6 +403,11 @@ def preparar(ep: Episodio, forcar: bool = False) -> dict:
     if not pars:
         raise ErroFluxo(f"roteiro vazio: {ep.roteiro}")
     texto_roteiro = ep.roteiro.read_text(encoding="utf-8")
+    from . import lote_montagem
+    material = lote_montagem.candidatos(ep, [p["texto"] for p in pars])
+    if perfil.get("estilo_video", {}).get("somente_proprio"):
+        return lote_montagem.preparar(ep, perfil, texto_roteiro, material)
+    material = lote_montagem.fontes(ep, perfil, material)
     manuais = fontes_manuais(texto_roteiro)
     textos = [p["texto"] for p in pars]
     alternativas = {}
@@ -476,19 +483,25 @@ def preparar(ep: Episodio, forcar: bool = False) -> dict:
             continue
         precisa = precisas[i]
         atual = meta["paragrafos"].get(str(i))
-        if (atual and atual.get("busca") == busca and atual.get("mistura") == assin
+        if (not material.get(i) and atual and atual.get("busca") == busca and atual.get("mistura") == assin
                 and len(atual.get("fontes", [])) >= min(precisa, atual.get("precisa", 0))
                 and all(_existe(ep, meta["itens"].get(f)) for f in atual["fontes"])):
             continue
         if atual:
             usados -= set(atual.get("fontes", []))
         if ativos is None:
-            ativos = provedores(perfil, cache_api)
+            try:
+                ativos = provedores(perfil, cache_api)
+            except ErroFluxo:
+                if not any(material.values()):
+                    raise
+                ativos = []
         consultas = [busca, alternativas.get(i, "")]
         # imagens enviadas por você para este parágrafo continuam nele (e contam como material já escolhido)
         escolhidos = [{**meta["itens"][f], "busca": busca} for f in (atual or {}).get("fontes", [])
                       if f.startswith("us_") and f in meta["itens"] and _existe(ep, meta["itens"][f])
                       and mistura.usa_usuario(mist)]
+        escolhidos = material.get(i, []) + [c for c in escolhidos if c["id"] not in {m["id"] for m in material.get(i, [])}]
         if mist is None:
             completar(escolhidos, consultas, ativos, precisa)
         else:
@@ -500,7 +513,7 @@ def preparar(ep: Episodio, forcar: bool = False) -> dict:
             # faltou vídeo (ou imagem): o outro tipo completa, para o parágrafo não ficar sem material
             if len(escolhidos) < precisa and mist["pct"] > 0 and mistura.usa_ia(mist) and provedor_ia():
                 completar(escolhidos, consultas, [ia_prov], precisa)
-            if not escolhidos and provedor_ia():
+            if not escolhidos and mistura.usa_ia(mist) and provedor_ia():
                 completar(escolhidos, consultas, [ia_prov], 1)
         for c in escolhidos:
             usados.add(c["id"])
@@ -569,42 +582,11 @@ def preparar(ep: Episodio, forcar: bool = False) -> dict:
     return meta
 
 
-EXT_AUDIO = {".wav", ".mp3", ".m4a", ".flac", ".ogg"}
-
-
 def preparar_trilhas(ep: Episodio, perfil: dict, maximo: int = 3) -> list[dict]:
-    """Se musicas/ do episódio está vazia, copia até 3 trilhas da biblioteca do canal (estudio.trilhas).
-    A escolha varia por episódio (rodízio pelo nome) para os vídeos não terem sempre a mesma música.
-    Trilhas com "uso_comercial": false no _licenca.json ficam fora de canais monetizados."""
-    import shutil
-    ep.musicas_dir.mkdir(parents=True, exist_ok=True)
-    registro = ep.trabalho / "trilhas.json"
-    existentes = sorted(p.name for p in ep.musicas_dir.iterdir() if p.suffix.lower() in EXT_AUDIO)
-    if existentes:
-        salvas = {t["arquivo"]: t for t in ler_json(registro, [])}
-        return [salvas.get(n, {"arquivo": n, "origem": None, "licenca": "do episódio"}) for n in existentes]
-    raizes = pastas_da_lista(perfil["estudio"].get("trilhas"))
-    monetizado = bool(perfil["estudio"].get("monetizado", True))
-    arquivos = []
-    for q in raizes:
-        for a in sorted(q.rglob("*")):
-            if a.suffix.lower() in EXT_AUDIO and not (monetizado and licenca_de(a, raizes).get("uso_comercial") is False):
-                arquivos.append(a)
-    if not arquivos:
-        log("[midia] sem trilha: coloque músicas em fluxo-video/trilhas (ou em musicas/ do episódio)")
-        return []
-    k = int(hash_curto(ep.nome), 16) % len(arquivos)
-    escolhidas = [arquivos[(k + i) % len(arquivos)] for i in range(min(maximo, len(arquivos)))]
-    info = []
-    for n, a in enumerate(escolhidas, 1):
-        destino = ep.musicas_dir / f"{n:02d}_{a.name}"
-        shutil.copy2(a, destino)
-        lic = licenca_de(a, raizes)
-        info.append({"arquivo": destino.name, "original": str(a), "origem": lic.get("origem"), "site": lic.get("site"),
-                     "licenca": lic.get("licenca") or "biblioteca própria"})
-    gravar_json(registro, info)
-    log(f"[midia] trilha(s) da biblioteca: {', '.join(t['arquivo'] for t in info)}")
-    return info
+    """Resolve a trilha local para a etapa de mídia."""
+    from .trilhas import preparar
+
+    return preparar(ep, perfil, maximo=maximo)
 
 
 def _existe(ep: Episodio, item: dict | None) -> bool:

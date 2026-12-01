@@ -1,0 +1,136 @@
+[
+  {
+    "id": "cartao_titulo",
+    "nome": "Cartão de título",
+    "quando_usar": "Apresentar um capítulo.",
+    "quando_evitar": "Quando a informação já está visível no take.",
+    "duracao_min": 1,
+    "duracao_max": 15,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 46
+        },
+        "apoio": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fundo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "texto"
+      ]
+    },
+    "exemplo": {
+      "texto": "A cidade e o porto",
+      "apoio": "Arquivo municipal"
+    },
+    "midias": [
+      "fundo"
+    ]
+  },
+  {
+    "id": "cartao_data",
+    "nome": "Cartão de data",
+    "quando_usar": "Situar um evento no tempo.",
+    "quando_evitar": "Quando a informação já está visível no take.",
+    "duracao_min": 1,
+    "duracao_max": 15,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "apoio": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fundo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "texto"
+      ]
+    },
+    "exemplo": {
+      "texto": "1984",
+      "apoio": "Arquivo municipal"
+    },
+    "midias": [
+      "fundo"
+    ]
+  },
+  {
+    "id": "comparacao",
+    "nome": "Comparação",
+    "quando_usar": "Confrontar duas fontes visuais.",
+    "quando_evitar": "Quando a informação já está visível no take.",
+    "duracao_min": 1,
+    "duracao_max": 15,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "esquerda": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "direita": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "rotulos": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "esquerda",
+        "direita",
+        "rotulos"
+      ]
+    },
+    "exemplo": {
+      "esquerda": "mat_01",
+      "direita": "mat_02",
+      "rotulos": [
+        "Antes",
+        "Depois"
+      ]
+    },
+    "midias": [
+      "esquerda",
+      "direita"
+    ]
+  }
+]

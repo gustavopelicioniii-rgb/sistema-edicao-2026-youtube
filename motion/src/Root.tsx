@@ -2,6 +2,9 @@ import React from "react";
 import { CalculateMetadataFunction, Composition } from "remotion";
 import { Comparacao } from "./Comparacao";
 import { Cartao } from "./Cartao";
+import { DiagramaEmpuxo, EmpuxoProps } from "./DiagramaEmpuxo";
+import { Habilidade, HabilidadeProps } from "./Habilidade";
+import { IlustracaoNarrada, IlustracaoNarradaProps } from "./IlustracaoNarrada";
 import { BaseProps, CartaoProps, ComparacaoProps, temaPadrao } from "./tema";
 
 // Duração, tamanho e fps vêm das props (o motor passa via --props),
@@ -22,6 +25,16 @@ const CartaoTitulo: React.FC<CartaoProps> = (p) => <Cartao {...p} variante="titu
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="IlustracaoNarrada" component={IlustracaoNarrada}
+      calculateMetadata={meta<IlustracaoNarradaProps>()} defaultProps={{...base, cenas: []}}
+      durationInFrames={150} fps={30} width={1920} height={1080} />
+    <Composition id="DiagramaEmpuxo" component={DiagramaEmpuxo}
+      calculateMetadata={meta<EmpuxoProps>()}
+      defaultProps={{...base, titulo:"Por que o navio flutua?", empuxo:"Empuxo", peso:"Peso"}}
+      durationInFrames={150} fps={30} width={1920} height={1080} />
+    <Composition id="Habilidade" component={Habilidade} calculateMetadata={meta<HabilidadeProps>()}
+      defaultProps={{...base, habilidade:"texto_cinetico", texto:"Título de exemplo"}}
+      durationInFrames={150} fps={30} width={1920} height={1080} />
     <Composition
       id="Comparacao"
       component={Comparacao}

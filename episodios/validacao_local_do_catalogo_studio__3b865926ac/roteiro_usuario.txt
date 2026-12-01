@@ -1,0 +1,5 @@
+O primeiro trecho mostra uma cor vermelha. Observe a diferença entre as três imagens.
+
+Agora veremos um fundo azul. Ele ocupa toda a largura da tela por alguns segundos.
+
+Por fim entra o fundo verde. Isso encerra nosso teste de montagem com imagens locais.

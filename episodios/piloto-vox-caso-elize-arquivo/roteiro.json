@@ -1,0 +1,155 @@
+{
+  "ganchos": [
+    {
+      "formula": "the-question",
+      "texto": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, foi lida a sentença do caso Elize Matsunaga. Por que a pena pelo homicídio mudou em dois mil e dezenove? Para responder, é preciso olhar para o efeito da confissão no cálculo. Na madrugada em que o júri terminou, o Tribunal de Justiça de São Paulo anunciou dezenove anos, onze meses e um dia como pena total. Esse número reunia duas condenações. A origem de cada parcela ajuda a entender o que os tribunais examinaram depois.",
+      "nota": 41,
+      "faixa": "fraca",
+      "propriedades": {
+        "especificidade": 74,
+        "fala_com_voce": 26,
+        "em_jogo": 36,
+        "curiosidade": 24,
+        "tamanho": 100
+      },
+      "mais_fraca": "curiosidade",
+      "como_melhorar": "corte a metade da frase que já responde a pergunta",
+      "trecho": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, foi lida a sentença do caso Elize Matsunaga."
+    },
+    {
+      "formula": "the-receipt",
+      "texto": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, a sentença de Elize Matsunaga fixou um total de dezenove anos, onze meses e um dia. A decisão de dois mil e dezenove trouxe outra cifra. A que parte da sentença ela correspondia? O Tribunal de Justiça de São Paulo divulgou a pena inicial depois de sete dias de júri. O alcance daquele total fica mais claro quando se acompanha o que os jurados decidiram e o que o juiz precisou calcular a partir do veredito.",
+      "nota": 39,
+      "faixa": "fraca",
+      "propriedades": {
+        "especificidade": 100,
+        "fala_com_voce": 26,
+        "em_jogo": 36,
+        "curiosidade": 24,
+        "tamanho": 58
+      },
+      "mais_fraca": "curiosidade",
+      "como_melhorar": "corte a metade da frase que já responde a pergunta",
+      "trecho": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, a sentença de Elize Matsunaga fixou um total de dezenove anos, onze meses e um dia."
+    },
+    {
+      "formula": "the-teardown",
+      "texto": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, a sentença de Elize Matsunaga reuniu duas condenações num total. Qual dessas parcelas mudou em dois mil e dezenove? As decisões mostram onde a confissão entrou no cálculo e a qual crime se aplicou a revisão. O tribunal paulista anunciou uma pena inicial de dezenove anos, onze meses e um dia. Para chegar a ela, o juiz partiu das respostas que os jurados deram ao fim de sete dias de julgamento. A história dessas respostas começa anos antes.",
+      "nota": 41,
+      "faixa": "fraca",
+      "propriedades": {
+        "especificidade": 74,
+        "fala_com_voce": 26,
+        "em_jogo": 36,
+        "curiosidade": 24,
+        "tamanho": 100
+      },
+      "mais_fraca": "curiosidade",
+      "como_melhorar": "corte a metade da frase que já responde a pergunta",
+      "trecho": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, a sentença de Elize Matsunaga reuniu duas condenações num total."
+    }
+  ],
+  "paragrafos": [
+    {
+      "capitulo": "",
+      "texto": "Em cinco de dezembro de dois mil e dezesseis, no Fórum da Barra Funda, a leitura da sentença encerrou o júri de Elize Matsunaga. O que mudou na pena em dois mil e dezenove? A resposta está no cálculo de uma das condenações anunciadas naquela madrugada. O Tribunal de Justiça de São Paulo divulgou uma pena inicial total de dezenove anos, onze meses e um dia. Para entender como se chegou a esse número, vale voltar ao início do processo e acompanhar o que coube ao juiz, aos jurados e aos tribunais superiores.",
+      "busca": "empty Brazilian courtroom rows of wooden benches",
+      "busca_alternativa": "quiet courthouse interior with empty benches"
+    },
+    {
+      "capitulo": "O caminho ao júri",
+      "texto": "Em dezenove de maio de dois mil e doze, Marcos Kitano Matsunaga foi morto por Elize no apartamento do casal, em São Paulo. Ela confessou a autoria e, em agosto de dois mil e treze, foi pronunciada. Pronúncia é a decisão em que o juiz verifica se há prova de que o crime ocorreu e indícios suficientes de que a pessoa acusada o cometeu. Com essa decisão, a acusação pode seguir para o Tribunal do Júri. A decisão sobre a culpa fica para o julgamento, quando os jurados ouvirão a acusação e a defesa.",
+      "busca": "Sao Paulo skyline above residential apartment buildings",
+      "busca_alternativa": "distant skyline over Brazilian residential district"
+    },
+    {
+      "capitulo": "Sete dias de júri",
+      "texto": "O julgamento na Barra Funda durou sete dias. No Tribunal do Júri, cidadãos convocados para atuar como jurados ouvem as partes, acompanham a apresentação das provas e votam em perguntas sobre a acusação. Essas respostas formam o veredito. Com base nelas, o juiz que preside a sessão redige a sentença e, quando há condenação, fixa a pena. Essa divisão de responsabilidades ajuda a acompanhar o caso de Elize. O que os jurados decidiram sobre as circunstâncias do homicídio abriu caminho para o cálculo que o juiz apresentou ao fim da sessão.",
+      "busca": "empty jury seating inside Brazilian courtroom",
+      "busca_alternativa": "wooden chairs beside empty courtroom aisle"
+    },
+    {
+      "capitulo": "",
+      "texto": "Uma das perguntas era sobre as qualificadoras. Qualificadora é uma circunstância prevista em lei que, quando reconhecida, muda o enquadramento do crime e a faixa de pena aplicável. No caso, os jurados acolheram uma das três qualificadoras propostas pela acusação. Foi a que diz respeito à impossibilidade de defesa da vítima. Com isso, Elize foi condenada por homicídio qualificado. O julgamento também resultou em condenação por destruição e ocultação de cadáver. A pena inicial anunciada pelo tribunal paulista reunia as parcelas correspondentes a essas duas condenações em um único total.",
+      "busca": "closed paper case files on wooden shelf",
+      "busca_alternativa": "unmarked folders stacked inside office cabinet"
+    },
+    {
+      "capitulo": "O cálculo da pena",
+      "texto": "O nome jurídico do cálculo que transforma a condenação em um tempo de prisão é dosimetria. O juiz parte da faixa de pena prevista para o crime e estabelece um valor inicial, chamado pena base. Depois, examina fatores que podem pesar em sentidos diferentes. Os que podem aumentar a pena são chamados de agravantes, e os que podem reduzi-la são as atenuantes. Conforme o caso, ainda há outros ajustes previstos em lei. No processo de Elize, a revisão em dois mil e dezenove passou justamente pela etapa em que se consideram as atenuantes.",
+      "busca": "desk lamp illuminating stacked unmarked paper folders",
+      "busca_alternativa": "closed folders beside lamp on desk"
+    },
+    {
+      "capitulo": "A revisão no tribunal",
+      "texto": "Em dois mil e dezenove, a Quinta Turma do Superior Tribunal de Justiça examinou o habeas corpus de número quatrocentos e cinquenta mil duzentos e um. O tribunal reconheceu a atenuante da confissão espontânea. Na prática, isso significou dar à admissão de autoria o efeito de atenuante no cálculo da pena pelo homicídio qualificado. Essa parcela ficou em dezesseis anos e três meses. O número anunciado na Barra Funda em dois mil e dezesseis, por sua vez, era o total inicial, que incluía também a condenação por destruição e ocultação de cadáver.",
+      "busca": "close up of closed folders on courthouse desk",
+      "busca_alternativa": "paper folders resting beside office window"
+    },
+    {
+      "capitulo": "O pedido no Supremo",
+      "texto": "A defesa ainda pediu que o Supremo Tribunal Federal voltasse a examinar a dosimetria. Em outubro de dois mil e dezenove, a Segunda Turma rejeitou o recurso da defesa e confirmou a decisão que havia negado esse pedido. O que estava em discussão ali era a possibilidade de reexaminar o cálculo da pena. Para acompanhar a sequência, basta identificar o que cada tribunal fez naquele ano. O Superior Tribunal de Justiça reconheceu a atenuante e refez a conta do homicídio. O Supremo rejeitou o pedido para voltar a discutir a dosimetria.",
+      "busca": "modern Brazilian civic building facade from below",
+      "busca_alternativa": "quiet civic building exterior in daylight"
+    },
+    {
+      "capitulo": "",
+      "texto": "A leitura da sentença na Barra Funda encerrou a etapa do júri. A decisão de dois mil e dezenove mudou quanto da pena correspondia ao homicídio qualificado. Entre esses momentos, a pronúncia encaminhou a acusação para julgamento, os jurados decidiram sobre o crime e suas circunstâncias, e o juiz fixou a duração da pena. O Superior Tribunal de Justiça reviu uma parte desse cálculo ao reconhecer o efeito da confissão. É essa diferença de alcance que explica os dois números. Um registra o total inicial anunciado na sentença. O outro indica a parcela revista pelo homicídio.",
+      "busca": "empty Brazilian courthouse corridor in soft daylight",
+      "busca_alternativa": "sunlight across quiet civic building corridor"
+    }
+  ],
+  "clima": "documental",
+  "titulos": [
+    "Caso Elize Matsunaga e a revisão da pena",
+    "Elize Matsunaga, do júri à revisão da pena",
+    "Caso Elize Matsunaga, o que mudou em 2019?",
+    "Elize Matsunaga e os dois números da condenação",
+    "Caso Elize Matsunaga, como a pena foi calculada?"
+  ],
+  "descricao": "O caso Elize Matsunaga chegou ao Tribunal do Júri em 2016, quatro anos após a morte de Marcos Kitano Matsunaga em São Paulo. O documentário acompanha a pronúncia, o julgamento de sete dias no Fórum da Barra Funda e a sentença anunciada pelo Tribunal de Justiça de São Paulo.\n\nEm 2019, o Superior Tribunal de Justiça reconheceu a atenuante da confissão espontânea e reviu a pena pelo homicídio qualificado. O vídeo explica o que é dosimetria, por que a pena total inicial e a parcela revista têm alcances diferentes e o que a Segunda Turma do Supremo Tribunal Federal decidiu sobre o pedido da defesa.",
+  "tags": [
+    "caso Elize Matsunaga",
+    "julgamento Elize Matsunaga",
+    "Marcos Kitano Matsunaga",
+    "júri Elize Matsunaga 2016",
+    "revisão da pena Elize Matsunaga 2019",
+    "Fórum da Barra Funda",
+    "Tribunal do Júri",
+    "pronúncia criminal",
+    "homicídio qualificado",
+    "dosimetria da pena",
+    "atenuante da confissão espontânea",
+    "HC 450201",
+    "STF Elize Matsunaga"
+  ],
+  "thumbnail": {
+    "texto": "A *CONTA* MUDOU",
+    "busca": "closed paper case file foreground empty Brazilian courtroom"
+  },
+  "gancho": {
+    "formula": "original",
+    "nota": 41,
+    "faixa": "fraca",
+    "propriedades": {
+      "especificidade": 74,
+      "fala_com_voce": 26,
+      "em_jogo": 36,
+      "curiosidade": 24,
+      "tamanho": 100
+    },
+    "mais_fraca": "curiosidade",
+    "como_melhorar": "corte a metade da frase que já responde a pergunta",
+    "trocou": false,
+    "nota_original": 41
+  },
+  "_gerado": {
+    "provedor": "codex",
+    "modelo": "padrão da conta",
+    "data": "2026-11-29 12:02",
+    "tema": "Caso Elize Matsunaga: da morte de Marcos ao júri e à revisão da pena. Documentário jornalístico sóbrio em pt-BR. 735 a 755 palavras narradas em 8 parágrafos com pelo menos 85 palavras cada para cinco minutos. Comece em 5 de dezembro de 2016, na leitura da sentença no Fórum da Barra Funda, e abra a pergunta sobre o que mudou em 2019. Marcos Kitano Matsunaga foi morto por Elize em 19 de maio de 2012, no apartamento do casal em São Paulo. Diga de modo breve que ela confessou a autoria e foi pronunciada em agosto de 2013, sem descrever atos violentos ou procedimentos. O júri de 2016 durou sete dias. O TJSP anunciou pena inicial total de 19 anos, 11 meses e um dia. O júri acolheu uma das três qualificadoras propostas, a que diz respeito à impossibilidade de defesa da vítima, e houve condenação também por destruição e ocultação de cadáver. Em 2019 o STJ reconheceu a atenuante de confissão espontânea e fixou 16 anos e 3 meses na parcela relativa ao homicídio qualificado no HC 450.201. Identifique os diferentes escopos dos números e não apresente 16 anos e 3 meses como total combinado. Em outubro de 2019 a Segunda Turma do STF negou pedido da defesa de reexaminar a dosimetria. Explique em português simples o que é pronúncia, júri, qualificadora e dosimetria. Evite pormenores da violência, arma, método, reencenação, motives presumidos, nomes de familiares, relatos privados, situação carcerária atual, leis novas e diálogos inventados. Referências do roteiro somente TJSP, acórdão do STJ e comunicado do STF, parafraseados. Para image search, use frases em inglês com objetos neutros: Sao Paulo skyline, empty Brazilian court, paper case file, typewriter desk, abstract civic building. Nada de pessoas reconhecíveis, armas, crime scene, cadáveres, datas escritas ou fake court documents. Crie capítulos em português e capa curta, tom de documentário, sem CTA.",
+    "referencia": null,
+    "palavras": 740,
+    "duracao_estimada_min": 5.0
+  }
+}

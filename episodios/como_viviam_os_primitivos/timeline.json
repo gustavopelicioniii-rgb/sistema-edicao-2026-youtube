@@ -1,0 +1,6427 @@
+{
+  "versao": 1,
+  "episodio": "como_viviam_os_primitivos",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 744.918,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "audio_trilha": {
+    "modo": "video",
+    "ducking_intensidade": 6,
+    "motivo": "sem faixa elegível na biblioteca"
+  },
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 3.09,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 1.042,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2772,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_192687",
+          "entrada": 26.909,
+          "score": 0.2686
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 21.735,
+          "score": 0.2656
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 6.215,
+          "score": 0.2635
+        }
+      ],
+      "saida": 4.132,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 3.09,
+      "fim": 4.79,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 27.604,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2686,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_192687",
+          "entrada": 22.43,
+          "score": 0.2656
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 6.91,
+          "score": 0.2635
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 12.083,
+          "score": 0.2537
+        }
+      ],
+      "saida": 29.304,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.79,
+      "fim": 9.81,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 20.77,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2656,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_192687",
+          "entrada": 5.25,
+          "score": 0.2635
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 10.423,
+          "score": 0.2537
+        }
+      ],
+      "saida": 25.79,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 9.81,
+      "fim": 12.27,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 6.53,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2635,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_192687",
+          "entrada": 11.704,
+          "score": 0.2537
+        }
+      ],
+      "saida": 8.99,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 12.27,
+      "fim": 16.45,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 10.843,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2537,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 15.023,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 16.45,
+      "fim": 17.73,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2772,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_192687",
+          "entrada": 25.867,
+          "score": 0.2686
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 20.693,
+          "score": 0.2656
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 5.173,
+          "score": 0.2635
+        }
+      ],
+      "saida": 1.28,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 17.73,
+      "fim": 19.055,
+      "paragrafo": 1,
+      "fonte": "pb_192687",
+      "entrada": 25.867,
+      "selecao": "clip",
+      "busca": "prehistoric campfire reenactment at dusk",
+      "confianca": 0.2686,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_192687",
+          "entrada": 20.693,
+          "score": 0.2656
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 5.173,
+          "score": 0.2635
+        },
+        {
+          "fonte": "pb_192687",
+          "entrada": 10.347,
+          "score": 0.2537
+        }
+      ],
+      "saida": 27.192,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 19.055,
+      "fim": 22.05,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 15.844,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.287,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_57647",
+          "entrada": 10.889,
+          "score": 0.2867
+        },
+        {
+          "fonte": "pb_57647",
+          "entrada": 5.934,
+          "score": 0.282
+        },
+        {
+          "fonte": "pb_57647",
+          "entrada": 0.98,
+          "score": 0.2759
+        }
+      ],
+      "saida": 18.839,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 22.05,
+      "fim": 23.73,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 11.547,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.2867,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_57647",
+          "entrada": 6.592,
+          "score": 0.282
+        },
+        {
+          "fonte": "pb_57647",
+          "entrada": 1.638,
+          "score": 0.2759
+        }
+      ],
+      "saida": 13.227,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 23.73,
+      "fim": 29.01,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 4.955,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.282,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_57647",
+          "entrada": 0.0,
+          "score": 0.2759
+        }
+      ],
+      "saida": 10.235,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 29.01,
+      "fim": 31.75,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 1.108,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.2759,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 3.848,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 31.75,
+      "fim": 36.29,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 14.864,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.287,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_57647",
+          "entrada": 9.909,
+          "score": 0.2867
+        },
+        {
+          "fonte": "pb_57647",
+          "entrada": 4.955,
+          "score": 0.282
+        },
+        {
+          "fonte": "pb_57647",
+          "entrada": 0.0,
+          "score": 0.2759
+        }
+      ],
+      "saida": 19.404,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 36.29,
+      "fim": 37.95,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 9.909,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.2867,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_57647",
+          "entrada": 4.955,
+          "score": 0.282
+        },
+        {
+          "fonte": "pb_57647",
+          "entrada": 0.0,
+          "score": 0.2759
+        }
+      ],
+      "saida": 11.569,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 37.95,
+      "fim": 41.227,
+      "paragrafo": 2,
+      "fonte": "pb_57647",
+      "entrada": 4.955,
+      "selecao": "clip",
+      "busca": "dawn mist over river woodland meadow",
+      "confianca": 0.282,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_57647",
+          "entrada": 0.0,
+          "score": 0.2759
+        }
+      ],
+      "saida": 8.232,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 41.227,
+      "fim": 44.19,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 1.017,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2904,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_10889",
+          "entrada": 16.013,
+          "score": 0.2901
+        },
+        {
+          "fonte": "pb_10889",
+          "entrada": 6.016,
+          "score": 0.2884
+        },
+        {
+          "fonte": "pb_10889",
+          "entrada": 11.014,
+          "score": 0.2707
+        }
+      ],
+      "saida": 3.98,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 44.19,
+      "fim": 45.81,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 16.684,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2901,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_10889",
+          "entrada": 6.687,
+          "score": 0.2884
+        },
+        {
+          "fonte": "pb_10889",
+          "entrada": 11.686,
+          "score": 0.2707
+        }
+      ],
+      "saida": 18.304,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v017",
+      "tipo": "clipe",
+      "inicio": 45.81,
+      "fim": 50.69,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 5.058,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2884,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_10889",
+          "entrada": 10.056,
+          "score": 0.2707
+        }
+      ],
+      "saida": 9.938,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 50.69,
+      "fim": 53.03,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 11.326,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2707,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 13.666,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 53.03,
+      "fim": 57.05,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2904,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_10889",
+          "entrada": 14.995,
+          "score": 0.2901
+        },
+        {
+          "fonte": "pb_10889",
+          "entrada": 4.998,
+          "score": 0.2884
+        },
+        {
+          "fonte": "pb_10889",
+          "entrada": 9.997,
+          "score": 0.2707
+        }
+      ],
+      "saida": 4.02,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 57.05,
+      "fim": 58.89,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 14.995,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2901,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_10889",
+          "entrada": 4.998,
+          "score": 0.2884
+        },
+        {
+          "fonte": "pb_10889",
+          "entrada": 9.997,
+          "score": 0.2707
+        }
+      ],
+      "saida": 16.835,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 58.89,
+      "fim": 64.366,
+      "paragrafo": 3,
+      "fonte": "pb_10889",
+      "entrada": 4.998,
+      "selecao": "clip",
+      "busca": "hands uncover glowing embers beneath ash",
+      "confianca": 0.2884,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_10889",
+          "entrada": 9.997,
+          "score": 0.2707
+        }
+      ],
+      "saida": 10.474,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 64.366,
+      "fim": 67.09,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 16.418,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2819,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_230779",
+          "entrada": 1.178,
+          "score": 0.2731
+        },
+        {
+          "fonte": "pb_230779",
+          "entrada": 11.338,
+          "score": 0.2724
+        },
+        {
+          "fonte": "pb_230779",
+          "entrada": 6.258,
+          "score": 0.2698
+        }
+      ],
+      "saida": 19.142,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 67.09,
+      "fim": 68.75,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 1.71,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2731,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_230779",
+          "entrada": 11.87,
+          "score": 0.2724
+        },
+        {
+          "fonte": "pb_230779",
+          "entrada": 6.79,
+          "score": 0.2698
+        }
+      ],
+      "saida": 3.37,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 68.75,
+      "fim": 73.83,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 10.16,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2724,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_230779",
+          "entrada": 5.08,
+          "score": 0.2698
+        }
+      ],
+      "saida": 15.24,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v025",
+      "tipo": "clipe",
+      "inicio": 73.83,
+      "fim": 76.23,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 6.42,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2698,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 8.82,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 76.23,
+      "fim": 80.41,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 15.24,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2819,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_230779",
+          "entrada": 0.0,
+          "score": 0.2731
+        },
+        {
+          "fonte": "pb_230779",
+          "entrada": 10.16,
+          "score": 0.2724
+        },
+        {
+          "fonte": "pb_230779",
+          "entrada": 5.08,
+          "score": 0.2698
+        }
+      ],
+      "saida": 19.42,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 80.41,
+      "fim": 81.73,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2731,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_230779",
+          "entrada": 10.16,
+          "score": 0.2724
+        },
+        {
+          "fonte": "pb_230779",
+          "entrada": 5.08,
+          "score": 0.2698
+        }
+      ],
+      "saida": 1.32,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 81.73,
+      "fim": 87.829,
+      "paragrafo": 4,
+      "fonte": "pb_230779",
+      "entrada": 10.16,
+      "selecao": "clip",
+      "busca": "rock overhang above a riverbank",
+      "confianca": 0.2724,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_230779",
+          "entrada": 5.08,
+          "score": 0.2698
+        }
+      ],
+      "saida": 16.259,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 87.829,
+      "fim": 90.83,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 5.742,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2601,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_73847",
+          "entrada": 10.57,
+          "score": 0.2531
+        }
+      ],
+      "saida": 8.743,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 90.83,
+      "fim": 92.48,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 11.246,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2531,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 12.896,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 92.48,
+      "fim": 97.58,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 4.828,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2601,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_73847",
+          "entrada": 9.385,
+          "score": 0.2531
+        }
+      ],
+      "saida": 9.928,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 97.58,
+      "fim": 99.89,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 9.657,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2531,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 11.967,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v033",
+      "tipo": "clipe",
+      "inicio": 99.89,
+      "fim": 103.95,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 5.597,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2601,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_73847",
+          "entrada": 10.425,
+          "score": 0.2531
+        }
+      ],
+      "saida": 9.657,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v034",
+      "tipo": "clipe",
+      "inicio": 103.95,
+      "fim": 105.55,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 12.885,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2531,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 14.485,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v035",
+      "tipo": "clipe",
+      "inicio": 105.55,
+      "fim": 110.75,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 4.828,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2601,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_73847",
+          "entrada": 9.285,
+          "score": 0.2531
+        }
+      ],
+      "saida": 10.028,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v036",
+      "tipo": "clipe",
+      "inicio": 110.75,
+      "fim": 113.641,
+      "paragrafo": 5,
+      "fonte": "pb_73847",
+      "entrada": 9.657,
+      "selecao": "clip",
+      "busca": "hands knapping flint beside a shelter",
+      "confianca": 0.2531,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 12.548,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2417 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v037",
+      "tipo": "clipe",
+      "inicio": 113.641,
+      "fim": 116.55,
+      "paragrafo": 6,
+      "fonte": "pb_11285",
+      "entrada": 6.316,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.2417,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_11285",
+          "entrada": 1.136,
+          "score": 0.2395
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 10.546,
+          "score": 0.2088
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 0.946,
+          "score": 0.1989
+        }
+      ],
+      "saida": 9.225,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2395 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v038",
+      "tipo": "clipe",
+      "inicio": 116.55,
+      "fim": 118.47,
+      "paragrafo": 6,
+      "fonte": "pb_11285",
+      "entrada": 1.63,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.2395,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_26350",
+          "entrada": 11.04,
+          "score": 0.2088
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 1.44,
+          "score": 0.1989
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 15.84,
+          "score": 0.1886
+        }
+      ],
+      "saida": 3.55,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2088 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v039",
+      "tipo": "clipe",
+      "inicio": 118.47,
+      "fim": 123.55,
+      "paragrafo": 6,
+      "fonte": "pb_26350",
+      "entrada": 9.6,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.2088,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_26350",
+          "entrada": 0.0,
+          "score": 0.1989
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 14.12,
+          "score": 0.1886
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 4.8,
+          "score": 0.1858
+        }
+      ],
+      "saida": 14.68,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1989 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v040",
+      "tipo": "clipe",
+      "inicio": 123.55,
+      "fim": 126.05,
+      "paragrafo": 6,
+      "fonte": "pb_26350",
+      "entrada": 1.15,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.1989,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_26350",
+          "entrada": 15.55,
+          "score": 0.1886
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 5.95,
+          "score": 0.1858
+        }
+      ],
+      "saida": 3.65,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1886 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v041",
+      "tipo": "clipe",
+      "inicio": 126.05,
+      "fim": 129.97,
+      "paragrafo": 6,
+      "fonte": "pb_26350",
+      "entrada": 14.84,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.1886,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_26350",
+          "entrada": 5.24,
+          "score": 0.1858
+        }
+      ],
+      "saida": 18.76,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1858 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v042",
+      "tipo": "clipe",
+      "inicio": 129.97,
+      "fim": 131.53,
+      "paragrafo": 6,
+      "fonte": "pb_26350",
+      "entrada": 6.42,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.1858,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 7.98,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2417 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v043",
+      "tipo": "clipe",
+      "inicio": 131.53,
+      "fim": 135.488,
+      "paragrafo": 6,
+      "fonte": "pb_11285",
+      "entrada": 5.18,
+      "selecao": "clip",
+      "busca": "hands fitting stone blade into wooden handle",
+      "confianca": 0.2417,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_11285",
+          "entrada": 0.0,
+          "score": 0.2395
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 9.6,
+          "score": 0.2088
+        },
+        {
+          "fonte": "pb_26350",
+          "entrada": 0.0,
+          "score": 0.1989
+        }
+      ],
+      "saida": 9.138,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2425 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v044",
+      "tipo": "clipe",
+      "inicio": 135.488,
+      "fim": 138.51,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 1.264,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.2425,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_222082",
+          "entrada": 12.361,
+          "score": 0.2423
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 6.812,
+          "score": 0.2418
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 17.909,
+          "score": 0.2339
+        }
+      ],
+      "saida": 4.286,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2423 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v045",
+      "tipo": "clipe",
+      "inicio": 138.51,
+      "fim": 140.03,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 13.111,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.2423,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_222082",
+          "entrada": 7.563,
+          "score": 0.2418
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 18.66,
+          "score": 0.2339
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 24.208,
+          "score": 0.2331
+        }
+      ],
+      "saida": 14.631,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2418 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v046",
+      "tipo": "clipe",
+      "inicio": 140.03,
+      "fim": 145.13,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 5.773,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.2418,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_222082",
+          "entrada": 16.87,
+          "score": 0.2339
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 22.419,
+          "score": 0.2331
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 33.516,
+          "score": 0.232
+        }
+      ],
+      "saida": 10.873,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2339 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v047",
+      "tipo": "clipe",
+      "inicio": 145.13,
+      "fim": 147.47,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 18.25,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.2339,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_222082",
+          "entrada": 23.798,
+          "score": 0.2331
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 34.895,
+          "score": 0.232
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 29.347,
+          "score": 0.2304
+        }
+      ],
+      "saida": 20.59,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2331 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v048",
+      "tipo": "clipe",
+      "inicio": 147.47,
+      "fim": 151.67,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 22.869,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.2331,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_222082",
+          "entrada": 33.966,
+          "score": 0.232
+        },
+        {
+          "fonte": "pb_222082",
+          "entrada": 28.417,
+          "score": 0.2304
+        },
+        {
+          "fonte": "pb_16160",
+          "entrada": 17.879,
+          "score": 0.1747
+        }
+      ],
+      "saida": 27.069,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.232 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v049",
+      "tipo": "clipe",
+      "inicio": 151.67,
+      "fim": 153.49,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 35.155,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.232,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_222082",
+          "entrada": 29.607,
+          "score": 0.2304
+        },
+        {
+          "fonte": "pb_16160",
+          "entrada": 19.068,
+          "score": 0.1747
+        },
+        {
+          "fonte": "pb_16160",
+          "entrada": 30.485,
+          "score": 0.172
+        }
+      ],
+      "saida": 36.975,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2304 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v050",
+      "tipo": "clipe",
+      "inicio": 153.49,
+      "fim": 158.629,
+      "paragrafo": 7,
+      "fonte": "pb_222082",
+      "entrada": 27.948,
+      "selecao": "clip",
+      "busca": "hikers following a winding riverbank trail",
+      "confianca": 0.2304,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_16160",
+          "entrada": 17.409,
+          "score": 0.1747
+        },
+        {
+          "fonte": "pb_16160",
+          "entrada": 28.826,
+          "score": 0.172
+        },
+        {
+          "fonte": "pb_16160",
+          "entrada": 23.118,
+          "score": 0.1683
+        }
+      ],
+      "saida": 33.087,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v051",
+      "tipo": "clipe",
+      "inicio": 158.629,
+      "fim": 161.67,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 14.42,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2861,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_127501",
+          "entrada": 5.311,
+          "score": 0.2824
+        },
+        {
+          "fonte": "pb_127501",
+          "entrada": 0.757,
+          "score": 0.2785
+        },
+        {
+          "fonte": "pb_127501",
+          "entrada": 9.866,
+          "score": 0.2759
+        }
+      ],
+      "saida": 17.461,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v052",
+      "tipo": "clipe",
+      "inicio": 161.67,
+      "fim": 163.29,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 6.021,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2824,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_127501",
+          "entrada": 1.467,
+          "score": 0.2785
+        },
+        {
+          "fonte": "pb_127501",
+          "entrada": 10.576,
+          "score": 0.2759
+        }
+      ],
+      "saida": 7.641,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v053",
+      "tipo": "clipe",
+      "inicio": 163.29,
+      "fim": 168.15,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2785,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_127501",
+          "entrada": 9.109,
+          "score": 0.2759
+        }
+      ],
+      "saida": 4.86,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v054",
+      "tipo": "clipe",
+      "inicio": 168.15,
+      "fim": 170.33,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 10.296,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2759,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 12.476,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v055",
+      "tipo": "clipe",
+      "inicio": 170.33,
+      "fim": 174.75,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 13.663,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2861,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_127501",
+          "entrada": 4.554,
+          "score": 0.2824
+        },
+        {
+          "fonte": "pb_127501",
+          "entrada": 0.0,
+          "score": 0.2785
+        },
+        {
+          "fonte": "pb_127501",
+          "entrada": 9.109,
+          "score": 0.2759
+        }
+      ],
+      "saida": 18.083,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v056",
+      "tipo": "clipe",
+      "inicio": 174.75,
+      "fim": 176.45,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 4.554,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2824,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_127501",
+          "entrada": 0.0,
+          "score": 0.2785
+        },
+        {
+          "fonte": "pb_127501",
+          "entrada": 9.109,
+          "score": 0.2759
+        }
+      ],
+      "saida": 6.254,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v057",
+      "tipo": "clipe",
+      "inicio": 176.45,
+      "fim": 181.75,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2785,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_127501",
+          "entrada": 9.109,
+          "score": 0.2759
+        }
+      ],
+      "saida": 5.3,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v058",
+      "tipo": "clipe",
+      "inicio": 181.75,
+      "fim": 183.241,
+      "paragrafo": 8,
+      "fonte": "pb_127501",
+      "entrada": 9.109,
+      "selecao": "clip",
+      "busca": "hands picking wild berries beside woodland stream",
+      "confianca": 0.2759,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 10.6,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2392 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v059",
+      "tipo": "clipe",
+      "inicio": 183.241,
+      "fim": 186.61,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 1.196,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.2392,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_111280",
+          "entrada": 6.955,
+          "score": 0.1737
+        }
+      ],
+      "saida": 4.565,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1737 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v060",
+      "tipo": "clipe",
+      "inicio": 186.61,
+      "fim": 188.15,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 7.87,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.1737,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 9.41,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2392 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v061",
+      "tipo": "clipe",
+      "inicio": 188.15,
+      "fim": 193.25,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.2392,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_111280",
+          "entrada": 5.76,
+          "score": 0.1737
+        }
+      ],
+      "saida": 5.1,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.1737 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v062",
+      "tipo": "clipe",
+      "inicio": 193.25,
+      "fim": 195.67,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 5.76,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.1737,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 8.18,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2392 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v063",
+      "tipo": "clipe",
+      "inicio": 195.67,
+      "fim": 199.87,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 1.56,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.2392,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_111280",
+          "entrada": 7.32,
+          "score": 0.1737
+        }
+      ],
+      "saida": 5.76,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1737 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v064",
+      "tipo": "clipe",
+      "inicio": 199.87,
+      "fim": 201.39,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 10.0,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.1737,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 11.52,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2392 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v065",
+      "tipo": "clipe",
+      "inicio": 201.39,
+      "fim": 207.065,
+      "paragrafo": 9,
+      "fonte": "pb_111280",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands digging edible roots in woodland soil",
+      "confianca": 0.2392,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_111280",
+          "entrada": 5.76,
+          "score": 0.1737
+        }
+      ],
+      "saida": 5.675,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v066",
+      "tipo": "clipe",
+      "inicio": 207.065,
+      "fim": 210.15,
+      "paragrafo": 10,
+      "fonte": "pb_133624",
+      "entrada": 12.003,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.267,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_286278",
+          "entrada": 16.03,
+          "score": 0.2632
+        },
+        {
+          "fonte": "pb_133624",
+          "entrada": 1.166,
+          "score": 0.263
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 26.072,
+          "score": 0.259
+        }
+      ],
+      "saida": 15.088,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v067",
+      "tipo": "clipe",
+      "inicio": 210.15,
+      "fim": 211.93,
+      "paragrafo": 10,
+      "fonte": "pb_286278",
+      "entrada": 16.682,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.2632,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_133624",
+          "entrada": 1.819,
+          "score": 0.263
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 26.724,
+          "score": 0.259
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 1.62,
+          "score": 0.2574
+        }
+      ],
+      "saida": 18.462,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v068",
+      "tipo": "clipe",
+      "inicio": 211.93,
+      "fim": 216.97,
+      "paragrafo": 10,
+      "fonte": "pb_133624",
+      "entrada": 0.189,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.263,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_286278",
+          "entrada": 25.085,
+          "score": 0.259
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 0.0,
+          "score": 0.2574
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 5.021,
+          "score": 0.254
+        }
+      ],
+      "saida": 5.229,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v069",
+      "tipo": "clipe",
+      "inicio": 216.97,
+      "fim": 219.45,
+      "paragrafo": 10,
+      "fonte": "pb_286278",
+      "entrada": 26.375,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.259,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_286278",
+          "entrada": 1.271,
+          "score": 0.2574
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 6.292,
+          "score": 0.254
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 11.312,
+          "score": 0.2535
+        }
+      ],
+      "saida": 28.855,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v070",
+      "tipo": "clipe",
+      "inicio": 219.45,
+      "fim": 223.81,
+      "paragrafo": 10,
+      "fonte": "pb_286278",
+      "entrada": 0.33,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.2574,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_286278",
+          "entrada": 5.351,
+          "score": 0.254
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 10.372,
+          "score": 0.2535
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 20.413,
+          "score": 0.2531
+        }
+      ],
+      "saida": 4.69,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v071",
+      "tipo": "clipe",
+      "inicio": 223.81,
+      "fim": 225.57,
+      "paragrafo": 10,
+      "fonte": "pb_286278",
+      "entrada": 6.652,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.254,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_286278",
+          "entrada": 11.672,
+          "score": 0.2535
+        },
+        {
+          "fonte": "pb_286278",
+          "entrada": 21.714,
+          "score": 0.2531
+        }
+      ],
+      "saida": 8.412,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v072",
+      "tipo": "clipe",
+      "inicio": 225.57,
+      "fim": 229.678,
+      "paragrafo": 10,
+      "fonte": "pb_286278",
+      "entrada": 10.498,
+      "selecao": "clip",
+      "busca": "fish gathering beneath shallow river surface",
+      "confianca": 0.2535,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_286278",
+          "entrada": 20.539,
+          "score": 0.2531
+        }
+      ],
+      "saida": 14.606,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v073",
+      "tipo": "clipe",
+      "inicio": 229.678,
+      "fim": 232.43,
+      "paragrafo": 11,
+      "fonte": "pb_89769",
+      "entrada": 2.344,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.2765,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_89769",
+          "entrada": 11.754,
+          "score": 0.264
+        },
+        {
+          "fonte": "pb_282995",
+          "entrada": 10.385,
+          "score": 0.2562
+        },
+        {
+          "fonte": "pb_89769",
+          "entrada": 8.342,
+          "score": 0.2561
+        }
+      ],
+      "saida": 5.096,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v074",
+      "tipo": "clipe",
+      "inicio": 232.43,
+      "fim": 234.21,
+      "paragrafo": 11,
+      "fonte": "pb_89769",
+      "entrada": 12.24,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.264,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_282995",
+          "entrada": 10.872,
+          "score": 0.2562
+        },
+        {
+          "fonte": "pb_89769",
+          "entrada": 8.342,
+          "score": 0.2561
+        }
+      ],
+      "saida": 14.02,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v075",
+      "tipo": "clipe",
+      "inicio": 234.21,
+      "fim": 239.23,
+      "paragrafo": 11,
+      "fonte": "pb_282995",
+      "entrada": 9.094,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.2562,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_89769",
+          "entrada": 8.342,
+          "score": 0.2561
+        }
+      ],
+      "saida": 14.114,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v076",
+      "tipo": "clipe",
+      "inicio": 239.23,
+      "fim": 241.69,
+      "paragrafo": 11,
+      "fonte": "pb_89769",
+      "entrada": 8.342,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.2561,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 10.802,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v077",
+      "tipo": "clipe",
+      "inicio": 241.69,
+      "fim": 245.99,
+      "paragrafo": 11,
+      "fonte": "pb_89769",
+      "entrada": 7.441,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.2561,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 11.741,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v078",
+      "tipo": "clipe",
+      "inicio": 245.99,
+      "fim": 247.75,
+      "paragrafo": 11,
+      "fonte": "pb_89769",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.2765,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_89769",
+          "entrada": 9.877,
+          "score": 0.264
+        },
+        {
+          "fonte": "pb_282995",
+          "entrada": 9.409,
+          "score": 0.2562
+        },
+        {
+          "fonte": "pb_89769",
+          "entrada": 7.441,
+          "score": 0.2561
+        }
+      ],
+      "saida": 1.76,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v079",
+      "tipo": "clipe",
+      "inicio": 247.75,
+      "fim": 252.735,
+      "paragrafo": 11,
+      "fonte": "pb_89769",
+      "entrada": 9.877,
+      "selecao": "clip",
+      "busca": "animal tracks pressed into muddy woodland trail",
+      "confianca": 0.264,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_282995",
+          "entrada": 9.129,
+          "score": 0.2562
+        },
+        {
+          "fonte": "pb_89769",
+          "entrada": 7.441,
+          "score": 0.2561
+        },
+        {
+          "fonte": "pb_89769",
+          "entrada": 8.342,
+          "score": 0.2561
+        }
+      ],
+      "saida": 14.862,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v080",
+      "tipo": "clipe",
+      "inicio": 252.735,
+      "fim": 255.63,
+      "paragrafo": 12,
+      "fonte": "pb_39981",
+      "entrada": 1.198,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.3067,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_39981",
+          "entrada": 6.488,
+          "score": 0.2855
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 5.909,
+          "score": 0.2792
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 1.005,
+          "score": 0.2746
+        }
+      ],
+      "saida": 4.093,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v081",
+      "tipo": "clipe",
+      "inicio": 255.63,
+      "fim": 257.13,
+      "paragrafo": 12,
+      "fonte": "pb_39981",
+      "entrada": 7.185,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.2855,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_174452",
+          "entrada": 6.607,
+          "score": 0.2792
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 1.702,
+          "score": 0.2746
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 11.511,
+          "score": 0.2554
+        }
+      ],
+      "saida": 8.685,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v082",
+      "tipo": "clipe",
+      "inicio": 257.13,
+      "fim": 262.39,
+      "paragrafo": 12,
+      "fonte": "pb_174452",
+      "entrada": 4.904,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.2792,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_174452",
+          "entrada": 0.0,
+          "score": 0.2746
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 9.809,
+          "score": 0.2554
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 14.358,
+          "score": 0.2549
+        }
+      ],
+      "saida": 10.164,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v083",
+      "tipo": "clipe",
+      "inicio": 262.39,
+      "fim": 264.85,
+      "paragrafo": 12,
+      "fonte": "pb_174452",
+      "entrada": 1.222,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.2746,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_174452",
+          "entrada": 11.031,
+          "score": 0.2554
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 15.935,
+          "score": 0.2549
+        }
+      ],
+      "saida": 3.682,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v084",
+      "tipo": "clipe",
+      "inicio": 264.85,
+      "fim": 269.31,
+      "paragrafo": 12,
+      "fonte": "pb_174452",
+      "entrada": 10.031,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.2554,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_174452",
+          "entrada": 14.936,
+          "score": 0.2549
+        }
+      ],
+      "saida": 14.491,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v085",
+      "tipo": "clipe",
+      "inicio": 269.31,
+      "fim": 271.01,
+      "paragrafo": 12,
+      "fonte": "pb_174452",
+      "entrada": 16.316,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.2549,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 18.016,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v086",
+      "tipo": "clipe",
+      "inicio": 271.01,
+      "fim": 275.72,
+      "paragrafo": 12,
+      "fonte": "pb_39981",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "deer herd crossing a narrow riverbank",
+      "confianca": 0.3067,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_39981",
+          "entrada": 5.29,
+          "score": 0.2855
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 4.904,
+          "score": 0.2792
+        },
+        {
+          "fonte": "pb_174452",
+          "entrada": 0.0,
+          "score": 0.2746
+        }
+      ],
+      "saida": 4.71,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2019 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v087",
+      "tipo": "clipe",
+      "inicio": 275.72,
+      "fim": 278.87,
+      "paragrafo": 13,
+      "fonte": "pb_179207",
+      "entrada": 0.804,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.2019,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_179207",
+          "entrada": 5.561,
+          "score": 0.1956
+        },
+        {
+          "fonte": "pb_186195",
+          "entrada": 6.329,
+          "score": 0.1943
+        },
+        {
+          "fonte": "pb_186195",
+          "entrada": 1.06,
+          "score": 0.191
+        }
+      ],
+      "saida": 3.954,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1956 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v088",
+      "tipo": "clipe",
+      "inicio": 278.87,
+      "fim": 280.19,
+      "paragrafo": 13,
+      "fonte": "pb_179207",
+      "entrada": 6.476,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.1956,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_186195",
+          "entrada": 7.244,
+          "score": 0.1943
+        },
+        {
+          "fonte": "pb_186195",
+          "entrada": 1.975,
+          "score": 0.191
+        }
+      ],
+      "saida": 7.796,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1943 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v089",
+      "tipo": "clipe",
+      "inicio": 280.19,
+      "fim": 285.19,
+      "paragrafo": 13,
+      "fonte": "pb_186195",
+      "entrada": 5.404,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.1943,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_186195",
+          "entrada": 0.135,
+          "score": 0.191
+        }
+      ],
+      "saida": 10.404,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.191 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v090",
+      "tipo": "clipe",
+      "inicio": 285.19,
+      "fim": 287.61,
+      "paragrafo": 13,
+      "fonte": "pb_186195",
+      "entrada": 1.424,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.191,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 3.844,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2019 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v091",
+      "tipo": "clipe",
+      "inicio": 287.61,
+      "fim": 291.89,
+      "paragrafo": 13,
+      "fonte": "pb_179207",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.2019,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_179207",
+          "entrada": 4.757,
+          "score": 0.1956
+        },
+        {
+          "fonte": "pb_186195",
+          "entrada": 5.269,
+          "score": 0.1943
+        },
+        {
+          "fonte": "pb_186195",
+          "entrada": 0.0,
+          "score": 0.191
+        }
+      ],
+      "saida": 4.28,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.1956 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v092",
+      "tipo": "clipe",
+      "inicio": 291.89,
+      "fim": 293.41,
+      "paragrafo": 13,
+      "fonte": "pb_179207",
+      "entrada": 4.757,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.1956,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_186195",
+          "entrada": 5.269,
+          "score": 0.1943
+        },
+        {
+          "fonte": "pb_186195",
+          "entrada": 0.0,
+          "score": 0.191
+        }
+      ],
+      "saida": 6.277,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.1943 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v093",
+      "tipo": "clipe",
+      "inicio": 293.41,
+      "fim": 299.123,
+      "paragrafo": 13,
+      "fonte": "pb_186195",
+      "entrada": 5.269,
+      "selecao": "clip",
+      "busca": "archaeologist examining cut marks on animal bone",
+      "confianca": 0.1943,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_186195",
+          "entrada": 0.0,
+          "score": 0.191
+        }
+      ],
+      "saida": 10.982,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v094",
+      "tipo": "clipe",
+      "inicio": 299.123,
+      "fim": 302.03,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 17.642,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2572,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_65903",
+          "entrada": 12.186,
+          "score": 0.2541
+        }
+      ],
+      "saida": 20.549,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v095",
+      "tipo": "clipe",
+      "inicio": 302.03,
+      "fim": 303.59,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 12.86,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2541,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 14.42,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v096",
+      "tipo": "clipe",
+      "inicio": 303.59,
+      "fim": 308.67,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 16.367,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2572,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_65903",
+          "entrada": 10.912,
+          "score": 0.2541
+        }
+      ],
+      "saida": 21.447,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v097",
+      "tipo": "clipe",
+      "inicio": 308.67,
+      "fim": 311.21,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 10.912,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2541,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 13.452,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v098",
+      "tipo": "clipe",
+      "inicio": 311.21,
+      "fim": 315.35,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 17.683,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2572,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_65903",
+          "entrada": 12.227,
+          "score": 0.2541
+        }
+      ],
+      "saida": 21.823,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v099",
+      "tipo": "clipe",
+      "inicio": 315.35,
+      "fim": 317.07,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 14.647,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2541,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 16.367,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v100",
+      "tipo": "clipe",
+      "inicio": 317.07,
+      "fim": 319.202,
+      "paragrafo": 14,
+      "fonte": "pb_65903",
+      "entrada": 16.367,
+      "selecao": "clip",
+      "busca": "people carrying hide bundles across grassland",
+      "confianca": 0.2572,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_65903",
+          "entrada": 10.912,
+          "score": 0.2541
+        }
+      ],
+      "saida": 18.499,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v101",
+      "tipo": "clipe",
+      "inicio": 319.202,
+      "fim": 322.43,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 0.83,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2741,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_257593",
+          "entrada": 5.719,
+          "score": 0.2543
+        }
+      ],
+      "saida": 4.058,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v102",
+      "tipo": "clipe",
+      "inicio": 322.43,
+      "fim": 324.21,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 6.444,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2543,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 8.224,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v103",
+      "tipo": "clipe",
+      "inicio": 324.21,
+      "fim": 329.29,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2741,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_257593",
+          "entrada": 4.889,
+          "score": 0.2543
+        }
+      ],
+      "saida": 5.08,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v104",
+      "tipo": "clipe",
+      "inicio": 329.29,
+      "fim": 331.75,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 4.889,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2543,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 7.349,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v105",
+      "tipo": "clipe",
+      "inicio": 331.75,
+      "fim": 336.09,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 0.549,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2741,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_257593",
+          "entrada": 5.438,
+          "score": 0.2543
+        }
+      ],
+      "saida": 4.889,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v106",
+      "tipo": "clipe",
+      "inicio": 336.09,
+      "fim": 337.93,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 7.938,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2543,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 9.778,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v107",
+      "tipo": "clipe",
+      "inicio": 337.93,
+      "fim": 341.99,
+      "paragrafo": 15,
+      "fonte": "pb_257593",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands sorting roots and nuts beside campfire",
+      "confianca": 0.2741,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_257593",
+          "entrada": 4.889,
+          "score": 0.2543
+        }
+      ],
+      "saida": 4.06,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1965 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v108",
+      "tipo": "clipe",
+      "inicio": 341.99,
+      "fim": 344.79,
+      "paragrafo": 16,
+      "fonte": "pb_12040",
+      "entrada": 1.11,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1965,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_12040",
+          "entrada": 6.13,
+          "score": 0.1929
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 11.328,
+          "score": 0.1901
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 26.602,
+          "score": 0.1892
+        }
+      ],
+      "saida": 3.91,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1929 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v109",
+      "tipo": "clipe",
+      "inicio": 344.79,
+      "fim": 346.53,
+      "paragrafo": 16,
+      "fonte": "pb_12040",
+      "entrada": 6.66,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1929,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_135372",
+          "entrada": 11.859,
+          "score": 0.1901
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 27.133,
+          "score": 0.1892
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 22.041,
+          "score": 0.1868
+        }
+      ],
+      "saida": 8.4,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.1901 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v110",
+      "tipo": "clipe",
+      "inicio": 346.53,
+      "fim": 351.67,
+      "paragrafo": 16,
+      "fonte": "pb_135372",
+      "entrada": 10.183,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1901,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_135372",
+          "entrada": 25.408,
+          "score": 0.1892
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 20.365,
+          "score": 0.1868
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 15.274,
+          "score": 0.1851
+        }
+      ],
+      "saida": 15.323,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.1892 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v111",
+      "tipo": "clipe",
+      "inicio": 351.67,
+      "fim": 354.23,
+      "paragrafo": 16,
+      "fonte": "pb_135372",
+      "entrada": 26.723,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1892,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_135372",
+          "entrada": 21.631,
+          "score": 0.1868
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 16.539,
+          "score": 0.1851
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 1.265,
+          "score": 0.1831
+        }
+      ],
+      "saida": 29.283,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1868 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v112",
+      "tipo": "clipe",
+      "inicio": 354.23,
+      "fim": 358.79,
+      "paragrafo": 16,
+      "fonte": "pb_135372",
+      "entrada": 20.631,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1868,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_135372",
+          "entrada": 15.539,
+          "score": 0.1851
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 0.265,
+          "score": 0.1831
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 5.357,
+          "score": 0.1814
+        }
+      ],
+      "saida": 25.191,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1851 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v113",
+      "tipo": "clipe",
+      "inicio": 358.79,
+      "fim": 360.43,
+      "paragrafo": 16,
+      "fonte": "pb_135372",
+      "entrada": 17.0,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1851,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_135372",
+          "entrada": 1.726,
+          "score": 0.1831
+        },
+        {
+          "fonte": "pb_135372",
+          "entrada": 6.817,
+          "score": 0.1814
+        }
+      ],
+      "saida": 18.64,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1831 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v114",
+      "tipo": "clipe",
+      "inicio": 360.43,
+      "fim": 364.255,
+      "paragrafo": 16,
+      "fonte": "pb_135372",
+      "entrada": 0.633,
+      "selecao": "clip",
+      "busca": "hands adjusting branches on woodland shelter",
+      "confianca": 0.1831,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_135372",
+          "entrada": 5.725,
+          "score": 0.1814
+        }
+      ],
+      "saida": 4.458,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v115",
+      "tipo": "clipe",
+      "inicio": 364.255,
+      "fim": 367.17,
+      "paragrafo": 17,
+      "fonte": "pb_166808",
+      "entrada": 2.802,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2869,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_34091",
+          "entrada": 9.108,
+          "score": 0.2711
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 0.655,
+          "score": 0.2705
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 12.679,
+          "score": 0.2582
+        }
+      ],
+      "saida": 5.717,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v116",
+      "tipo": "clipe",
+      "inicio": 367.17,
+      "fim": 368.97,
+      "paragrafo": 17,
+      "fonte": "pb_34091",
+      "entrada": 9.666,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2711,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_34091",
+          "entrada": 1.213,
+          "score": 0.2705
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 12.696,
+          "score": 0.2582
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 5.439,
+          "score": 0.2569
+        }
+      ],
+      "saida": 11.466,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v117",
+      "tipo": "clipe",
+      "inicio": 368.97,
+      "fim": 374.15,
+      "paragrafo": 17,
+      "fonte": "pb_34091",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2705,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_34091",
+          "entrada": 12.679,
+          "score": 0.2582
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 4.226,
+          "score": 0.2569
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 18.393,
+          "score": 0.2549
+        }
+      ],
+      "saida": 5.18,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v118",
+      "tipo": "clipe",
+      "inicio": 374.15,
+      "fim": 376.61,
+      "paragrafo": 17,
+      "fonte": "pb_34091",
+      "entrada": 12.679,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2582,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_34091",
+          "entrada": 5.109,
+          "score": 0.2569
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 21.104,
+          "score": 0.2549
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 16.579,
+          "score": 0.2519
+        }
+      ],
+      "saida": 15.139,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v119",
+      "tipo": "clipe",
+      "inicio": 376.61,
+      "fim": 380.63,
+      "paragrafo": 17,
+      "fonte": "pb_34091",
+      "entrada": 4.33,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2569,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_34091",
+          "entrada": 19.553,
+          "score": 0.2549
+        },
+        {
+          "fonte": "pb_34091",
+          "entrada": 15.799,
+          "score": 0.2519
+        }
+      ],
+      "saida": 8.35,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v120",
+      "tipo": "clipe",
+      "inicio": 380.63,
+      "fim": 382.29,
+      "paragrafo": 17,
+      "fonte": "pb_34091",
+      "entrada": 21.504,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2549,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_34091",
+          "entrada": 16.979,
+          "score": 0.2519
+        }
+      ],
+      "saida": 23.164,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v121",
+      "tipo": "clipe",
+      "inicio": 382.29,
+      "fim": 388.403,
+      "paragrafo": 17,
+      "fonte": "pb_34091",
+      "entrada": 14.752,
+      "selecao": "clip",
+      "busca": "hands scraping animal hide with stone tool",
+      "confianca": 0.2519,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 20.865,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v122",
+      "tipo": "clipe",
+      "inicio": 388.403,
+      "fim": 391.43,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 10.999,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2687,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_51766",
+          "entrada": 5.994,
+          "score": 0.2633
+        }
+      ],
+      "saida": 14.026,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v123",
+      "tipo": "clipe",
+      "inicio": 391.43,
+      "fim": 392.99,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 6.727,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2633,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 8.287,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v124",
+      "tipo": "clipe",
+      "inicio": 392.99,
+      "fim": 398.23,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 10.01,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2687,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_51766",
+          "entrada": 5.005,
+          "score": 0.2633
+        }
+      ],
+      "saida": 15.25,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v125",
+      "tipo": "clipe",
+      "inicio": 398.23,
+      "fim": 400.69,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 5.005,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2633,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 7.465,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v126",
+      "tipo": "clipe",
+      "inicio": 400.69,
+      "fim": 404.87,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 10.835,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2687,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_51766",
+          "entrada": 5.83,
+          "score": 0.2633
+        }
+      ],
+      "saida": 15.015,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v127",
+      "tipo": "clipe",
+      "inicio": 404.87,
+      "fim": 406.51,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 8.37,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2633,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 10.01,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v128",
+      "tipo": "clipe",
+      "inicio": 406.51,
+      "fim": 409.949,
+      "paragrafo": 18,
+      "fonte": "pb_51766",
+      "entrada": 10.01,
+      "selecao": "clip",
+      "busca": "hands stitching hide with a bone needle",
+      "confianca": 0.2687,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_51766",
+          "entrada": 5.005,
+          "score": 0.2633
+        }
+      ],
+      "saida": 13.449,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2437 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v129",
+      "tipo": "clipe",
+      "inicio": 409.949,
+      "fim": 412.949,
+      "paragrafo": 19,
+      "fonte": "pb_47064",
+      "entrada": 1.004,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.2437,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_47064",
+          "entrada": 11.02,
+          "score": 0.216
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 12.459,
+          "score": 0.2131
+        },
+        {
+          "fonte": "pb_47064",
+          "entrada": 6.012,
+          "score": 0.2128
+        }
+      ],
+      "saida": 4.004,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.216 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v130",
+      "tipo": "clipe",
+      "inicio": 412.949,
+      "fim": 414.47,
+      "paragrafo": 19,
+      "fonte": "pb_47064",
+      "entrada": 11.759,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.216,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_187970",
+          "entrada": 13.199,
+          "score": 0.2131
+        },
+        {
+          "fonte": "pb_47064",
+          "entrada": 6.751,
+          "score": 0.2128
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 7.615,
+          "score": 0.2095
+        }
+      ],
+      "saida": 13.28,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2131 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v131",
+      "tipo": "clipe",
+      "inicio": 414.47,
+      "fim": 419.57,
+      "paragrafo": 19,
+      "fonte": "pb_187970",
+      "entrada": 11.41,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.2131,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_47064",
+          "entrada": 5.008,
+          "score": 0.2128
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 5.826,
+          "score": 0.2095
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 16.993,
+          "score": 0.2024
+        }
+      ],
+      "saida": 16.51,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2128 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v132",
+      "tipo": "clipe",
+      "inicio": 419.57,
+      "fim": 422.15,
+      "paragrafo": 19,
+      "fonte": "pb_47064",
+      "entrada": 6.222,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.2128,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_187970",
+          "entrada": 7.086,
+          "score": 0.2095
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 18.253,
+          "score": 0.2024
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 1.502,
+          "score": 0.2005
+        }
+      ],
+      "saida": 8.802,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2095 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v133",
+      "tipo": "clipe",
+      "inicio": 422.15,
+      "fim": 426.37,
+      "paragrafo": 19,
+      "fonte": "pb_187970",
+      "entrada": 6.266,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.2095,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_187970",
+          "entrada": 17.433,
+          "score": 0.2024
+        },
+        {
+          "fonte": "pb_187970",
+          "entrada": 0.682,
+          "score": 0.2005
+        }
+      ],
+      "saida": 10.486,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2024 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v134",
+      "tipo": "clipe",
+      "inicio": 426.37,
+      "fim": 427.97,
+      "paragrafo": 19,
+      "fonte": "pb_187970",
+      "entrada": 18.743,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.2024,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_187970",
+          "entrada": 1.992,
+          "score": 0.2005
+        }
+      ],
+      "saida": 20.343,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2005 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v135",
+      "tipo": "clipe",
+      "inicio": 427.97,
+      "fim": 433.56,
+      "paragrafo": 19,
+      "fonte": "pb_187970",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "child watching adult shape a stone tool",
+      "confianca": 0.2005,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 5.59,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v136",
+      "tipo": "clipe",
+      "inicio": 433.56,
+      "fim": 436.69,
+      "paragrafo": 20,
+      "fonte": "pb_262188",
+      "entrada": 10.469,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2757,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262188",
+          "entrada": 5.655,
+          "score": 0.2726
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 8.502,
+          "score": 0.2708
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 4.475,
+          "score": 0.2692
+        }
+      ],
+      "saida": 13.599,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v137",
+      "tipo": "clipe",
+      "inicio": 436.69,
+      "fim": 438.65,
+      "paragrafo": 20,
+      "fonte": "pb_262188",
+      "entrada": 6.24,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2726,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262187",
+          "entrada": 9.087,
+          "score": 0.2708
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 5.06,
+          "score": 0.2692
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 1.034,
+          "score": 0.2659
+        }
+      ],
+      "saida": 8.2,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v138",
+      "tipo": "clipe",
+      "inicio": 438.65,
+      "fim": 443.79,
+      "paragrafo": 20,
+      "fonte": "pb_262187",
+      "entrada": 6.94,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2708,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262187",
+          "entrada": 4.027,
+          "score": 0.2692
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 0.0,
+          "score": 0.2659
+        },
+        {
+          "fonte": "pb_262188",
+          "entrada": 0.0,
+          "score": 0.2619
+        }
+      ],
+      "saida": 12.08,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v139",
+      "tipo": "clipe",
+      "inicio": 443.79,
+      "fim": 446.41,
+      "paragrafo": 20,
+      "fonte": "pb_262187",
+      "entrada": 4.73,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2692,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262187",
+          "entrada": 0.703,
+          "score": 0.2659
+        },
+        {
+          "fonte": "pb_262188",
+          "entrada": 1.096,
+          "score": 0.2619
+        }
+      ],
+      "saida": 7.35,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v140",
+      "tipo": "clipe",
+      "inicio": 446.41,
+      "fim": 450.65,
+      "paragrafo": 20,
+      "fonte": "pb_262187",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2659,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262188",
+          "entrada": 0.287,
+          "score": 0.2619
+        }
+      ],
+      "saida": 4.24,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v141",
+      "tipo": "clipe",
+      "inicio": 450.65,
+      "fim": 451.99,
+      "paragrafo": 20,
+      "fonte": "pb_262188",
+      "entrada": 1.736,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2619,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 3.076,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v142",
+      "tipo": "clipe",
+      "inicio": 451.99,
+      "fim": 457.47,
+      "paragrafo": 20,
+      "fonte": "pb_262188",
+      "entrada": 8.96,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2757,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262188",
+          "entrada": 4.813,
+          "score": 0.2726
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 6.6,
+          "score": 0.2708
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 4.027,
+          "score": 0.2692
+        }
+      ],
+      "saida": 14.44,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v143",
+      "tipo": "clipe",
+      "inicio": 457.47,
+      "fim": 461.624,
+      "paragrafo": 20,
+      "fonte": "pb_262188",
+      "entrada": 4.813,
+      "selecao": "clip",
+      "busca": "researcher examining healed fracture on ancient bone",
+      "confianca": 0.2726,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_262187",
+          "entrada": 7.926,
+          "score": 0.2708
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 4.027,
+          "score": 0.2692
+        },
+        {
+          "fonte": "pb_262187",
+          "entrada": 0.0,
+          "score": 0.2659
+        }
+      ],
+      "saida": 8.967,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2414 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v144",
+      "tipo": "clipe",
+      "inicio": 461.624,
+      "fim": 464.624,
+      "paragrafo": 21,
+      "fonte": "pb_163333",
+      "entrada": 7.452,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.2414,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_163333",
+          "entrada": 1.484,
+          "score": 0.2364
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 13.42,
+          "score": 0.2339
+        },
+        {
+          "fonte": "pb_284516",
+          "entrada": 0.021,
+          "score": 0.2274
+        }
+      ],
+      "saida": 10.452,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2364 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v145",
+      "tipo": "clipe",
+      "inicio": 464.624,
+      "fim": 466.41,
+      "paragrafo": 21,
+      "fonte": "pb_163333",
+      "entrada": 2.091,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.2364,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_163333",
+          "entrada": 14.027,
+          "score": 0.2339
+        },
+        {
+          "fonte": "pb_284516",
+          "entrada": 0.628,
+          "score": 0.2274
+        },
+        {
+          "fonte": "pb_284516",
+          "entrada": 10.024,
+          "score": 0.2266
+        }
+      ],
+      "saida": 3.877,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2339 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v146",
+      "tipo": "clipe",
+      "inicio": 466.41,
+      "fim": 471.29,
+      "paragrafo": 21,
+      "fonte": "pb_163333",
+      "entrada": 12.48,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.2339,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_284516",
+          "entrada": 0.0,
+          "score": 0.2274
+        },
+        {
+          "fonte": "pb_284516",
+          "entrada": 8.477,
+          "score": 0.2266
+        },
+        {
+          "fonte": "pb_284516",
+          "entrada": 3.227,
+          "score": 0.223
+        }
+      ],
+      "saida": 17.36,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2274 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v147",
+      "tipo": "clipe",
+      "inicio": 471.29,
+      "fim": 473.91,
+      "paragrafo": 21,
+      "fonte": "pb_284516",
+      "entrada": 0.211,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.2274,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_284516",
+          "entrada": 9.607,
+          "score": 0.2266
+        },
+        {
+          "fonte": "pb_284516",
+          "entrada": 4.357,
+          "score": 0.223
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 37.481,
+          "score": 0.2227
+        }
+      ],
+      "saida": 2.831,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2266 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v148",
+      "tipo": "clipe",
+      "inicio": 473.91,
+      "fim": 477.83,
+      "paragrafo": 21,
+      "fonte": "pb_284516",
+      "entrada": 8.957,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.2266,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_284516",
+          "entrada": 3.707,
+          "score": 0.223
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 36.831,
+          "score": 0.2227
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 30.863,
+          "score": 0.2208
+        }
+      ],
+      "saida": 12.877,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.223 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v149",
+      "tipo": "clipe",
+      "inicio": 477.83,
+      "fim": 479.39,
+      "paragrafo": 21,
+      "fonte": "pb_284516",
+      "entrada": 4.887,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.223,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_163333",
+          "entrada": 38.011,
+          "score": 0.2227
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 32.043,
+          "score": 0.2208
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 26.075,
+          "score": 0.2204
+        }
+      ],
+      "saida": 6.447,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2227 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v150",
+      "tipo": "clipe",
+      "inicio": 479.39,
+      "fim": 485.656,
+      "paragrafo": 21,
+      "fonte": "pb_163333",
+      "entrada": 35.509,
+      "selecao": "clip",
+      "busca": "hands crushing seeds between flat stones",
+      "confianca": 0.2227,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_163333",
+          "entrada": 29.839,
+          "score": 0.2208
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 23.871,
+          "score": 0.2204
+        },
+        {
+          "fonte": "pb_163333",
+          "entrada": 17.904,
+          "score": 0.2184
+        }
+      ],
+      "saida": 41.775,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1791 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v151",
+      "tipo": "clipe",
+      "inicio": 485.656,
+      "fim": 488.85,
+      "paragrafo": 22,
+      "fonte": "pb_14900",
+      "entrada": 13.123,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1791,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_14900",
+          "entrada": 1.347,
+          "score": 0.1748
+        },
+        {
+          "fonte": "pb_14900",
+          "entrada": 7.235,
+          "score": 0.1725
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 0.486,
+          "score": 0.1485
+        }
+      ],
+      "saida": 16.317,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.1748 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v152",
+      "tipo": "clipe",
+      "inicio": 488.85,
+      "fim": 490.49,
+      "paragrafo": 22,
+      "fonte": "pb_14900",
+      "entrada": 2.124,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1748,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_14900",
+          "entrada": 8.012,
+          "score": 0.1725
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 1.264,
+          "score": 0.1485
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 9.597,
+          "score": 0.1413
+        }
+      ],
+      "saida": 3.764,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.1725 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v153",
+      "tipo": "clipe",
+      "inicio": 490.49,
+      "fim": 495.45,
+      "paragrafo": 22,
+      "fonte": "pb_14900",
+      "entrada": 6.352,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1725,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_846",
+          "entrada": 0.0,
+          "score": 0.1485
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 7.54,
+          "score": 0.1413
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 4.167,
+          "score": 0.1406
+        }
+      ],
+      "saida": 11.312,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1485 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v154",
+      "tipo": "clipe",
+      "inicio": 495.45,
+      "fim": 497.83,
+      "paragrafo": 22,
+      "fonte": "pb_846",
+      "entrada": 0.894,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1485,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_846",
+          "entrada": 9.227,
+          "score": 0.1413
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 5.06,
+          "score": 0.1406
+        }
+      ],
+      "saida": 3.274,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1413 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v155",
+      "tipo": "clipe",
+      "inicio": 497.83,
+      "fim": 502.05,
+      "paragrafo": 22,
+      "fonte": "pb_846",
+      "entrada": 8.28,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1413,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_846",
+          "entrada": 4.167,
+          "score": 0.1406
+        }
+      ],
+      "saida": 12.5,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1406 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v156",
+      "tipo": "clipe",
+      "inicio": 502.05,
+      "fim": 503.81,
+      "paragrafo": 22,
+      "fonte": "pb_846",
+      "entrada": 5.37,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1406,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 7.13,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1791 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v157",
+      "tipo": "clipe",
+      "inicio": 503.81,
+      "fim": 508.664,
+      "paragrafo": 22,
+      "fonte": "pb_14900",
+      "entrada": 11.776,
+      "selecao": "clip",
+      "busca": "fish drying on wooden racks outdoors",
+      "confianca": 0.1791,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_14900",
+          "entrada": 0.0,
+          "score": 0.1748
+        },
+        {
+          "fonte": "pb_14900",
+          "entrada": 5.888,
+          "score": 0.1725
+        },
+        {
+          "fonte": "pb_846",
+          "entrada": 0.0,
+          "score": 0.1485
+        }
+      ],
+      "saida": 16.63,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2432 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v158",
+      "tipo": "clipe",
+      "inicio": 508.664,
+      "fim": 511.51,
+      "paragrafo": 23,
+      "fonte": "pb_174860",
+      "entrada": 23.777,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.2432,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_174860",
+          "entrada": 6.977,
+          "score": 0.2401
+        },
+        {
+          "fonte": "pb_174860",
+          "entrada": 12.577,
+          "score": 0.2369
+        },
+        {
+          "fonte": "pb_174860",
+          "entrada": 1.377,
+          "score": 0.2365
+        }
+      ],
+      "saida": 26.623,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2401 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v159",
+      "tipo": "clipe",
+      "inicio": 511.51,
+      "fim": 513.23,
+      "paragrafo": 23,
+      "fonte": "pb_174860",
+      "entrada": 7.54,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.2401,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_174860",
+          "entrada": 13.14,
+          "score": 0.2369
+        },
+        {
+          "fonte": "pb_174860",
+          "entrada": 1.94,
+          "score": 0.2365
+        },
+        {
+          "fonte": "pb_174860",
+          "entrada": 18.74,
+          "score": 0.236
+        }
+      ],
+      "saida": 9.26,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2369 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v160",
+      "tipo": "clipe",
+      "inicio": 513.23,
+      "fim": 518.37,
+      "paragrafo": 23,
+      "fonte": "pb_174860",
+      "entrada": 11.43,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.2369,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_174860",
+          "entrada": 0.23,
+          "score": 0.2365
+        },
+        {
+          "fonte": "pb_174860",
+          "entrada": 17.03,
+          "score": 0.236
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 6.254,
+          "score": 0.1916
+        }
+      ],
+      "saida": 16.57,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2365 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v161",
+      "tipo": "clipe",
+      "inicio": 518.37,
+      "fim": 520.69,
+      "paragrafo": 23,
+      "fonte": "pb_174860",
+      "entrada": 1.64,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.2365,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_174860",
+          "entrada": 18.44,
+          "score": 0.236
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 7.664,
+          "score": 0.1916
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 19.429,
+          "score": 0.177
+        }
+      ],
+      "saida": 3.96,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.236 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v162",
+      "tipo": "clipe",
+      "inicio": 520.69,
+      "fim": 525.21,
+      "paragrafo": 23,
+      "fonte": "pb_174860",
+      "entrada": 17.34,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.236,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_46637",
+          "entrada": 6.564,
+          "score": 0.1916
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 18.329,
+          "score": 0.177
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 0.682,
+          "score": 0.1761
+        }
+      ],
+      "saida": 21.86,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1916 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v163",
+      "tipo": "clipe",
+      "inicio": 525.21,
+      "fim": 526.83,
+      "paragrafo": 23,
+      "fonte": "pb_46637",
+      "entrada": 8.014,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.1916,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_46637",
+          "entrada": 19.779,
+          "score": 0.177
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 2.131,
+          "score": 0.1761
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 13.896,
+          "score": 0.1729
+        }
+      ],
+      "saida": 9.634,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.177 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v164",
+      "tipo": "clipe",
+      "inicio": 526.83,
+      "fim": 532.255,
+      "paragrafo": 23,
+      "fonte": "pb_46637",
+      "entrada": 17.877,
+      "selecao": "clip",
+      "busca": "people packing hide shelter beside a river",
+      "confianca": 0.177,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_46637",
+          "entrada": 0.229,
+          "score": 0.1761
+        },
+        {
+          "fonte": "pb_46637",
+          "entrada": 11.994,
+          "score": 0.1729
+        }
+      ],
+      "saida": 23.302,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v165",
+      "tipo": "clipe",
+      "inicio": 532.255,
+      "fim": 535.37,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 16.992,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2907,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_88981",
+          "entrada": 6.392,
+          "score": 0.2871
+        },
+        {
+          "fonte": "pb_88981",
+          "entrada": 11.692,
+          "score": 0.2799
+        },
+        {
+          "fonte": "pb_88981",
+          "entrada": 1.092,
+          "score": 0.2645
+        }
+      ],
+      "saida": 20.107,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v166",
+      "tipo": "clipe",
+      "inicio": 535.37,
+      "fim": 537.11,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 7.08,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2871,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_88981",
+          "entrada": 12.38,
+          "score": 0.2799
+        },
+        {
+          "fonte": "pb_88981",
+          "entrada": 1.78,
+          "score": 0.2645
+        }
+      ],
+      "saida": 8.82,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v167",
+      "tipo": "clipe",
+      "inicio": 537.11,
+      "fim": 542.09,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 10.76,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2799,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_88981",
+          "entrada": 0.16,
+          "score": 0.2645
+        }
+      ],
+      "saida": 15.74,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v168",
+      "tipo": "clipe",
+      "inicio": 542.09,
+      "fim": 544.63,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 1.38,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2645,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 3.92,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v169",
+      "tipo": "clipe",
+      "inicio": 544.63,
+      "fim": 548.85,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 15.9,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2907,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_88981",
+          "entrada": 5.3,
+          "score": 0.2871
+        },
+        {
+          "fonte": "pb_88981",
+          "entrada": 10.6,
+          "score": 0.2799
+        },
+        {
+          "fonte": "pb_88981",
+          "entrada": 0.0,
+          "score": 0.2645
+        }
+      ],
+      "saida": 20.12,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v170",
+      "tipo": "clipe",
+      "inicio": 548.85,
+      "fim": 550.67,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 5.3,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2871,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_88981",
+          "entrada": 10.6,
+          "score": 0.2799
+        },
+        {
+          "fonte": "pb_88981",
+          "entrada": 0.0,
+          "score": 0.2645
+        }
+      ],
+      "saida": 7.12,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v171",
+      "tipo": "clipe",
+      "inicio": 550.67,
+      "fim": 556.926,
+      "paragrafo": 24,
+      "fonte": "pb_88981",
+      "entrada": 10.6,
+      "selecao": "clip",
+      "busca": "people returning along a familiar river trail",
+      "confianca": 0.2799,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_88981",
+          "entrada": 0.0,
+          "score": 0.2645
+        }
+      ],
+      "saida": 16.856,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2099 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v172",
+      "tipo": "clipe",
+      "inicio": 556.926,
+      "fim": 559.926,
+      "paragrafo": 25,
+      "fonte": "pb_14476",
+      "entrada": 1.161,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.2099,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_14476",
+          "entrada": 6.484,
+          "score": 0.196
+        },
+        {
+          "fonte": "pb_8686",
+          "entrada": 2.574,
+          "score": 0.1922
+        }
+      ],
+      "saida": 4.161,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.196 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v173",
+      "tipo": "clipe",
+      "inicio": 559.926,
+      "fim": 561.57,
+      "paragrafo": 25,
+      "fonte": "pb_14476",
+      "entrada": 7.161,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.196,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_8686",
+          "entrada": 3.252,
+          "score": 0.1922
+        }
+      ],
+      "saida": 8.805,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1922 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v174",
+      "tipo": "clipe",
+      "inicio": 561.57,
+      "fim": 566.61,
+      "paragrafo": 25,
+      "fonte": "pb_8686",
+      "entrada": 1.554,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.1922,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 6.594,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2099 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v175",
+      "tipo": "clipe",
+      "inicio": 566.61,
+      "fim": 568.99,
+      "paragrafo": 25,
+      "fonte": "pb_14476",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.2099,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_14476",
+          "entrada": 5.322,
+          "score": 0.196
+        },
+        {
+          "fonte": "pb_8686",
+          "entrada": 0.0,
+          "score": 0.1922
+        }
+      ],
+      "saida": 2.38,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.196 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v176",
+      "tipo": "clipe",
+      "inicio": 568.99,
+      "fim": 573.11,
+      "paragrafo": 25,
+      "fonte": "pb_14476",
+      "entrada": 5.322,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.196,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_8686",
+          "entrada": 0.0,
+          "score": 0.1922
+        }
+      ],
+      "saida": 9.442,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.1922 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v177",
+      "tipo": "clipe",
+      "inicio": 573.11,
+      "fim": 574.75,
+      "paragrafo": 25,
+      "fonte": "pb_8686",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.1922,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 1.64,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2099 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v178",
+      "tipo": "clipe",
+      "inicio": 574.75,
+      "fim": 580.204,
+      "paragrafo": 25,
+      "fonte": "pb_14476",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "hands packing stone tools into hide bundle",
+      "confianca": 0.2099,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_14476",
+          "entrada": 5.191,
+          "score": 0.196
+        },
+        {
+          "fonte": "pb_8686",
+          "entrada": 2.694,
+          "score": 0.1922
+        }
+      ],
+      "saida": 5.454,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2202 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v179",
+      "tipo": "clipe",
+      "inicio": 580.204,
+      "fim": 583.204,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 18.207,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2202,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_246672",
+          "entrada": 23.837,
+          "score": 0.2148
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 35.099,
+          "score": 0.2141
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 29.468,
+          "score": 0.2113
+        }
+      ],
+      "saida": 21.207,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2148 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v180",
+      "tipo": "clipe",
+      "inicio": 583.204,
+      "fim": 584.63,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 24.624,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2148,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_246672",
+          "entrada": 35.885,
+          "score": 0.2141
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 30.255,
+          "score": 0.2113
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 13.363,
+          "score": 0.2092
+        }
+      ],
+      "saida": 26.05,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2141 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v181",
+      "tipo": "clipe",
+      "inicio": 584.63,
+      "fim": 589.73,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 34.048,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2141,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_246672",
+          "entrada": 28.418,
+          "score": 0.2113
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 11.526,
+          "score": 0.2092
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 5.896,
+          "score": 0.2078
+        }
+      ],
+      "saida": 39.148,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2113 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v182",
+      "tipo": "clipe",
+      "inicio": 589.73,
+      "fim": 592.31,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 29.678,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2113,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_246672",
+          "entrada": 12.787,
+          "score": 0.2092
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 7.156,
+          "score": 0.2078
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 1.526,
+          "score": 0.2059
+        }
+      ],
+      "saida": 32.258,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2092 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v183",
+      "tipo": "clipe",
+      "inicio": 592.31,
+      "fim": 596.27,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 12.096,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2092,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_246672",
+          "entrada": 6.466,
+          "score": 0.2078
+        },
+        {
+          "fonte": "pb_246672",
+          "entrada": 0.835,
+          "score": 0.2059
+        },
+        {
+          "fonte": "pb_345244",
+          "entrada": 5.52,
+          "score": 0.1689
+        }
+      ],
+      "saida": 16.056,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2078 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v184",
+      "tipo": "clipe",
+      "inicio": 596.27,
+      "fim": 597.93,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 7.616,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2078,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_246672",
+          "entrada": 1.986,
+          "score": 0.2059
+        },
+        {
+          "fonte": "pb_345244",
+          "entrada": 6.67,
+          "score": 0.1689
+        },
+        {
+          "fonte": "pb_345244",
+          "entrada": 1.67,
+          "score": 0.1627
+        }
+      ],
+      "saida": 9.276,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2059 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v185",
+      "tipo": "clipe",
+      "inicio": 597.93,
+      "fim": 604.141,
+      "paragrafo": 26,
+      "fonte": "pb_246672",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "archaeologist examining shell beads at excavation",
+      "confianca": 0.2059,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_345244",
+          "entrada": 3.789,
+          "score": 0.1689
+        },
+        {
+          "fonte": "pb_345244",
+          "entrada": 0.0,
+          "score": 0.1627
+        }
+      ],
+      "saida": 6.211,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v186",
+      "tipo": "clipe",
+      "inicio": 604.141,
+      "fim": 607.03,
+      "paragrafo": 27,
+      "fonte": "pb_32657",
+      "entrada": 24.68,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.3301,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_32657",
+          "entrada": 30.485,
+          "score": 0.3256
+        },
+        {
+          "fonte": "pb_160767",
+          "entrada": 6.156,
+          "score": 0.3164
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 7.263,
+          "score": 0.3119
+        }
+      ],
+      "saida": 27.569,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v187",
+      "tipo": "clipe",
+      "inicio": 607.03,
+      "fim": 608.85,
+      "paragrafo": 27,
+      "fonte": "pb_32657",
+      "entrada": 31.02,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.3256,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_160767",
+          "entrada": 6.691,
+          "score": 0.3164
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 7.798,
+          "score": 0.3119
+        },
+        {
+          "fonte": "pb_160767",
+          "entrada": 1.623,
+          "score": 0.3054
+        }
+      ],
+      "saida": 32.84,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v188",
+      "tipo": "clipe",
+      "inicio": 608.85,
+      "fim": 613.99,
+      "paragrafo": 27,
+      "fonte": "pb_160767",
+      "entrada": 4.995,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.3164,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_32657",
+          "entrada": 6.138,
+          "score": 0.3119
+        },
+        {
+          "fonte": "pb_160767",
+          "entrada": 0.0,
+          "score": 0.3054
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 11.944,
+          "score": 0.2979
+        }
+      ],
+      "saida": 10.135,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v189",
+      "tipo": "clipe",
+      "inicio": 613.99,
+      "fim": 616.59,
+      "paragrafo": 27,
+      "fonte": "pb_32657",
+      "entrada": 7.408,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.3119,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_160767",
+          "entrada": 1.233,
+          "score": 0.3054
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 13.213,
+          "score": 0.2979
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 19.019,
+          "score": 0.2935
+        }
+      ],
+      "saida": 10.008,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v190",
+      "tipo": "clipe",
+      "inicio": 616.59,
+      "fim": 620.79,
+      "paragrafo": 27,
+      "fonte": "pb_160767",
+      "entrada": 0.434,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.3054,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_32657",
+          "entrada": 12.414,
+          "score": 0.2979
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 18.219,
+          "score": 0.2935
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 0.803,
+          "score": 0.2769
+        }
+      ],
+      "saida": 4.634,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v191",
+      "tipo": "clipe",
+      "inicio": 620.79,
+      "fim": 622.47,
+      "paragrafo": 27,
+      "fonte": "pb_32657",
+      "entrada": 13.673,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.2979,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_32657",
+          "entrada": 19.479,
+          "score": 0.2935
+        },
+        {
+          "fonte": "pb_32657",
+          "entrada": 2.062,
+          "score": 0.2769
+        }
+      ],
+      "saida": 15.353,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v192",
+      "tipo": "clipe",
+      "inicio": 622.47,
+      "fim": 626.0,
+      "paragrafo": 27,
+      "fonte": "pb_32657",
+      "entrada": 18.554,
+      "selecao": "clip",
+      "busca": "aerial waves covering a broad coastal flat",
+      "confianca": 0.2935,
+      "revisar": false,
+      "candidatos": [
+        {
+          "fonte": "pb_32657",
+          "entrada": 1.138,
+          "score": 0.2769
+        }
+      ],
+      "saida": 22.084,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2483 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v193",
+      "tipo": "clipe",
+      "inicio": 626.0,
+      "fim": 629.0,
+      "paragrafo": 28,
+      "fonte": "pb_1971",
+      "entrada": 1.013,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.2483,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_302098",
+          "entrada": 18.66,
+          "score": 0.2035
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 7.14,
+          "score": 0.2011
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 12.9,
+          "score": 0.1986
+        }
+      ],
+      "saida": 4.013,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2035 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v194",
+      "tipo": "clipe",
+      "inicio": 629.0,
+      "fim": 630.63,
+      "paragrafo": 28,
+      "fonte": "pb_302098",
+      "entrada": 19.345,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.2035,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_302098",
+          "entrada": 7.825,
+          "score": 0.2011
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 13.585,
+          "score": 0.1986
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 2.065,
+          "score": 0.1972
+        }
+      ],
+      "saida": 20.975,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2011 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v195",
+      "tipo": "clipe",
+      "inicio": 630.63,
+      "fim": 635.77,
+      "paragrafo": 28,
+      "fonte": "pb_302098",
+      "entrada": 6.07,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.2011,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_302098",
+          "entrada": 11.83,
+          "score": 0.1986
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 0.31,
+          "score": 0.1972
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 23.35,
+          "score": 0.1874
+        }
+      ],
+      "saida": 11.21,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1986 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v196",
+      "tipo": "clipe",
+      "inicio": 635.77,
+      "fim": 638.11,
+      "paragrafo": 28,
+      "fonte": "pb_302098",
+      "entrada": 13.23,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.1986,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_302098",
+          "entrada": 1.71,
+          "score": 0.1972
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 24.75,
+          "score": 0.1874
+        }
+      ],
+      "saida": 15.57,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1972 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v197",
+      "tipo": "clipe",
+      "inicio": 638.11,
+      "fim": 642.35,
+      "paragrafo": 28,
+      "fonte": "pb_302098",
+      "entrada": 0.76,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.1972,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_302098",
+          "entrada": 23.8,
+          "score": 0.1874
+        }
+      ],
+      "saida": 5.0,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1874 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v198",
+      "tipo": "clipe",
+      "inicio": 642.35,
+      "fim": 644.05,
+      "paragrafo": 28,
+      "fonte": "pb_302098",
+      "entrada": 25.07,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.1874,
+      "revisar": true,
+      "candidatos": [],
+      "saida": 26.77,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2483 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "id": "v199",
+      "tipo": "clipe",
+      "inicio": 644.05,
+      "fim": 647.838,
+      "paragrafo": 28,
+      "fonte": "pb_1971",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "people gathering around woodland campfire at dusk",
+      "confianca": 0.2483,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_302098",
+          "entrada": 17.28,
+          "score": 0.2035
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 5.76,
+          "score": 0.2011
+        },
+        {
+          "fonte": "pb_302098",
+          "entrada": 11.52,
+          "score": 0.1986
+        }
+      ],
+      "saida": 3.788,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "id": "v200",
+      "tipo": "clipe",
+      "inicio": 647.838,
+      "fim": 650.75,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 5.082,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 7.994,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v201",
+      "tipo": "clipe",
+      "inicio": 650.75,
+      "fim": 652.25,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 4.359,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 5.859,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v202",
+      "tipo": "clipe",
+      "inicio": 652.25,
+      "fim": 657.37,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 4.359,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 9.479,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v203",
+      "tipo": "clipe",
+      "inicio": 657.37,
+      "fim": 659.95,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 4.359,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 6.939,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v204",
+      "tipo": "clipe",
+      "inicio": 659.95,
+      "fim": 664.47,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 4.359,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 8.879,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v205",
+      "tipo": "clipe",
+      "inicio": 664.47,
+      "fim": 665.97,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 4.359,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 5.859,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "id": "v206",
+      "tipo": "clipe",
+      "inicio": 665.97,
+      "fim": 670.755,
+      "paragrafo": 29,
+      "fonte": "pb_4974",
+      "entrada": 4.359,
+      "selecao": "clip",
+      "busca": "hands repairing wooden tool by firelight",
+      "confianca": 0.2775,
+      "revisar": false,
+      "candidatos": [],
+      "saida": 9.144,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.1843 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v207",
+      "tipo": "clipe",
+      "inicio": 670.755,
+      "fim": 673.61,
+      "paragrafo": 30,
+      "fonte": "pb_960",
+      "entrada": 11.697,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1843,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_960",
+          "entrada": 16.947,
+          "score": 0.1737
+        },
+        {
+          "fonte": "pb_960",
+          "entrada": 6.447,
+          "score": 0.1535
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 6.14,
+          "score": 0.1534
+        }
+      ],
+      "saida": 14.552,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1737 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v208",
+      "tipo": "clipe",
+      "inicio": 673.61,
+      "fim": 675.27,
+      "paragrafo": 30,
+      "fonte": "pb_960",
+      "entrada": 17.545,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1737,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_960",
+          "entrada": 7.045,
+          "score": 0.1535
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 6.738,
+          "score": 0.1534
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 16.828,
+          "score": 0.1465
+        }
+      ],
+      "saida": 19.205,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1535 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v209",
+      "tipo": "clipe",
+      "inicio": 675.27,
+      "fim": 680.37,
+      "paragrafo": 30,
+      "fonte": "pb_960",
+      "entrada": 5.325,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1535,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_37131",
+          "entrada": 5.045,
+          "score": 0.1534
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 15.135,
+          "score": 0.1465
+        },
+        {
+          "fonte": "pb_960",
+          "entrada": 0.075,
+          "score": 0.143
+        }
+      ],
+      "saida": 10.425,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.1534 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v210",
+      "tipo": "clipe",
+      "inicio": 680.37,
+      "fim": 682.55,
+      "paragrafo": 30,
+      "fonte": "pb_37131",
+      "entrada": 6.478,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1534,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_37131",
+          "entrada": 16.568,
+          "score": 0.1465
+        },
+        {
+          "fonte": "pb_960",
+          "entrada": 1.535,
+          "score": 0.143
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 1.433,
+          "score": 0.1426
+        }
+      ],
+      "saida": 8.658,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.1465 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v211",
+      "tipo": "clipe",
+      "inicio": 682.55,
+      "fim": 687.03,
+      "paragrafo": 30,
+      "fonte": "pb_37131",
+      "entrada": 15.417,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1465,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_960",
+          "entrada": 0.385,
+          "score": 0.143
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 0.282,
+          "score": 0.1426
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 10.372,
+          "score": 0.1419
+        }
+      ],
+      "saida": 19.897,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.143 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v212",
+      "tipo": "clipe",
+      "inicio": 687.03,
+      "fim": 688.73,
+      "paragrafo": 30,
+      "fonte": "pb_960",
+      "entrada": 1.775,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.143,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_37131",
+          "entrada": 1.672,
+          "score": 0.1426
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 11.762,
+          "score": 0.1419
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 21.852,
+          "score": 0.1183
+        }
+      ],
+      "saida": 3.475,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.1426 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v213",
+      "tipo": "clipe",
+      "inicio": 688.73,
+      "fim": 694.11,
+      "paragrafo": 30,
+      "fonte": "pb_37131",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1426,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_37131",
+          "entrada": 10.09,
+          "score": 0.1419
+        },
+        {
+          "fonte": "pb_37131",
+          "entrada": 19.878,
+          "score": 0.1183
+        }
+      ],
+      "saida": 5.38,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.1419 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v214",
+      "tipo": "clipe",
+      "inicio": 694.11,
+      "fim": 696.065,
+      "paragrafo": 30,
+      "fonte": "pb_37131",
+      "entrada": 11.635,
+      "selecao": "clip",
+      "busca": "prehistoric animal paintings on cave wall",
+      "confianca": 0.1419,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_37131",
+          "entrada": 21.725,
+          "score": 0.1183
+        }
+      ],
+      "saida": 13.59,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2359 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v215",
+      "tipo": "clipe",
+      "inicio": 696.065,
+      "fim": 699.21,
+      "paragrafo": 31,
+      "fonte": "pb_10877",
+      "entrada": 0.924,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.2359,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_10877",
+          "entrada": 10.908,
+          "score": 0.2335
+        },
+        {
+          "fonte": "pb_10877",
+          "entrada": 20.892,
+          "score": 0.229
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 6.828,
+          "score": 0.2273
+        }
+      ],
+      "saida": 4.069,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2335 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v216",
+      "tipo": "clipe",
+      "inicio": 699.21,
+      "fim": 701.21,
+      "paragrafo": 31,
+      "fonte": "pb_10877",
+      "entrada": 11.48,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.2335,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_10877",
+          "entrada": 21.464,
+          "score": 0.229
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 7.4,
+          "score": 0.2273
+        },
+        {
+          "fonte": "pb_10877",
+          "entrada": 16.472,
+          "score": 0.2239
+        }
+      ],
+      "saida": 13.48,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.229 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v217",
+      "tipo": "clipe",
+      "inicio": 701.21,
+      "fim": 706.21,
+      "paragrafo": 31,
+      "fonte": "pb_10877",
+      "entrada": 19.96,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.229,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_73432",
+          "entrada": 5.9,
+          "score": 0.2273
+        },
+        {
+          "fonte": "pb_10877",
+          "entrada": 14.976,
+          "score": 0.2239
+        },
+        {
+          "fonte": "pb_10877",
+          "entrada": 4.992,
+          "score": 0.2235
+        }
+      ],
+      "saida": 24.96,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2273 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v218",
+      "tipo": "clipe",
+      "inicio": 706.21,
+      "fim": 708.73,
+      "paragrafo": 31,
+      "fonte": "pb_73432",
+      "entrada": 7.14,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.2273,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_10877",
+          "entrada": 16.212,
+          "score": 0.2239
+        },
+        {
+          "fonte": "pb_10877",
+          "entrada": 6.228,
+          "score": 0.2235
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 12.74,
+          "score": 0.2219
+        }
+      ],
+      "saida": 9.66,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2239 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v219",
+      "tipo": "clipe",
+      "inicio": 708.73,
+      "fim": 712.89,
+      "paragrafo": 31,
+      "fonte": "pb_10877",
+      "entrada": 15.392,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.2239,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_10877",
+          "entrada": 5.408,
+          "score": 0.2235
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 11.92,
+          "score": 0.2219
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 0.72,
+          "score": 0.2118
+        }
+      ],
+      "saida": 19.552,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2235 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v220",
+      "tipo": "clipe",
+      "inicio": 712.89,
+      "fim": 714.39,
+      "paragrafo": 31,
+      "fonte": "pb_10877",
+      "entrada": 6.738,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.2235,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_73432",
+          "entrada": 13.25,
+          "score": 0.2219
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 2.05,
+          "score": 0.2118
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 18.85,
+          "score": 0.2093
+        }
+      ],
+      "saida": 8.238,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2219 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v221",
+      "tipo": "clipe",
+      "inicio": 714.39,
+      "fim": 719.935,
+      "paragrafo": 31,
+      "fonte": "pb_73432",
+      "entrada": 11.228,
+      "selecao": "clip",
+      "busca": "archaeologists brushing hearth remains at excavation",
+      "confianca": 0.2219,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_73432",
+          "entrada": 0.028,
+          "score": 0.2118
+        },
+        {
+          "fonte": "pb_73432",
+          "entrada": 16.828,
+          "score": 0.2093
+        }
+      ],
+      "saida": 16.773,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2396 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v222",
+      "tipo": "clipe",
+      "inicio": 719.935,
+      "fim": 723.05,
+      "paragrafo": 32,
+      "fonte": "pb_128186",
+      "entrada": 4.782,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2396,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_128186",
+          "entrada": 0.556,
+          "score": 0.2279
+        },
+        {
+          "fonte": "pb_128186",
+          "entrada": 9.009,
+          "score": 0.2186
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 3.003,
+          "score": 0.2139
+        }
+      ],
+      "saida": 7.897,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2279 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v223",
+      "tipo": "clipe",
+      "inicio": 723.05,
+      "fim": 724.65,
+      "paragrafo": 32,
+      "fonte": "pb_128186",
+      "entrada": 1.313,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2279,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_128186",
+          "entrada": 9.766,
+          "score": 0.2186
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 3.704,
+          "score": 0.2139
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 12.713,
+          "score": 0.2094
+        }
+      ],
+      "saida": 2.913,
+      "movimento": "zoom_in"
+    },
+    {
+      "motivo": "score CLIP 0.2186 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v224",
+      "tipo": "clipe",
+      "inicio": 724.65,
+      "fim": 729.77,
+      "paragrafo": 32,
+      "fonte": "pb_128186",
+      "entrada": 7.6,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2186,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_45358",
+          "entrada": 3.003,
+          "score": 0.2139
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 11.775,
+          "score": 0.2094
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 9.009,
+          "score": 0.2076
+        }
+      ],
+      "saida": 12.72,
+      "movimento": "deriva_esq"
+    },
+    {
+      "motivo": "score CLIP 0.2139 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v225",
+      "tipo": "clipe",
+      "inicio": 729.77,
+      "fim": 732.45,
+      "paragrafo": 32,
+      "fonte": "pb_45358",
+      "entrada": 3.164,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2139,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_45358",
+          "entrada": 12.173,
+          "score": 0.2094
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 9.17,
+          "score": 0.2076
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 6.167,
+          "score": 0.2075
+        }
+      ],
+      "saida": 5.844,
+      "movimento": "zoom_out"
+    },
+    {
+      "motivo": "score CLIP 0.2094 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v226",
+      "tipo": "clipe",
+      "inicio": 732.45,
+      "fim": 736.67,
+      "paragrafo": 32,
+      "fonte": "pb_45358",
+      "entrada": 12.012,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2094,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_45358",
+          "entrada": 9.009,
+          "score": 0.2076
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 6.006,
+          "score": 0.2075
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 0.0,
+          "score": 0.2062
+        }
+      ],
+      "saida": 16.232,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2076 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v227",
+      "tipo": "clipe",
+      "inicio": 736.67,
+      "fim": 738.21,
+      "paragrafo": 32,
+      "fonte": "pb_45358",
+      "entrada": 9.74,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2076,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_45358",
+          "entrada": 6.737,
+          "score": 0.2075
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 0.731,
+          "score": 0.2062
+        },
+        {
+          "fonte": "pb_11620",
+          "entrada": 1.755,
+          "score": 0.1987
+        }
+      ],
+      "saida": 11.28,
+      "movimento": "deriva_dir"
+    },
+    {
+      "motivo": "score CLIP 0.2075 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v228",
+      "tipo": "clipe",
+      "inicio": 738.21,
+      "fim": 743.61,
+      "paragrafo": 32,
+      "fonte": "pb_45358",
+      "entrada": 6.006,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2075,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_45358",
+          "entrada": 0.0,
+          "score": 0.2062
+        },
+        {
+          "fonte": "pb_11620",
+          "entrada": 0.0,
+          "score": 0.1987
+        },
+        {
+          "fonte": "pb_11620",
+          "entrada": 10.1,
+          "score": 0.1982
+        }
+      ],
+      "saida": 11.406,
+      "movimento": "nenhum"
+    },
+    {
+      "motivo": "score CLIP 0.2062 abaixo do limiar 0.25: candidato para revisão",
+      "id": "v229",
+      "tipo": "clipe",
+      "inicio": 743.61,
+      "fim": 744.918,
+      "paragrafo": 32,
+      "fonte": "pb_45358",
+      "entrada": 0.848,
+      "selecao": "clip",
+      "busca": "hands passing roasted food around campfire",
+      "confianca": 0.2062,
+      "revisar": true,
+      "candidatos": [
+        {
+          "fonte": "pb_11620",
+          "entrada": 1.871,
+          "score": 0.1987
+        },
+        {
+          "fonte": "pb_11620",
+          "entrada": 11.971,
+          "score": 0.1982
+        },
+        {
+          "fonte": "pb_45358",
+          "entrada": 15.3,
+          "score": 0.196
+        }
+      ],
+      "saida": 2.156,
+      "movimento": "zoom_in"
+    }
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio).",
+  "direcao_visual": {
+    "versao": 1,
+    "estilo": "explicador-visual",
+    "motor": "algoritmo"
+  },
+  "mistura": {
+    "alvo_imagens_pct": 50,
+    "origem_imagens": "usuario_e_ia",
+    "imagens_pct": 0.0,
+    "imagens_s": 0,
+    "clipes_s": 744.92
+  },
+  "para_revisar": [
+    "v037",
+    "v038",
+    "v039",
+    "v040",
+    "v041",
+    "v042",
+    "v043",
+    "v044",
+    "v045",
+    "v046",
+    "v047",
+    "v048",
+    "v049",
+    "v050",
+    "v059",
+    "v060",
+    "v061",
+    "v062",
+    "v063",
+    "v064",
+    "v065",
+    "v087",
+    "v088",
+    "v089",
+    "v090",
+    "v091",
+    "v092",
+    "v093",
+    "v108",
+    "v109",
+    "v110",
+    "v111",
+    "v112",
+    "v113",
+    "v114",
+    "v129",
+    "v130",
+    "v131",
+    "v132",
+    "v133",
+    "v134",
+    "v135",
+    "v144",
+    "v145",
+    "v146",
+    "v147",
+    "v148",
+    "v149",
+    "v150",
+    "v151",
+    "v152",
+    "v153",
+    "v154",
+    "v155",
+    "v156",
+    "v157",
+    "v158",
+    "v159",
+    "v160",
+    "v161",
+    "v162",
+    "v163",
+    "v164",
+    "v172",
+    "v173",
+    "v174",
+    "v175",
+    "v176",
+    "v177",
+    "v178",
+    "v179",
+    "v180",
+    "v181",
+    "v182",
+    "v183",
+    "v184",
+    "v185",
+    "v193",
+    "v194",
+    "v195",
+    "v196",
+    "v197",
+    "v198",
+    "v199",
+    "v207",
+    "v208",
+    "v209",
+    "v210",
+    "v211",
+    "v212",
+    "v213",
+    "v214",
+    "v215",
+    "v216",
+    "v217",
+    "v218",
+    "v219",
+    "v220",
+    "v221",
+    "v222",
+    "v223",
+    "v224",
+    "v225",
+    "v226",
+    "v227",
+    "v228",
+    "v229"
+  ],
+  "diretor": {
+    "versao": 1,
+    "provedor": "codex",
+    "blocos": [],
+    "avisos": [
+      "Parágrafos 1–5 pelo algoritmo: teto de chamadas ou imagens do episódio atingido",
+      "Parágrafos 6–10 pelo algoritmo: teto de chamadas ou imagens do episódio atingido",
+      "Parágrafos 11–15 pelo algoritmo: teto de chamadas ou imagens do episódio atingido",
+      "Parágrafos 16–20 pelo algoritmo: teto de chamadas ou imagens do episódio atingido",
+      "Parágrafos 21–25 pelo algoritmo: teto de chamadas ou imagens do episódio atingido",
+      "Parágrafos 26–30 pelo algoritmo: teto de chamadas ou imagens do episódio atingido",
+      "Parágrafos 31–32 pelo algoritmo: teto de chamadas ou imagens do episódio atingido"
+    ]
+  }
+}

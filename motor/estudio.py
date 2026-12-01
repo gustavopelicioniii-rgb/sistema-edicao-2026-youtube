@@ -26,7 +26,8 @@ def _nome_livre(base: str) -> str:
 
 
 def abrir_ou_criar(episodio: str | None, canal: str | None, tema: str | None, referencia: str | None,
-                   duracao: float | None, texto: str | None = None, mistura: dict | None = None) -> Episodio:
+                   duracao: float | None, texto: str | None = None, mistura: dict | None = None,
+                   trilha_clima: str | None = None, opcoes_video: dict | None = None) -> Episodio:
     if episodio and (EPISODIOS / episodio / "episodio.json").exists():
         ep = Episodio.abrir(episodio)
     else:
@@ -44,6 +45,10 @@ def abrir_ou_criar(episodio: str | None, canal: str | None, tema: str | None, re
         (ep.pasta / "roteiro.json").unlink(missing_ok=True)
         log(f"[produzir] roteiro seu gravado em {ARQ_TEXTO_USUARIO}")
     cfg = ep.config
+    if opcoes_video:
+        from .estilos_video import opcoes
+        cfg.setdefault('sobrescrever_perfil', {}).setdefault('estilo_video', {}).update(opcoes(opcoes_video))
+        gravar_json(ep.pasta / 'episodio.json', cfg)
     if mistura:  # % de imagens só deste vídeo (o canal continua com a dele)
         from .util import mesclar
         aj = mesclar(cfg.get("sobrescrever_perfil") or {}, {"estudio": {"midia": {"mistura": mistura}}})
@@ -52,12 +57,15 @@ def abrir_ou_criar(episodio: str | None, canal: str | None, tema: str | None, re
             gravar_json(ep.pasta / "episodio.json", cfg)
             log(f"[produzir] mistura deste vídeo: {mistura}")
         cfg = ep.config
-    est = cfg.get("estudio") or {}
+    est = dict(cfg.get("estudio") or {})
     for k, v in (("tema", tema), ("referencia", referencia), ("duracao_min", duracao)):
         if v:
             est[k] = v
-    if est != cfg.get("estudio"):
+    if est != cfg.get("estudio") or trilha_clima is not None:
         cfg["estudio"] = est
+        if trilha_clima is not None:
+            from .trilhas import clima
+            cfg["trilha_clima"] = clima(trilha_clima, estrito=True)
         gravar_json(ep.pasta / "episodio.json", cfg)
     return ep
 
@@ -72,30 +80,43 @@ def _base_timeline(ep: Episodio) -> str:
         "musicas": sorted(p.name for p in ep.musicas_dir.glob("*")) if ep.musicas_dir.exists() else [],
         "perfil": ep.config.get("perfil"),
         "ajustes": ep.config.get("sobrescrever_perfil"),
+        "trilha_clima": ep.config.get("trilha_clima"),
     })
 
 
 def produzir(episodio: str | None = None, canal: str | None = None, tema: str | None = None,
              referencia: str | None = None, duracao: float | None = None, de: str | None = None,
              ate: str | None = None, refazer: tuple[str, ...] = (), provedor_llm: str | None = None,
-             provedor_voz: str | None = None, texto: str | None = None, mistura: dict | None = None) -> dict:
+             provedor_voz: str | None = None, texto: str | None = None, mistura: dict | None = None,
+             trilha_clima: str | None = None, reexportar: bool = False, opcoes_video: dict | None = None,
+             revisar_abertura: bool = False) -> dict:
+    from . import abertura_editorial
+
     for e in (de, ate, *refazer):
         if e and e not in ETAPAS:
             raise ErroFluxo(f"etapa desconhecida: {e} (etapas: {', '.join(ETAPAS)})")
-    ep = abrir_ou_criar(episodio, canal, tema, referencia, duracao, texto, mistura)
+    ep = abrir_ou_criar(episodio, canal, tema, referencia, duracao, texto, mistura, trilha_clima, opcoes_video)
     ep.garantir_pastas()
+    if revisar_abertura:
+        abertura_editorial.ativar(ep)
+    revisao = abertura_editorial.ativa(ep)
     i0 = ETAPAS.index(de) if de else 0
     i1 = ETAPAS.index(ate) + 1 if ate else len(ETAPAS)
     estado_p = ep.trabalho / "producao.json"
     estado = ler_json(estado_p, {"etapas": {}})
     inicio_total = time.time()
     resultado = {"episodio": ep.nome, "pasta": str(ep.pasta)}
+    aprovacao = None
     for etapa in ETAPAS[i0:i1]:
+        if reexportar and etapa not in ("render", "publicacao", "verificar", "shorts"):
+            continue
         n = ETAPAS.index(etapa) + 1
+        if revisao and n > ETAPAS.index("timeline") + 1 and aprovacao is None:
+            aprovacao = abertura_editorial.exigir_aprovacao(ep)
         log(f"\n=== [{n}/{len(ETAPAS)}] {etapa} ===")
         t0 = time.time()
         try:
-            resumo = _executar(ep, etapa, etapa in refazer, estado, provedor_llm, provedor_voz, resultado)
+            resumo = _executar(ep, etapa, etapa in refazer, estado, provedor_llm, provedor_voz, resultado, aprovacao)
         except ErroFluxo as e:
             estado["etapas"][etapa] = {"status": "erro", "erro": str(e)[:2000], "quando": _agora()}
             gravar_json(estado_p, estado)
@@ -104,6 +125,11 @@ def produzir(episodio: str | None = None, canal: str | None = None, tema: str | 
         estado["etapas"][etapa] = {"status": "ok", "segundos": round(time.time() - t0, 1), "quando": _agora(),
                                    **(resumo or {})}
         gravar_json(estado_p, estado)
+        if revisao and etapa == "timeline":
+            abertura = abertura_editorial.preparar(ep)
+            if abertura["estado"] == "pronta":
+                resultado["abertura"] = abertura
+                break
     resultado["segundos"] = round(time.time() - inicio_total, 1)
     _resumo_final(ep, resultado)
     return resultado
@@ -113,7 +139,8 @@ def _agora() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
-def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm, provedor_voz, resultado) -> dict:
+def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm, provedor_voz, resultado,
+              aprovacao=None) -> dict:
     perfil = ep.perfil()
     if etapa == "roteiro":
         from .roteirista import contar_palavras, gerar
@@ -138,25 +165,37 @@ def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm
         if ep.timeline.exists() and not forcar and estado.get("timeline_base") == base:
             log("[timeline] nada mudou desde a última montagem: timeline.json mantida (com suas edições)")
         else:
-            gravar_timeline(ep, montar(ep, perfil), True)
+            from .diretor import dirigir
+            gravar_timeline(ep, dirigir(ep, perfil, montar(ep, perfil)), True)
             estado["timeline_base"] = base
         tl = ler_json(ep.timeline)
         return {"itens": len(tl["video"]), "duracao_s": tl["duracao"], "para_revisar": len(tl["para_revisar"])}
     if etapa == "render":
         from .render import render
         destino = render(ep)
+        if perfil.get("estilo_video", {}).get("formato") == "ambos":
+            render(ep, formato="vertical")
         resultado["video"] = str(destino)
         return {"video": destino.name}
     if etapa == "thumbnail":
         from .thumbnail import gerar
-        saidas = gerar(ep)
+        from .abertura_editorial import instalar_capas
+        saidas = instalar_capas(ep, aprovacao) if aprovacao else gerar(ep)
         resultado["thumbnails"] = [str(s) for s in saidas]
         return {"variantes": len(saidas)}
     if etapa == "publicacao":
         from .publicacao import gerar
-        p = gerar(ep)
+        if aprovacao:
+            if not resultado.get("thumbnails"):
+                from .abertura_editorial import instalar_capas
+                instalar_capas(ep, aprovacao)
+            escolha = aprovacao["escolha"]
+            p = gerar(ep, preferencia={"titulo": escolha["titulo"], "thumbnail": escolha["capa"]})
+        else:
+            p = gerar(ep)
         resultado["publicacao"] = str(ep.saida / "PUBLICAR.md")
         resultado["titulo"] = p["titulo"]
+        resultado["thumbnails"] = p["thumbnails"]
         resultado["avisos"] = p["avisos"]
         return {"capitulos": len(p["capitulos"]), "tags": len(p["tags"])}
     if etapa == "verificar":
@@ -165,7 +204,10 @@ def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm
         resultado["verificacao_ok"] = r["ok"]
         if not r["ok"]:
             raise ErroFluxo(f"verificação falhou: {r['checks']}")
-        return {"ok": True, "duracao_s": r["duracao_s"], "tamanho_mb": r["tamanho_mb"]}
+        from .diretor_revisao import revisar
+        video = ep.saida / f"{ep.nome}_{perfil['nome']}_{perfil['formato']}.mp4"
+        n_revisao = revisar(ep, perfil, video) if video.is_file() else 0
+        return {"ok": True, "duracao_s": r["duracao_s"], "tamanho_mb": r["tamanho_mb"], "revisao_ia": n_revisao}
     if etapa == "shorts":
         from .shorts import gerar
         s = gerar(ep)
@@ -175,7 +217,8 @@ def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm
 
 
 def _resumo_final(ep: Episodio, r: dict) -> None:
-    linhas = ["", "=" * 60, f"PRONTO: {ep.nome}  ({r['segundos'] / 60:.1f} min)"]
+    status = "AGUARDANDO APROVAÇÃO" if r.get("abertura") else "PRONTO"
+    linhas = ["", "=" * 60, f"{status}: {ep.nome}  ({r['segundos'] / 60:.1f} min)"]
     if r.get("titulo"):
         linhas.append(f"  título:     {r['titulo']}")
     if r.get("video"):

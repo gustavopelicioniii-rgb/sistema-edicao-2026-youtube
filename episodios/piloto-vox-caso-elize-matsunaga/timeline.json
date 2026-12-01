@@ -1,0 +1,1212 @@
+{
+  "versao": 1,
+  "episodio": "piloto-vox-caso-elize-matsunaga",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 304.353,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [
+    {
+      "arquivo": "musicas/entre-os-autos.wav",
+      "trilha_id": "8c4bbb7046b197fa9dca30a5",
+      "titulo": "entre-os-autos",
+      "inicio": 0.0,
+      "fim": 304.353,
+      "entrada": 0.0,
+      "volume_db": -26,
+      "ducking": true,
+      "fade_s": 1.5,
+      "fade_in_s": 1.5,
+      "fade_out_s": 1.5,
+      "credito": null
+    }
+  ],
+  "audio_trilha": {
+    "modo": "video",
+    "ducking_intensidade": 6,
+    "motivo": "biblioteca local, cobre a duração do vídeo"
+  },
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 0.0,
+      "fim": 3.25,
+      "paragrafo": 1,
+      "props": {
+        "texto": "Caso Elize Matsunaga",
+        "selo": "5 DEZ 2016",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_01_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "Caso Elize Matsunaga",
+          "inicio": 0.0,
+          "fim": 3.25
+        },
+        "ancora_s": 0.0
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 3.25,
+      "fim": 8.81,
+      "paragrafo": 1,
+      "fonte": "vx_01_2",
+      "entrada": 1.02,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.58,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 8.81,
+      "fim": 13.03,
+      "paragrafo": 1,
+      "fonte": "vx_01_3",
+      "entrada": 1.69,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.91,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v004",
+      "tipo": "clipe",
+      "inicio": 13.03,
+      "fim": 18.53,
+      "paragrafo": 1,
+      "fonte": "vx_01_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.5,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v005",
+      "tipo": "clipe",
+      "inicio": 18.53,
+      "fim": 23.15,
+      "paragrafo": 1,
+      "fonte": "vx_01_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.62,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 23.15,
+      "fim": 26.53,
+      "paragrafo": 1,
+      "fonte": "vx_01_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.38,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 26.53,
+      "fim": 32.31,
+      "paragrafo": 1,
+      "fonte": "vx_01_1",
+      "entrada": 1.82,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 32.31,
+      "fim": 35.265,
+      "paragrafo": 1,
+      "fonte": "vx_01_2",
+      "entrada": 4.645,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v009",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 35.265,
+      "fim": 38.73,
+      "paragrafo": 2,
+      "props": {
+        "texto": "Marcos Kitano Matsunaga",
+        "selo": "SÃO PAULO · 2012",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_02_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "Marcos Kitano Matsunaga",
+          "inicio": 35.265,
+          "fim": 38.73
+        },
+        "ancora_s": 35.265
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 38.73,
+      "fim": 44.19,
+      "paragrafo": 2,
+      "fonte": "vx_02_2",
+      "entrada": 1.07,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.53,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v011",
+      "tipo": "clipe",
+      "inicio": 44.19,
+      "fim": 48.376,
+      "paragrafo": 2,
+      "fonte": "vx_02_3",
+      "entrada": 1.707,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.893,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 48.376,
+      "fim": 53.73,
+      "paragrafo": 2,
+      "fonte": "vx_02_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.354,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 53.73,
+      "fim": 58.45,
+      "paragrafo": 2,
+      "fonte": "vx_02_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.72,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 58.45,
+      "fim": 61.45,
+      "paragrafo": 2,
+      "fonte": "vx_02_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.0,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 61.45,
+      "fim": 66.99,
+      "paragrafo": 2,
+      "fonte": "vx_02_1",
+      "entrada": 2.06,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v016",
+      "tipo": "clipe",
+      "inicio": 66.99,
+      "fim": 69.735,
+      "paragrafo": 2,
+      "fonte": "vx_02_2",
+      "entrada": 4.855,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v017",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 69.735,
+      "fim": 73.093,
+      "paragrafo": 3,
+      "props": {
+        "texto": "Sete dias de júri",
+        "selo": "BARRA FUNDA · 2016",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_03_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "Sete dias de júri",
+          "inicio": 69.735,
+          "fim": 73.093
+        },
+        "ancora_s": 69.735
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v018",
+      "tipo": "clipe",
+      "inicio": 73.093,
+      "fim": 78.73,
+      "paragrafo": 3,
+      "fonte": "vx_03_2",
+      "entrada": 0.981,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.618,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v019",
+      "tipo": "clipe",
+      "inicio": 78.73,
+      "fim": 82.99,
+      "paragrafo": 3,
+      "fonte": "vx_03_3",
+      "entrada": 1.67,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.93,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v020",
+      "tipo": "clipe",
+      "inicio": 82.99,
+      "fim": 88.77,
+      "paragrafo": 3,
+      "fonte": "vx_03_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.78,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v021",
+      "tipo": "clipe",
+      "inicio": 88.77,
+      "fim": 93.43,
+      "paragrafo": 3,
+      "fonte": "vx_03_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.66,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v022",
+      "tipo": "clipe",
+      "inicio": 93.43,
+      "fim": 96.788,
+      "paragrafo": 3,
+      "fonte": "vx_03_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.358,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v023",
+      "tipo": "clipe",
+      "inicio": 96.788,
+      "fim": 102.13,
+      "paragrafo": 3,
+      "fonte": "vx_03_1",
+      "entrada": 2.258,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v024",
+      "tipo": "clipe",
+      "inicio": 102.13,
+      "fim": 108.004,
+      "paragrafo": 3,
+      "fonte": "vx_03_2",
+      "entrada": 1.726,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v025",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 108.004,
+      "fim": 111.362,
+      "paragrafo": 4,
+      "props": {
+        "texto": "Uma qualificadora acolhida",
+        "selo": "TRIBUNAL DO JÚRI",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_04_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "Uma qualificadora acolhida",
+          "inicio": 108.004,
+          "fim": 111.362
+        },
+        "ancora_s": 108.004
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v026",
+      "tipo": "clipe",
+      "inicio": 111.362,
+      "fim": 117.07,
+      "paragrafo": 4,
+      "fonte": "vx_04_2",
+      "entrada": 0.946,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.654,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v027",
+      "tipo": "clipe",
+      "inicio": 117.07,
+      "fim": 121.53,
+      "paragrafo": 4,
+      "fonte": "vx_04_3",
+      "entrada": 1.57,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.03,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v028",
+      "tipo": "clipe",
+      "inicio": 121.53,
+      "fim": 127.01,
+      "paragrafo": 4,
+      "fonte": "vx_04_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.48,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v029",
+      "tipo": "clipe",
+      "inicio": 127.01,
+      "fim": 131.97,
+      "paragrafo": 4,
+      "fonte": "vx_04_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.96,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v030",
+      "tipo": "clipe",
+      "inicio": 131.97,
+      "fim": 135.39,
+      "paragrafo": 4,
+      "fonte": "vx_04_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.42,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v031",
+      "tipo": "clipe",
+      "inicio": 135.39,
+      "fim": 141.05,
+      "paragrafo": 4,
+      "fonte": "vx_04_1",
+      "entrada": 1.94,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v032",
+      "tipo": "clipe",
+      "inicio": 141.05,
+      "fim": 145.236,
+      "paragrafo": 4,
+      "fonte": "vx_04_2",
+      "entrada": 3.414,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v033",
+      "tipo": "clipe",
+      "inicio": 145.236,
+      "fim": 150.049,
+      "paragrafo": 4,
+      "fonte": "vx_04_3",
+      "entrada": 2.787,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v034",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 150.049,
+      "fim": 153.43,
+      "paragrafo": 5,
+      "props": {
+        "texto": "Como a pena é calculada",
+        "selo": "DOSIMETRIA",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_05_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "Como a pena é calculada",
+          "inicio": 150.049,
+          "fim": 153.43
+        },
+        "ancora_s": 150.049
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v035",
+      "tipo": "clipe",
+      "inicio": 153.43,
+      "fim": 159.17,
+      "paragrafo": 5,
+      "fonte": "vx_05_2",
+      "entrada": 0.93,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.67,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v036",
+      "tipo": "clipe",
+      "inicio": 159.17,
+      "fim": 162.99,
+      "paragrafo": 5,
+      "fonte": "vx_05_3",
+      "entrada": 1.89,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.71,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v037",
+      "tipo": "clipe",
+      "inicio": 162.99,
+      "fim": 168.47,
+      "paragrafo": 5,
+      "fonte": "vx_05_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.48,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v038",
+      "tipo": "clipe",
+      "inicio": 168.47,
+      "fim": 173.45,
+      "paragrafo": 5,
+      "fonte": "vx_05_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.98,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v039",
+      "tipo": "clipe",
+      "inicio": 173.45,
+      "fim": 176.93,
+      "paragrafo": 5,
+      "fonte": "vx_05_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.48,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v040",
+      "tipo": "clipe",
+      "inicio": 176.93,
+      "fim": 182.35,
+      "paragrafo": 5,
+      "fonte": "vx_05_1",
+      "entrada": 2.18,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v041",
+      "tipo": "clipe",
+      "inicio": 182.35,
+      "fim": 188.108,
+      "paragrafo": 5,
+      "fonte": "vx_05_2",
+      "entrada": 1.842,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v042",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 188.108,
+      "fim": 191.55,
+      "paragrafo": 6,
+      "props": {
+        "texto": "A revisão da pena",
+        "selo": "STJ · 2019",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_06_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "A revisão da pena",
+          "inicio": 188.108,
+          "fim": 191.55
+        },
+        "ancora_s": 188.108
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v043",
+      "tipo": "clipe",
+      "inicio": 191.55,
+      "fim": 197.162,
+      "paragrafo": 6,
+      "fonte": "vx_06_2",
+      "entrada": 0.994,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.606,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v044",
+      "tipo": "clipe",
+      "inicio": 197.162,
+      "fim": 201.348,
+      "paragrafo": 6,
+      "fonte": "vx_06_3",
+      "entrada": 1.707,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.893,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v045",
+      "tipo": "clipe",
+      "inicio": 201.348,
+      "fim": 206.77,
+      "paragrafo": 6,
+      "fonte": "vx_06_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.422,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v046",
+      "tipo": "clipe",
+      "inicio": 206.77,
+      "fim": 211.61,
+      "paragrafo": 6,
+      "fonte": "vx_06_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.84,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v047",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "template": "Habilidade",
+      "inicio": 211.61,
+      "fim": 215.17,
+      "paragrafo": 6,
+      "props": {
+        "texto": "16 anos e 3 meses",
+        "selo": "PENA PELO HOMICÍDIO",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_06_1",
+          "entrada": 0
+        }
+      },
+      "revisar": false,
+      "motivo": "Valor do STJ sincronizado com a narração",
+      "origem": "manual",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "transcricao",
+          "texto": "16 anos e 3 meses",
+          "inicio": 211.79,
+          "fim": 213.98999999999998
+        },
+        "ancora_s": 211.79
+      }
+    },
+    {
+      "id": "v048",
+      "tipo": "clipe",
+      "inicio": 215.17,
+      "fim": 220.81,
+      "paragrafo": 6,
+      "fonte": "vx_06_1",
+      "entrada": 1.96,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v049",
+      "tipo": "clipe",
+      "inicio": 220.81,
+      "fim": 225.98,
+      "paragrafo": 6,
+      "fonte": "vx_06_2",
+      "entrada": 2.43,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v050",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 225.98,
+      "fim": 229.61,
+      "paragrafo": 7,
+      "props": {
+        "texto": "Recurso rejeitado",
+        "selo": "STF · OUT 2019",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_07_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "Recurso rejeitado",
+          "inicio": 225.98,
+          "fim": 229.61
+        },
+        "ancora_s": 225.98
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v051",
+      "tipo": "clipe",
+      "inicio": 229.61,
+      "fim": 235.41,
+      "paragrafo": 7,
+      "fonte": "vx_07_2",
+      "entrada": 0.9,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.7,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v052",
+      "tipo": "clipe",
+      "inicio": 235.41,
+      "fim": 239.596,
+      "paragrafo": 7,
+      "fonte": "vx_07_3",
+      "entrada": 1.707,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.893,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v053",
+      "tipo": "clipe",
+      "inicio": 239.596,
+      "fim": 245.05,
+      "paragrafo": 7,
+      "fonte": "vx_07_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.454,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v054",
+      "tipo": "clipe",
+      "inicio": 245.05,
+      "fim": 250.01,
+      "paragrafo": 7,
+      "fonte": "vx_07_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.96,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v055",
+      "tipo": "clipe",
+      "inicio": 250.01,
+      "fim": 253.21,
+      "paragrafo": 7,
+      "fonte": "vx_07_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.2,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v056",
+      "tipo": "clipe",
+      "inicio": 253.21,
+      "fim": 258.63,
+      "paragrafo": 7,
+      "fonte": "vx_07_1",
+      "entrada": 2.18,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v057",
+      "tipo": "clipe",
+      "inicio": 258.63,
+      "fim": 262.774,
+      "paragrafo": 7,
+      "fonte": "vx_07_2",
+      "entrada": 3.456,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v058",
+      "tipo": "motion",
+      "habilidade": "colagem_editorial",
+      "inicio": 262.774,
+      "fim": 266.09,
+      "paragrafo": 8,
+      "props": {
+        "texto": "O que a revisão mudou",
+        "selo": "2016 → 2019",
+        "fonte": "Ilustração",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "vx_08_1",
+          "entrada": 0
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "roteiro_paragrafo",
+          "texto": "O que a revisão mudou",
+          "inicio": 262.774,
+          "fim": 266.09
+        },
+        "ancora_s": 262.774
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v059",
+      "tipo": "clipe",
+      "inicio": 266.09,
+      "fim": 271.93,
+      "paragrafo": 8,
+      "fonte": "vx_08_2",
+      "entrada": 0.88,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 6.72,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v060",
+      "tipo": "clipe",
+      "inicio": 271.93,
+      "fim": 276.21,
+      "paragrafo": 8,
+      "fonte": "vx_08_3",
+      "entrada": 1.66,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado",
+      "saida": 5.94,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v061",
+      "tipo": "clipe",
+      "inicio": 276.21,
+      "fim": 281.57,
+      "paragrafo": 8,
+      "fonte": "vx_08_1",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 5.36,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v062",
+      "tipo": "clipe",
+      "inicio": 281.57,
+      "fim": 286.23,
+      "paragrafo": 8,
+      "fonte": "vx_08_2",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 4.66,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v063",
+      "tipo": "clipe",
+      "inicio": 286.23,
+      "fim": 289.65,
+      "paragrafo": 8,
+      "fonte": "vx_08_3",
+      "entrada": 0.0,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 3.42,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v064",
+      "tipo": "clipe",
+      "inicio": 289.65,
+      "fim": 295.262,
+      "paragrafo": 8,
+      "fonte": "vx_08_1",
+      "entrada": 1.988,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v065",
+      "tipo": "clipe",
+      "inicio": 295.262,
+      "fim": 299.448,
+      "paragrafo": 8,
+      "fonte": "vx_08_2",
+      "entrada": 3.414,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v066",
+      "tipo": "clipe",
+      "inicio": 299.448,
+      "fim": 304.353,
+      "paragrafo": 8,
+      "fonte": "vx_08_3",
+      "entrada": 2.695,
+      "selecao": "sequencial",
+      "confianca": null,
+      "revisar": false,
+      "motivo": "sem @busca no roteiro: plano escolhido por ordem/variedade, conteúdo não verificado | REUSO: material deste bloco acabou",
+      "saida": 7.6,
+      "movimento": "zoom_in"
+    }
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio).",
+  "direcao_visual": {
+    "versao": 1,
+    "estilo": "documentario-vox",
+    "motor": "algoritmo"
+  },
+  "mistura": {
+    "alvo_imagens_pct": 100,
+    "origem_imagens": "ia",
+    "imagens_pct": 0.0,
+    "imagens_s": 0,
+    "clipes_s": 273.59
+  },
+  "para_revisar": []
+}

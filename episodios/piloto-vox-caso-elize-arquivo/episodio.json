@@ -1,0 +1,43 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "Caso Elize Matsunaga · Edição de arquivo",
+  "sobrescrever_perfil": {
+    "audio": {
+      "trilha_db": -26
+    },
+    "estudio": {
+      "guia": {},
+      "publicacao": {
+        "rodape": "Fontes factuais:\nTJSP: https://www.tjsp.jus.br/Imprensa/Noticias/Noticia?codigoNoticia=38319\nSTJ: https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F06%2F2019&num_registro=201801143731\nSTF: https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=426390&ori=1\n\nEdição de teste local. O registro do TJSP e as fotografias de imprensa estão identificados em tela, com reutilização pública pendente. As imagens institucionais posteriores são de contexto.\n\nCréditos e condições de reutilização em FONTES-ARQUIVO.md."
+      },
+      "tom": "Factual, respeitoso, em português brasileiro",
+      "palavras_por_minuto": 149,
+      "midia": {
+        "max_por_paragrafo": 3,
+        "provedores": [
+          "ia"
+        ],
+        "mistura": {
+          "origem_imagens": "ia",
+          "imagens_pct": null
+        },
+        "min_por_paragrafo": 3
+      },
+      "nicho": "Documentário jornalístico",
+      "publico": "Adultos interessados em como o sistema de Justiça funciona",
+      "shorts": {
+        "quantidade": 0
+      },
+      "thumbnail": {
+        "ia": false
+      }
+    },
+    "estilo_video": {
+      "id": "documentario-vox"
+    }
+  },
+  "estudio": {
+    "tema": "Caso Elize Matsunaga: da morte de Marcos ao júri e à revisão da pena. Documentário jornalístico sóbrio em pt-BR. 735 a 755 palavras narradas em 8 parágrafos com pelo menos 85 palavras cada para cinco minutos. Comece em 5 de dezembro de 2016, na leitura da sentença no Fórum da Barra Funda, e abra a pergunta sobre o que mudou em 2019. Marcos Kitano Matsunaga foi morto por Elize em 19 de maio de 2012, no apartamento do casal em São Paulo. Diga de modo breve que ela confessou a autoria e foi pronunciada em agosto de 2013, sem descrever atos violentos ou procedimentos. O júri de 2016 durou sete dias. O TJSP anunciou pena inicial total de 19 anos, 11 meses e um dia. O júri acolheu uma das três qualificadoras propostas, a que diz respeito à impossibilidade de defesa da vítima, e houve condenação também por destruição e ocultação de cadáver. Em 2019 o STJ reconheceu a atenuante de confissão espontânea e fixou 16 anos e 3 meses na parcela relativa ao homicídio qualificado no HC 450.201. Identifique os diferentes escopos dos números e não apresente 16 anos e 3 meses como total combinado. Em outubro de 2019 a Segunda Turma do STF negou pedido da defesa de reexaminar a dosimetria. Explique em português simples o que é pronúncia, júri, qualificadora e dosimetria. Evite pormenores da violência, arma, método, reencenação, motives presumidos, nomes de familiares, relatos privados, situação carcerária atual, leis novas e diálogos inventados. Referências do roteiro somente TJSP, acórdão do STJ e comunicado do STF, parafraseados. Para image search, use frases em inglês com objetos neutros: Sao Paulo skyline, empty Brazilian court, paper case file, typewriter desk, abstract civic building. Nada de pessoas reconhecíveis, armas, crime scene, cadáveres, datas escritas ou fake court documents. Crie capítulos em português e capa curta, tom de documentário, sem CTA.",
+    "duracao_min": 5.0
+  }
+}

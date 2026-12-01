@@ -1,0 +1,48 @@
+// Roteiro gerado por 'fv roteiro' (codex/padrão da conta) em 2026-11-29 08:17.
+// Tema: O Bom Samaritano: quem se fez próximo? Vídeo narrativo ilustrado em português brasileiro, baseado em Lucas 10, versículos 25 a 37. Use 725 a 755 palavras faladas, em 8 parágrafos com 85 a 105 palavras cada, construindo cerca de 5 minutos. Abra dentro do conflito: três viajantes viram o mesmo homem caído, mas só um parou. Depois volte brevemente à pergunta do intérprete da Lei e avance pelo caminho de Jerusalém para Jericó, pelo sacerdote e pelo levita, pelo samaritano que se aproxima, pelos cuidados com azeite e vinho e o transporte no seu animal, pela hospedaria e os dois denários, pela pergunta final de Jesus e por um exemplo moderno apresentado expressamente como aplicação. Mostre a mudança de quem é meu próximo para quem se fez próximo. Faça paráfrase original. Não atribua motivos aos dois que passaram, nem dê nome, raça, classe ou falas inventadas aos personagens. Não indique a espécie do animal como fato do texto. Use tom envolvente, respeitoso e concreto. Sem saudação, sem suspense artificial, sem prefácio, sem CTA comercial. Em cada busca, descreva uma cena bíblica concreta em inglês, com um personagem ou objeto, ação, local, ancient Judea, no modern objects. Para o exemplo atual, peça uma metáfora visual como uma mão estendida, sem carros ou letreiros. Use capítulos curtos em português, título com Bom Samaritano e texto curto de capa.
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: ia_ef7b352d10, ia_6fd75c8fa4, ia_7cac725137
+@busca: Traveler kneels beside roadside casualty, ancient Judea, no modern objects
+@titulo: O Bom Samaritano | Quem se fez próximo? ; sobrescrito=Lucas 10:25–37 ; duracao=3.9
+Na parábola do Bom Samaritano, três viajantes viram o mesmo homem caído, mas só um parou. O que fez desse viajante o próximo do ferido? A resposta aparece no que ele fez à beira da estrada e no cuidado que manteve depois de tirar o homem dali. Quando Jesus contou essa história, a conversa tinha começado com uma pergunta sobre a vida eterna. O homem que fez a pergunta conhecia a Lei e sabia o que ela dizia sobre amar o próximo. Queria saber a quem esse mandamento se aplicava.
+
+// fv midia
+@fontes: ia_906f89b2e8, ia_0865a468a7, ia_f39d888e63
+@busca: Man addresses seated teacher outdoors, ancient Judea, no modern objects
+Um intérprete da Lei se levantou para pôr Jesus à prova. Perguntou o que precisava fazer para receber a vida eterna. Jesus quis saber o que estava escrito na Lei e como aquele homem a entendia. O intérprete respondeu que era preciso amar a Deus com todo o coração, com toda a alma, com toda a força e com todo o entendimento, e amar o próximo como a si mesmo. Jesus confirmou a resposta e o chamou a viver assim. O homem, querendo se justificar, fez outra pergunta. E quem é o meu próximo?
+
+// fv midia
+@fontes: ia_8514512e05, ia_93d0ab52ba, ia_155bfac743, ia_af0a511667
+@busca: Robed traveler passes wounded man, ancient Judea, no modern objects
+@titulo: De Jerusalém a Jericó ; duracao=3.6
+Jesus respondeu com a história de um homem que descia de Jerusalém para Jericó. No caminho, assaltantes o atacaram, tiraram suas roupas, espancaram o viajante e foram embora. Ele ficou caído, quase morto. Por aquela mesma estrada descia um sacerdote. Viu o homem ferido e passou pelo outro lado. Depois, um levita chegou ao local. Também viu o homem e passou pelo outro lado. Jesus conta o que os dois fizeram em poucas palavras. Quando o levita segue viagem, o ferido continua no mesmo lugar. Então chega um samaritano.
+
+// fv midia
+@fontes: ia_c472a2cebf, ia_b8d85f35c2, ia_7042f3db00, ia_b0324451cb, ia_ae41d28334
+@busca: Traveler bandages wounds beside road, ancient Judea, no modern objects
+O samaritano também estava de viagem. Ao chegar perto do ferido, viu o homem e sentiu compaixão. Aproximou-se, aplicou azeite e vinho nas feridas e fez curativos. O cuidado começou ali, no chão da estrada, com o que ele tinha à mão. Depois, colocou o ferido sobre o seu próprio animal e o levou a uma hospedaria. Havia agora um lugar onde aquele homem podia receber cuidados. O samaritano ainda ficou ali cuidando dele. Na manhã seguinte, quando chegou a hora de partir, tomou uma providência para que o atendimento continuasse.
+
+// fv midia
+@fontes: ia_84a432809a, ia_df6e50d642, ia_dc0ebf4cc9, ia_44e17cfecb
+@busca: Traveler hands innkeeper coins indoors, ancient Judea, no modern objects
+@titulo: Dois denários ; duracao=3.3
+O samaritano entregou dois denários ao hospedeiro e pediu que cuidasse do ferido. Se a despesa passasse daquele valor, ele acertaria a diferença quando voltasse. O homem que havia sido deixado na estrada agora tinha abrigo e alguém encarregado de cuidar dele. A promessa de voltar fazia parte desse acordo. O samaritano assumiu também o custo do que ainda pudesse ser necessário. É nesse ponto, com o ferido na hospedaria e o cuidado encaminhado, que Jesus encerra a história e volta a falar com o intérprete da Lei.
+
+// fv midia
+@fontes: ia_f305ce6a81, ia_e052567463, ia_b7ad7950cd, ia_51fc46f313
+@busca: Teacher addresses listener in courtyard, ancient Judea, no modern objects
+@titulo: Quem se fez próximo? ; duracao=3.7
+Jesus perguntou qual dos três tinha se feito próximo do homem que caiu nas mãos dos assaltantes. O intérprete respondeu que foi aquele que agiu com misericórdia. Jesus então o orientou a fazer o mesmo. Repare como a pergunta mudou. No começo, o intérprete queria saber quem era o seu próximo. No fim, precisou reconhecer quem se fez próximo do ferido. Para responder, bastava acompanhar o que aconteceu na estrada e na hospedaria. A misericórdia que ele reconheceu na resposta tinha aparecido em gestos que o ferido podia sentir e dos quais dependia.
+
+// fv midia
+@fontes: ia_042c87ae63, ia_263cd9d03b, ia_8c0cea1287, ia_43a6ae217d
+@busca: Hand reaches toward seated stranger, ancient Judea, no modern objects
+Como aplicação para hoje, imagine que você chega ao prédio onde mora e encontra uma pessoa sentada no chão do corredor depois de uma queda. Vocês mal se conhecem. Você para, pergunta como ela está e, ao perceber que precisa de atendimento, chama ajuda. Enquanto espera, fica por perto e, se ela pedir, avisa alguém de confiança. Nessa situação, fazer-se próximo é prestar a ajuda que está ao seu alcance e acompanhar o que acontece a seguir. Tudo começa quando você interrompe o que estava fazendo para escutar aquela pessoa.
+
+// fv midia
+@fontes: ia_1430001916, ia_48b8069555, ia_1b0e9a3f24
+@busca: Traveler supports injured man indoors, ancient Judea, no modern objects
+Na estrada para Jericó, a compaixão do samaritano tomou a forma de curativos, de uma viagem até a hospedaria e de um compromisso com o dia seguinte. Foi desse jeito que ele se fez próximo de alguém que encontrou pelo caminho. Quando Jesus pede ao intérprete que faça o mesmo, leva a conversa de volta ao mandamento que o próprio homem conhecia. Amar o próximo ganha a forma do cuidado que uma pessoa concreta precisa receber. Se quiser, conte nos comentários que gesto da parábola mais chamou a sua atenção.

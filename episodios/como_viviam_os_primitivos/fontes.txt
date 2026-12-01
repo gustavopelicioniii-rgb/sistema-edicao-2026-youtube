@@ -1,0 +1,2 @@
+# Caminhos de vídeos locais que NÃO devem ser copiados (um por linha).
+# Opcional: id=caminho  (ex.: t1=D:/videos/trailer1.mp4)

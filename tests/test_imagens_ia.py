@@ -71,6 +71,28 @@ class TestImagensIA(unittest.TestCase):
                 imagens_ia.gerar_imagem("x", Path(self.tmp.name) / "b.jpg", limite_diario=9500)
         post.assert_not_called()
 
+    def test_flux2_envia_referencia_e_invalida_cache_se_imagem_mudar(self):
+        raiz = Path(self.tmp.name)
+        pasta = raiz / "referencias"
+        pasta.mkdir()
+        ref = pasta / "personagem.jpg"
+        ref.write_bytes(jpeg_falso())
+        resposta = {"result": {"image": base64.b64encode(jpeg_falso()).decode()}}
+        with mock.patch.object(imagens_ia, "RAIZ", raiz), \
+                mock.patch.object(imagens_ia, "_post_flux2", return_value=resposta) as post:
+            kwargs = {"modelo": imagens_ia.MODELO_REFERENCIA, "referencias": ["referencias/personagem.jpg"]}
+            destino = raiz / "cena.jpg"
+            imagens_ia.gerar_imagem("walking", destino, **kwargs)
+            imagens_ia.gerar_imagem("walking", destino, **kwargs)
+            self.assertEqual(post.call_count, 1)
+            self.assertEqual(post.call_args.args[2], [ref.read_bytes()])
+            ref.write_bytes(jpeg_falso((20, 40, 200)))
+            imagens_ia.gerar_imagem("walking", destino, **kwargs)
+            self.assertEqual(post.call_count, 2)
+            self.assertAlmostEqual(imagens_ia.uso_hoje(), 2 * (4 * 26.05 + 5.37))
+            with self.assertRaisesRegex(ErroFluxo, "dentro da pasta"):
+                imagens_ia._referencias_locais(["../personagem.jpg"])
+
     def test_erro_de_cota_da_api_vira_mensagem_clara(self):
         erro = ErroFluxo('HTTP 429 em https://api.cloudflare.com/...: {"errors":[{"code":4006,"message":"you have used '
                          'up your daily free allocation of 10,000 neurons"}]}')
@@ -147,6 +169,9 @@ class TestPublicacaoIA(unittest.TestCase):
                            "px_1": {"provedor": "pexels", "autor": "Ana"}},
                  "paragrafos": {"1": {"fontes": ["ia_1", "px_1"]}}}
         self.assertEqual(len(publicacao.itens_de_ia(midia)), 1)  # ia_2 não está em uso
+        timeline = {"video": [{"fonte": "px_1"}, {"midias": {"fundo": {"fonte": "ia_2"}}},
+                              {"fonte": "ia_2"}]}
+        self.assertEqual(publicacao.itens_de_ia(midia, timeline), [midia["itens"]["ia_2"]])
         cred = banco.creditos(midia, {"ia_1", "px_1"})
         self.assertEqual([c["origem"] for c in cred], ["Pexels"])  # imagem de IA não entra como "banco"
         self.assertIn("inteligência artificial", publicacao.ROTULOS["pt"]["ia"])

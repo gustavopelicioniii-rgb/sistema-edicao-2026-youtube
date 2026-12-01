@@ -124,6 +124,17 @@ class TestRoteirista(unittest.TestCase):
         self.assertEqual(titulo["args"], ["Parte nova"])
         self.assertEqual(titulo["kv"]["sobrescrito"], "Part 1")
 
+    def test_documentario_vox_usa_titulo_e_capitulos_nas_colagens(self):
+        from motor.estilos_video import resolver
+
+        dados = roteirista.validar(roteiro_exemplo())
+        dados["titulos"][0] = "O primeiro título | uma introdução"
+        perfil = resolver(PERFIL, {}, {"estilo_video": {"id": "documentario-vox"}})
+        txt = roteirista.roteiro_txt(dados, perfil)
+        self.assertIn("@destaque: O primeiro título – uma introdução", txt)
+        self.assertIn("@destaque: Parte nova", txt)
+        self.assertNotIn("@titulo:", txt)
+
     def test_claude_parametros_e_fallback(self):
         dados = roteiro_exemplo()
         chamadas = {}
@@ -518,6 +529,8 @@ class TestPainelPendencias(unittest.TestCase):
         (self.eps / "ep1" / "episodio.json").write_text('{"perfil": "documentario-en"}', encoding="utf-8")
         self.fila = mock.Mock()
         self.fila.adicionar.side_effect = lambda tipo, args, *a, **k: {"id": tipo, "tipo": tipo, "args": args}
+        self.fila.ativo_do_episodio.return_value = None
+        self.fila.lock = threading.RLock()
         self.fila.resumo.side_effect = lambda t: t
         self.patch = mock.patch.object(painel, "EPISODIOS", self.eps)
         self.patch.start()
@@ -563,6 +576,28 @@ class TestPainelPendencias(unittest.TestCase):
         self.assertEqual(r["trabalho"]["args"][0], "trocar")
         self.assertEqual(r["render"]["args"], ["produzir", "ep1", "--de", "render"])
         self.assertEqual(self.fila.adicionar.call_args.kwargs["depende_de"], r["trabalho"]["id"])
+
+    def test_acompanhamento_mostra_capa_escolhida(self):
+        from motor.painel import acompanhar
+
+        saida = self.eps / "ep1" / "saida"
+        saida.mkdir()
+        for nome in ("thumbnail_1.jpg", "thumbnail_2.jpg"):
+            (saida / nome).touch()
+        (saida / "publicacao.json").write_text('{"thumbnail": "thumbnail_2.jpg"}', encoding="utf-8")
+        self.fila.ultimo_do_episodio.return_value = None
+        self.assertEqual(acompanhar("ep1", self.fila)["thumbnail"], "/arquivo/ep1/saida/thumbnail_2.jpg")
+
+    def test_producao_pelo_painel_passando_gpt_estilo_e_revisao(self):
+        dados = {"canal": "estudio-teste", "tema": "Como funciona uma lente?", "nome": "lente",
+                 "llm": "codex", "estilo": "explicador-visual", "voz": "piper", "revisar_abertura": True}
+        resultado = self._post("/api/produzir", json.dumps(dados).encode(), "application/json")
+        args = resultado["args"]
+        self.assertEqual(resultado["episodio"], "lente")
+        self.assertEqual(args[args.index("--llm") + 1], "codex")
+        self.assertEqual(args[args.index("--estilo") + 1], "explicador-visual")
+        self.assertEqual(args[args.index("--ate") + 1], "timeline")
+        self.assertIn("--revisar-abertura", args)
 
 
 class TestCanalVisual(unittest.TestCase):

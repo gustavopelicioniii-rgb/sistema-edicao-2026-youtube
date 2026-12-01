@@ -1,0 +1,19 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "Como medir uma árvore pela sombra?",
+  "sobrescrever_perfil": {
+    "estudio": {
+      "thumbnail": {
+        "ia": false
+      }
+    },
+    "exportacao": {
+      "preset": "ultrafast"
+    },
+    "estilo_video": {
+      "id": "explicador-visual",
+      "motor": "algoritmo"
+    }
+  },
+  "estudio": {}
+}

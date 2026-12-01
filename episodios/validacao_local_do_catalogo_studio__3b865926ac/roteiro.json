@@ -1,0 +1,41 @@
+{
+  "paragrafos": [
+    {
+      "capitulo": "",
+      "texto": "O primeiro trecho mostra uma cor vermelha. Observe a diferença entre as três imagens.",
+      "busca": "documentary b-roll footage",
+      "busca_alternativa": ""
+    },
+    {
+      "capitulo": "",
+      "texto": "Agora veremos um fundo azul. Ele ocupa toda a largura da tela por alguns segundos.",
+      "busca": "documentary b-roll footage",
+      "busca_alternativa": ""
+    },
+    {
+      "capitulo": "",
+      "texto": "Por fim entra o fundo verde. Isso encerra nosso teste de montagem com imagens locais.",
+      "busca": "documentary b-roll footage",
+      "busca_alternativa": ""
+    }
+  ],
+  "clima": null,
+  "titulos": [
+    "Validação local do catálogo Studio OS"
+  ],
+  "descricao": "O primeiro trecho mostra uma cor vermelha. Observe a diferença entre as três imagens. Agora veremos um fundo azul. Ele ocupa toda a largura da tela por alguns segundos. Por fim entra o fundo verde. Isso encerra nosso teste de montagem com imagens locais.",
+  "tags": [],
+  "thumbnail": {
+    "texto": "Validação local do catálogo",
+    "busca": "documentary b-roll footage"
+  },
+  "_gerado": {
+    "provedor": "local",
+    "modelo": "claude-opus-5-5",
+    "data": "2026-11-28 20:43",
+    "tema": null,
+    "texto_do_usuario": true,
+    "palavras": 44,
+    "duracao_estimada_min": 0.2
+  }
+}

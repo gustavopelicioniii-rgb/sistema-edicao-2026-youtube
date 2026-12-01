@@ -1,0 +1,8 @@
+@busca: tree casting long shadow on a field sunset
+Dá para descobrir a altura de uma árvore sem subir nela. Para medir a árvore pela sombra, você precisa de uma fita métrica e de uma haste reta. Imagine que a haste tem dois metros e que sua sombra mede três metros.
+
+@busca: comparison of tree shadow and straight post
+Nesse mesmo instante, a sombra da árvore mede doze metros. Compare as duas sombras. A da árvore tem quatro vezes o comprimento da sombra da haste. Se o chão é plano e as duas estão na vertical, a altura da árvore também é quatro vezes maior.
+
+@busca: diagram showing two similar triangles and sunlight
+Multiplique dois metros por quatro. O resultado é oito metros. A geometria funciona porque a luz chega quase paralela aos dois objetos, formando triângulos semelhantes. Faça as duas medições no mesmo momento, porque as sombras mudam com o movimento aparente do Sol.

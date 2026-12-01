@@ -156,10 +156,14 @@
     const entries=itemsFor(d);
     const card = (e, c) => {
       const name = e.nome || e.id;
-      return `<a class="os-task" href="${e.demo ? "#/visao/demo" : e.ideia ? rel("calendario") : rel(`video/${encodeURIComponent(name)}`)}" ${!e.demo && !e.ideia ? `draggable="true" data-episode="${esc(name)}" data-stage="${esc(e.col)}"` : ""}>
+      const abre = `<a class="os-task" href="${e.demo ? "#/visao/demo" : e.ideia ? rel("calendario") : rel(`video/${encodeURIComponent(name)}`)}" ${!e.demo && !e.ideia ? `draggable="true" data-episode="${esc(name)}" data-stage="${esc(e.col)}"` : ""}>
         <div class="os-task-art">${img(e.capa,"")||icon(c[2])}</div>
         <div class="os-task-info"><b>${esc(e.titulo)}</b><small class="${c[3]}">${esc(e.label || (e.ideia?"Ideia":ROTULO_STATUS[e.status] || c[1]))}</small></div>
         ${icon("more","os-task-more")}</a>`;
+      const excluir = full && !e.demo && !e.ideia && !["produzindo","na_fila"].includes(e.status);
+      return excluir ? `<div class="os-task-with-actions">${abre}
+        <button class="botao perigo pequeno" type="button" data-excluir-episodio="${esc(name)}"
+          aria-label="Excluir vídeo: ${esc(e.titulo)}">Excluir vídeo</button></div>` : abre;
     };
     const grouped=cols.map((c,i)=>{
       const filtered=entries.filter(e=>e.col===c[0]);const count=d.demo&&!model.filter?demos.counts[i]:filtered.length;
@@ -231,10 +235,32 @@
     const parsed = new Date(date);
     return Number.isNaN(parsed.getTime()) ? date : parsed.toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
   }
+  const exemplosEstilo = {
+    "documentario-vox": "Colagem editorial, datas e comparações em tela.",
+    "documentario-arquivo": "Acervo, legendas de identificação e linhas do tempo.",
+    "explicador-visual": "Diagramas e gráficos para explicar um conceito.",
+    "montagem-propria": "Edição a partir dos seus próprios arquivos."
+  };
+
+  function estilosHome(estilos) {
+    if (!estilos?.length) return "";
+    return `<section class="os-style-library" aria-labelledby="os-style-title">
+      <h2 id="os-style-title">Estilos de edição</h2>
+      <div class="os-style-grid">${estilos.map(([id, nome]) => `
+        <a class="os-style-card" href="#/novo/estilo/${encodeURIComponent(id)}">
+          <div class="os-style-art">${exemplosEstilo[id] ? img(`/estatico/estilo-${id}.jpg`, "") : icon("play")}</div>
+          <div class="os-style-info"><h3>${esc(nome)}</h3>
+            ${exemplosEstilo[id] ? `<p>${esc(exemplosEstilo[id])}</p>` : ""}
+            <span>Usar estilo ${icon("arrow")}</span>
+          </div>
+        </a>`).join("")}</div>
+    </section>`;
+  }
+
   async function liveData() {
     const get=(id)=>api(`studio/${id}`).catch(()=>({}));
-    const [canais,eps,ideas,events,costs,analytics,flows,meta,agenda] = await Promise.all([
-      carregarCanais(),api("episodios"),get("ideias"),get("eventos"),get("custos"),get("analytics"),get("automacoes"),get("canais"),get("agenda")
+    const [canais,eps,ideas,events,costs,analytics,flows,meta,agenda,estilos] = await Promise.all([
+      carregarCanais(),api("episodios"),get("ideias"),get("eventos"),get("custos"),get("analytics"),get("automacoes"),get("canais"),get("agenda"),StudioUI.estilos().then(itens => itens.filter(([id]) => id !== "canal")).catch(() => [])
     ]);
     const overlay = Object.fromEntries((meta.items||[]).map(c=>[c.perfil||c.id||c.nome,c]));
     const ag = agenda.items||[];
@@ -250,7 +276,7 @@
     });
     const entries=[...(ideas.items||[]).filter(e=>!e.episodio&&!['convertida','arquivada'].includes(e.status)).map(e=>({...e,ideia:true,col:"ideias"})),
       ...eps.map(e=>({...e,col:stageOf(e)}))];
-    return {demo:false,canais:profiles,entries,active:active.length,inFlight:eps.filter(e=>flags.has(e.status)).length,
+    return {demo:false,canais:profiles,entries,estilos,active:active.length,inFlight:eps.filter(e=>flags.has(e.status)).length,
       agents:estado.trabalhos.filter(t=>t.status==="rodando").length,total:costs.total_hoje??costs.total??null,
       logs:(events.items||[]).slice(0,12).map(e=>[String(e.criado||e.data||e.quando||"").slice(11,16),e.mensagem||e.titulo||e.tipo]),
       costs,analytics,flow:flows.items?.find(x=>x.ativo)||flows.items?.[0]};
@@ -271,6 +297,11 @@
     target.querySelectorAll("[data-os-view]").forEach(b=>b.onclick=()=>{model.view=b.dataset.osView; paint(target,route,param);});
     target.querySelector("[data-os-filter]")?.addEventListener("change",(ev)=>{model.filter=ev.target.value;paint(target,route,param);});
     target.querySelectorAll("[data-os-tasks]").forEach(b=>b.onclick=()=>{model.tasks=b.dataset.osTasks;paint(target,route,param);});
+    target.querySelectorAll("[data-excluir-episodio]").forEach(b => b.addEventListener("click", () => {
+      const nome = b.dataset.excluirEpisodio;
+      const episodio = model.data.entries.find(e => e.nome === nome);
+      StudioUI.excluirVideo(b, nome, episodio?.titulo, () => render(target, route, param));
+    }));
     target.querySelectorAll("[data-add-idea]").forEach(b=>b.onclick=(e)=>{e.preventDefault();if(!model.demo)ideaDialog();});
     target.querySelectorAll("[data-job-log]").forEach(b=>b.onclick=async ()=>{
       try {const log=await api(`trabalho/${encodeURIComponent(b.dataset.jobLog)}`);document.querySelector("#os-job-log").textContent=log.linhas.join("\n")||"Nenhuma linha registrada.";}catch(e){toast(e.message,true);}
@@ -303,7 +334,7 @@
       target.innerHTML=`<div class="os-internal-heading"><div><h1>Fila de processamento</h1><p>Trabalhos, andamento e logs do estúdio.</p></div><a href="#/videos" class="os-button">Central de produção</a></div>${jobs(d,true)}<pre id="os-job-log" class="os-panel os-job-log" aria-live="polite"></pre>`;
     } else {
       target.innerHTML=`<h1 class="os-sr">Visão geral</h1>${d.demo?'<div class="os-demo-notice">Demonstração visual <a href="#/visao">Voltar aos dados reais</a></div>':""}
-        ${indicators(d)}${channelCards(d.canais.slice(0,3),d.demo)}
+        ${estilosHome(d.estilos)}${indicators(d)}${channelCards(d.canais.slice(0,3),d.demo)}
         <div class="os-main-grid">${pipeline(d)}${jobs(d)}</div>
         <div class="os-bottom">${performance(d)}${costs(d)}${workflows(d)}</div>`;
     }

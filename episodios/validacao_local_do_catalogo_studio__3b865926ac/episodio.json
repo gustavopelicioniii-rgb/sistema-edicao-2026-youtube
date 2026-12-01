@@ -1,0 +1,10 @@
+{
+  "perfil": "estudio-teste",
+  "titulo": "Validação local do catálogo Studio OS",
+  "sobrescrever_perfil": {
+    "estilo_video": {
+      "id": "montagem-propria"
+    }
+  },
+  "estudio": {}
+}

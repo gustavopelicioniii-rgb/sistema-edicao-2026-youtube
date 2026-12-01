@@ -74,3 +74,58 @@
 @media (max-width:1100px){.pp{grid-template-columns:1fr}.pp-lista{border-right:0;border-bottom:1px solid var(--os-edge)}.pp-meio{grid-template-columns:1fr}.pp-passos b{font-size:12px}}
 @media (max-width:620px){.pp-passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px}.pp-passos li::before{display:none}.pp-passos small{overflow-wrap:anywhere}}
 @media (prefers-reduced-motion:reduce){.pp-selo i,.pp-passos li.agora .pp-bola,.pp-barra.indeterminada i{animation:none}}
+
+/* Nova produção */
+.os-novo { container-type: inline-size; }
+.os-novo .os-work-grid { display: grid; align-items: start; gap: 14px; }
+.os-novo .sp-card { padding: clamp(12px, 2cqi, 18px); gap: 14px; }
+.os-novo .sp-card h2 { padding-bottom: 10px; border-bottom: 1px solid var(--os-edge); }
+.os-novo .os-fields, .os-novo #novo-lote {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.os-novo .os-novo-grupo { display: grid; gap: 6px; min-width: 0; }
+.os-novo #novo-material { margin-top: 2px; }
+.os-novo .duracao-linha { display: flex; align-items: center; gap: 10px; }
+.os-novo .duracao-linha input[type=range] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--os-red);
+}
+.os-novo #o-dur { flex: none; font-variant-numeric: tabular-nums; }
+.os-novo #o-roteiro, .os-novo #estimativa, .os-novo [data-status] { color: var(--os-muted); }
+.os-novo #o-roteiro:empty, .os-novo [data-status]:empty, .os-novo #novo-lote > div:empty { display: none; }
+.os-novo #f-roteiro { font-size: 15px; min-height: 120px; }
+.os-novo input[type=file] { font-size: 12px; font-weight: 400; }
+.os-novo #o-audio { width: 100%; max-width: 420px; }
+.os-novo .os-work-grid label:has(> input[type=checkbox]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-block: 6px;
+  cursor: pointer;
+}
+.os-novo .os-work-grid input[type=checkbox] { flex: none; margin-top: 2px; }
+.os-novo .os-fields label:has(> input[type=checkbox]),
+.os-novo #novo-lote > :is([data-status], div) { grid-column: 1 / -1; }
+.os-novo #novo-lote [data-enviar] { justify-self: start; }
+.os-novo .os-abertura-opcao { margin: 0; border-top: 1px solid var(--os-edge); padding-top: 8px; }
+.os-novo .os-abertura-opcao label { min-height: 0; }
+.os-novo .os-work-grid :is(input, select, textarea, button) { scroll-margin-top: calc(var(--os-head) + 12px); }
+.os-novo .os-summary { overflow-wrap: anywhere; }
+.os-novo .os-summary a { color: var(--os-blue); text-decoration: underline; }
+.os-novo .os-summary button[type=submit] { min-height: 40px; }
+.os-novo .os-work-grid .os-button:disabled { opacity: .55; cursor: default; }
+.os-novo .os-work-grid label:has(> input:disabled) { cursor: default; }
+@container (min-width: 860px) {
+  .os-novo .os-work-grid { grid-template-columns: minmax(0, 1fr) minmax(265px, 30%); }
+}
+@media (min-height: 620px) {
+  @container (min-width: 860px) {
+    .os-novo .os-summary { position: sticky; top: calc(var(--os-head) + 14px); }
+  }
+}

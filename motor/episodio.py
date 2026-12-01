@@ -25,8 +25,11 @@ def carregar_perfil(nome: str, sobrescrever: dict | None = None) -> dict:
     if not p.exists():
         disponiveis = ", ".join(sorted(x.stem for x in PERFIS.glob("*.json") if not x.stem.startswith("_")))
         raise ErroFluxo(f"perfil '{nome}' não existe. Disponíveis: {disponiveis}")
-    perfil = mesclar(PERFIL_BASE, ler_json(p))
+    canal = ler_json(p)
+    perfil = mesclar(PERFIL_BASE, canal)
     perfil = mesclar(perfil, sobrescrever or {})
+    from .estilos_video import resolver
+    perfil = resolver(perfil, canal, sobrescrever)
     perfil["nome"] = nome
     return perfil
 

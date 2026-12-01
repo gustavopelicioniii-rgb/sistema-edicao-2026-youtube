@@ -21,12 +21,14 @@ import math
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
 
 from .config import chave
 from .util import RAIZ, ErroFluxo, exigir, gravar_json, hash_curto, ler_json, log, rodar
 
 PASTA_CACHE = RAIZ / "imagens_ia_cache"
 MODELO_PADRAO = "@cf/black-forest-labs/flux-1-schnell"
+MODELO_REFERENCIA = "@cf/black-forest-labs/flux-2-klein-4b"
 COTA_GRATIS = 10_000
 # neurons publicados em https://developers.cloudflare.com/workers-ai/platform/pricing/ (por tile 512² e por passo)
 PRECOS = {"@cf/black-forest-labs/flux-1-schnell": (4.80, 9.60)}
@@ -80,7 +82,10 @@ def disponivel() -> bool:
     return bool(chave("CLOUDFLARE_ACCOUNT_ID") and _token()) and problema_chaves() is None
 
 
-def neurons_estimados(modelo: str, passos: int, largura: int = LADO_PADRAO, altura: int = LADO_PADRAO) -> float:
+def neurons_estimados(modelo: str, passos: int, largura: int = LADO_PADRAO, altura: int = LADO_PADRAO,
+                      referencias: int = 0) -> float:
+    if modelo == MODELO_REFERENCIA:
+        return math.ceil(largura / 512) * math.ceil(altura / 512) * 26.05 + referencias * 5.37
     tile, passo = PRECOS.get(modelo, PRECOS[MODELO_PADRAO])
     tiles = math.ceil(largura / 512) * math.ceil(altura / 512)
     return round(tile * tiles + passo * passos, 2)
@@ -148,8 +153,56 @@ def _traduzir_erro(texto: str) -> ErroFluxo:
     return ErroFluxo(f"Cloudflare Workers AI: {texto[:300]}")
 
 
+def _referencias_locais(referencias) -> list[bytes]:
+    if not isinstance(referencias, (list, tuple)) or len(referencias) > 4:
+        raise ErroFluxo("Informe até quatro imagens de referência da biblioteca local.")
+    raiz = (RAIZ / "referencias").resolve()
+    imagens = []
+    for nome in referencias:
+        if not isinstance(nome, str):
+            raise ErroFluxo("O caminho da imagem de referência precisa ser texto.")
+        caminho = (RAIZ / nome).resolve()
+        if not caminho.is_relative_to(raiz) or caminho.suffix.lower() not in (".jpg", ".jpeg"):
+            raise ErroFluxo("Use uma referência JPEG dentro da pasta referencias.")
+        if not caminho.is_file() or caminho.stat().st_size > 1024 * 1024:
+            raise ErroFluxo(f"Referência JPEG ausente ou grande demais: {caminho.name}")
+        from io import BytesIO
+        from PIL import Image
+        try:
+            bruto = caminho.read_bytes()
+            with Image.open(BytesIO(bruto)) as img:
+                if img.format != "JPEG" or max(img.size) >= 512:
+                    raise ErroFluxo(f"Referência precisa ser JPEG com menos de 512 px por lado: {caminho.name}")
+                img.verify()
+        except OSError as erro:
+            raise ErroFluxo(f"Não foi possível ler a referência JPEG: {caminho.name}") from erro
+        imagens.append(bruto)
+    return imagens
+
+
+def _post_flux2(prompt, seed, imagens):
+    import json
+    from urllib.request import Request
+    from .rede import _abrir
+
+    campo = uuid4().hex
+    partes = []
+    for nome, valor in {"prompt": prompt, "seed": seed, "width": 1024, "height": 576}.items():
+        partes.append(f'--{campo}\r\nContent-Disposition: form-data; name="{nome}"\r\n\r\n{valor}\r\n'.encode())
+    for i, imagem in enumerate(imagens):
+        partes.extend([f'--{campo}\r\nContent-Disposition: form-data; name="input_image_{i}"; '
+                       f'filename="referencia-{i}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode(),
+                       imagem, b"\r\n"])
+    partes.append(f"--{campo}--\r\n".encode())
+    pedido = Request(_url(MODELO_REFERENCIA), data=b"".join(partes), method="POST",
+                     headers={"Authorization": f"Bearer {_token()}",
+                              "Content-Type": f"multipart/form-data; boundary={campo}"})
+    with _abrir(pedido, 180, 1) as resposta:
+        return json.load(resposta)
+
+
 def gerar_imagem(prompt: str, destino: Path, modelo: str = MODELO_PADRAO, passos: int = 4, seed: int | None = None,
-                 limite_diario: float = COTA_GRATIS * 0.95) -> Path:
+                 limite_diario: float = COTA_GRATIS * 0.95, referencias=()) -> Path:
     """Gera (ou reaproveita do cache) uma imagem JPEG para o prompt."""
     from .rede import post_json
     if not disponivel():
@@ -157,17 +210,27 @@ def gerar_imagem(prompt: str, destino: Path, modelo: str = MODELO_PADRAO, passos
     prompt = " ".join(prompt.split())[:2000]
     passos = max(1, min(8, int(passos)))
     seed = int(seed if seed is not None else int(hash_curto(prompt), 16) % 2_000_000_000)
-    cache = PASTA_CACHE / f"{hash_curto({'m': modelo, 'p': prompt, 's': passos, 'seed': seed})}.jpg"
+    imagens = _referencias_locais(referencias) if referencias else []
+    if imagens and modelo != MODELO_REFERENCIA:
+        raise ErroFluxo("O perfil precisa usar FLUX.2 Klein 4B para enviar referências visuais.")
+    chave_cache = {"m": modelo, "p": prompt, "s": passos, "seed": seed}
+    if imagens:
+        from hashlib import sha256
+        chave_cache["referencias"] = [sha256(img).hexdigest() for img in imagens]
+    cache = PASTA_CACHE / f"{hash_curto(chave_cache)}.jpg"
     if not cache.exists():
-        custo = neurons_estimados(modelo, passos)
+        custo = neurons_estimados(modelo, passos, referencias=len(imagens))
         if uso_hoje() + custo > limite_diario:
             raise SemCota(f"o consumo estimado de hoje ({uso_hoje():.0f} neurons) chegaria ao limite configurado "
                           f"({limite_diario:.0f}); a cota grátis zera às 00:00 UTC")
         try:
             # o esquema real do flux-1-schnell só aceita prompt e steps ("seed" dos exemplos da doc dá HTTP 400);
             # a variação entre takes vem do enquadramento no prompt, e o seed só separa entradas do cache
-            r = post_json(_url(modelo), {"prompt": prompt, "steps": passos},
-                          headers={"Authorization": f"Bearer {_token()}"}, timeout=180)
+            if modelo == MODELO_REFERENCIA:
+                r = _post_flux2(prompt, seed, imagens)
+            else:
+                r = post_json(_url(modelo), {"prompt": prompt, "steps": passos},
+                              headers={"Authorization": f"Bearer {_token()}"}, timeout=180)
         except ErroFluxo as e:
             raise _traduzir_erro(str(e)) from e
         dados = _imagem_da_resposta(r)

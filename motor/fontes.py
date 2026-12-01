@@ -94,8 +94,9 @@ def registrar_fontes(ep: Episodio) -> dict:
                 continue
             candidatos.append((ident, p, "local"))
     # 2) arquivos dentro de fontes/ (exceto baixados)
+    cadastrados = {p.resolve() for _,p,_ in candidatos}
     for f in sorted(ep.fontes_dir.glob("*")):
-        if f.suffix.lower() in EXT_VIDEO:
+        if f.suffix.lower() in EXT_VIDEO and f.resolve() not in cadastrados:
             candidatos.append((None, f, "local"))
     # 3) downloads do yt-dlp
     for f in sorted(ep.baixados_dir.glob("*")):

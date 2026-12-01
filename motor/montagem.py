@@ -13,6 +13,7 @@ import unicodedata
 from pathlib import Path
 
 from .episodio import Episodio
+from .trilhas import compor as compor_trilha
 from .util import ErroFluxo, duracao, gravar_json, ler_json, log
 
 DIRETIVAS_MOTION = {"comparar": "comparacao", "data": "data", "titulo": "titulo"}
@@ -142,29 +143,37 @@ class Seletor:
 
     def _janela(self, p: dict, L: float) -> float:
         """Entrada no plano. 1º uso: centrada; reusos alternam início/fim do plano (imagem diferente)."""
+        ultimo_inicio = max(0, self._dur_fonte(p["fonte"]) - L)
         if p["dur"] < L:
-            return round(p["inicio"], 3)
+            return round(min(p["inicio"], ultimo_inicio), 3)
         k = self.vezes.get((p["fonte"], p["plano"]), 0)
         if k == 0:
-            return round(p["inicio"] + (p["dur"] - L) / 2, 3)
-        return round(p["inicio"] if k % 2 else p["inicio"] + p["dur"] - L, 3)
+            inicio = p["inicio"] + (p["dur"] - L) / 2
+        else:
+            inicio = p["inicio"] if k % 2 else p["inicio"] + p["dur"] - L
+        return round(min(inicio, ultimo_inicio), 3)
 
     def _marcar(self, p: dict) -> None:
         c = (p["fonte"], p["plano"])
         self.usados.add(c)
         self.vezes[c] = self.vezes.get(c, 0) + 1
 
-    def escolher(self, L: float, busca: str | None, fontes: list[str] | None, fundo: bool = False) -> dict:
+    def escolher(self, L: float, busca: str | None, fontes: list[str] | None, fundo: bool = False,
+                 priorizar_relevancia: bool = False) -> dict:
         """fundo=True: fundo de cartão (fica atrás do texto), então evita gastar ali as imagens do usuário."""
         pool = [p for p in self.planos if not fontes or p["fonte"] in fontes]
         if not pool:
             raise ErroFluxo(f"nenhum plano nas fontes {fontes}")
+        pool = [p for p in pool if self._dur_fonte(p["fonte"]) >= L - .001] or pool
         chave = lambda p: (p["fonte"], p["plano"])
+        ids_pool = {chave(p) for p in pool}
         if busca and self.usar_clip:
             from .analise import buscar
             rank = buscar(self.ep, busca, top=0, fontes_permitidas=fontes)
-            ids_pool = {chave(p) for p in pool}
             rank = [r for r in rank if chave(r) in ids_pool]
+            if priorizar_relevancia:
+                relevantes = [r for r in rank if r["score"] >= self.limiar or r["fonte"].startswith("us_")]
+                rank = relevantes or rank
             livres = [r for r in rank if chave(r) not in self.usados and r["dur"] >= min(L, self.perfil["ritmo"]["take_min_s"])]
             livres = livres or [r for r in rank if chave(r) not in self.usados]
             if not livres:  # material deste bloco esgotado: reusa o menos usado (e com outra janela)
@@ -192,7 +201,7 @@ class Seletor:
                                for c in livres[1:4]],
             }
         # sem busca: percorre a ordem intercalada, preferindo planos que caibam no take
-        ordem = [p for p in self.ordem if not fontes or p["fonte"] in fontes]
+        ordem = [p for p in self.ordem if chave(p) in ids_pool]
         escolhido, reserva = None, None
         for k in range(len(ordem)):
             pos = (self.cursor + k) % len(ordem)
@@ -253,23 +262,6 @@ def _fatias(a: float, b: float, ritmo: dict, cortes_palavra: list[float]) -> lis
     return out
 
 
-def _trilha_musical(ep: Episodio, perfil: dict, dur: float) -> list[dict]:
-    musicas = sorted(p for p in ep.musicas_dir.glob("*") if p.suffix.lower() in {".wav", ".mp3", ".m4a", ".flac", ".ogg"})
-    trilha, t = [], 0.0
-    aud = perfil["audio"]
-    while musicas and t < dur - 0.01:
-        for m in musicas:
-            if t >= dur - 0.01:
-                break
-            dm = duracao(m)
-            fim = min(dur, t + dm)
-            trilha.append({"arquivo": str(m.relative_to(ep.pasta)).replace("\\", "/"), "inicio": round(t, 3),
-                           "fim": round(fim, 3), "entrada": 0.0, "volume_db": aud["trilha_db"],
-                           "ducking": aud["ducking"], "fade_s": aud["fade_trilha_s"]})
-            t = fim
-    return trilha
-
-
 def montar_sincronizado(ep: Episodio, perfil: dict, sinc: dict) -> dict:
     """Vídeo no mesmo tempo do áudio (narracao.wav = áudio do próprio corte); um item por plano."""
     if not ep.narracao.exists():
@@ -304,7 +296,7 @@ def montar_sincronizado(ep: Episodio, perfil: dict, sinc: dict) -> dict:
         "base_da_duracao": "narracao",
         "sincronizado": sinc,
         "narracao": {"arquivo": "narracao.wav", "inicio": 0.0, "volume_db": aud["narracao_db"]},
-        "trilha": _trilha_musical(ep, perfil, dur),
+        **compor_trilha(ep, perfil, dur),
         "legendas": {"ativas": perfil["legendas"]["ativas"] and bool(palavras), "origem": "trabalho/transcricao.json",
                      "texto_do_roteiro": False},
         "efeitos": {"transicao": "corte", "transicao_s": 0.0},
@@ -322,6 +314,14 @@ def montar(ep: Episodio, perfil: dict, usar_clip: bool = True) -> dict:
         return montar_sincronizado(ep, perfil, sinc)
     ritmo, motion_cfg = perfil["ritmo"], perfil["motion"]
     paragrafos = ler_roteiro(ep.roteiro)
+    from .estilos_video import ESTILOS_COM_DIRECAO_VISUAL
+
+    com_direcao = perfil.get("estilo_video", {}).get("id") in ESTILOS_COM_DIRECAO_VISUAL
+    manuais = {}
+    if com_direcao and ep.roteiro.exists():
+        from .banco import fontes_manuais
+
+        manuais = fontes_manuais(ep.roteiro.read_text(encoding="utf-8"))
     trans = None
     if (ep.trabalho / "transcricao.json").exists() and ep.narracao.exists():
         trans = ler_json(ep.trabalho / "transcricao.json")
@@ -422,19 +422,16 @@ def montar(ep: Episodio, perfil: dict, usar_clip: bool = True) -> dict:
                 vids = [f for f in pool if not mistura.eh_imagem(f)]
                 if imgs and vids:
                     restritas = imgs if mistura.quer_imagem(t_img, t_clip, e - s, mist["pct"]) else vids
-            escolha = sel.escolher((e - s) * vel, busca, restritas)  # acelerado consome mais fonte
+            escolha = sel.escolher((e - s) * vel, busca, restritas,
+                                    priorizar_relevancia=com_direcao and not manuais.get(idx + 1))
             t_clip += e - s
             if mistura.eh_imagem(escolha["fonte"]):
                 t_img += e - s
             itens.append({"id": f"v{nv:03d}", "tipo": "clipe", "inicio": s, "fim": e, "paragrafo": idx + 1,
                           **escolha, "saida": round(escolha["entrada"] + (e - s) * vel, 3)})
 
-    from .efeitos import atribuir
-    atribuir(itens, perfil.get("efeitos", {}))
-    trilha = _trilha_musical(ep, perfil, dur)
     aud = perfil["audio"]
 
-    revisar = [i["id"] for i in itens if i.get("revisar")]
     timeline = {
         "versao": 1,
         "episodio": ep.nome,
@@ -444,17 +441,29 @@ def montar(ep: Episodio, perfil: dict, usar_clip: bool = True) -> dict:
         "duracao": dur,
         "base_da_duracao": base,
         "narracao": {"arquivo": "narracao.wav", "inicio": 0.0, "volume_db": aud["narracao_db"]} if ep.narracao.exists() else None,
-        "trilha": trilha,
+        **compor_trilha(ep, perfil, dur, inicios),
         "audio_fontes": ({"volume_db": aud["audio_das_fontes_db"], "ducking": True}
                          if aud.get("audio_das_fontes_db") is not None else None),
         "legendas": {"ativas": perfil["legendas"]["ativas"] and bool(palavras), "origem": "trabalho/transcricao.json"},
         "efeitos": {"transicao": ritmo["transicao"], "transicao_s": ritmo["transicao_s"]},
         "video": itens,
-        "mistura": mistura.resumo(itens, mist),
-        "para_revisar": revisar,
         "_ajuda": ("Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), "
                    "rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio)."),
     }
+    from .efeitos import atribuir
+    atribuir(itens, perfil.get("efeitos", {}))
+    if com_direcao:
+        from .direcao_visual import aplicar
+
+        timeline = aplicar(
+            timeline, perfil, paragrafos=paragrafos, inicios=inicios, fins=fins, palavras=palavras,
+            duracao_voz=dur_voz, tempos_exatos=exatos, fontes=ler_json(ep.trabalho / "fontes.json"),
+            metadados=ler_json(ep.trabalho / "midia.json", {}).get("itens", {}),
+            manuais=manuais,
+        )
+    itens = timeline["video"]
+    timeline["mistura"] = mistura.resumo(itens, mist)
+    timeline["para_revisar"] = [i["id"] for i in itens if i.get("revisar")]
     return timeline
 
 
@@ -463,7 +472,23 @@ def gravar_timeline(ep: Episodio, timeline: dict, forcar: bool) -> Path:
         raise ErroFluxo(f"{ep.timeline} já existe (pode ter edições suas). Use --forcar para recriar; "
                         "a versão anterior vai para trabalho/timeline.anterior.json")
     if ep.timeline.exists():
-        (ep.trabalho / "timeline.anterior.json").write_text(ep.timeline.read_text(encoding="utf-8"), encoding="utf-8")
+        from .edicao import aprovacoes_em_rascunho
+
+        if aprovacoes_em_rascunho(ep):
+            raise ErroFluxo("Salve ou descarte as aprovações no editor antes de refazer a montagem.")
+        texto = ep.timeline.read_text(encoding="utf-8")
+        anterior = ler_json(ep.timeline)
+        novas = {cena["id"]: cena for cena in timeline["video"]}
+        for cena in anterior["video"]:
+            if cena.get("aprovada") is not True:
+                continue
+            ident = cena["id"]
+            sem_aprovacao = {k: v for k, v in cena.items() if k != "aprovada"}
+            if ident not in novas or {k: v for k, v in novas[ident].items() if k != "aprovada"} != sem_aprovacao:
+                raise ErroFluxo(f"A nova montagem altera a cena {ident} travada. Destrave-a antes de refazer a montagem.")
+            novas[ident]["aprovada"] = True
+        timeline["para_revisar"] = [i["id"] for i in timeline["video"] if i.get("revisar") and not i.get("aprovada")]
+        (ep.trabalho / "timeline.anterior.json").write_text(texto, encoding="utf-8")
     gravar_json(ep.timeline, timeline)
     n_rev = len(timeline["para_revisar"])
     log(f"[timeline] {ep.timeline} — {len(timeline['video'])} itens, {timeline['duracao']:.2f}s, {n_rev} para revisar")

@@ -22,6 +22,7 @@ Estúdio de 1 clique:
   produzir <episodio> [--de etapa] retoma/refaz um episódio (etapas: roteiro narracao midia analisar
                                    timeline render thumbnail publicacao verificar)
   roteiro | narrar | midia | thumbnail | publicacao <episodio>   cada etapa isolada
+  publicar <episodio> [--confirmar]   revisão local ou envio autorizado ao YouTube
   acervo importar <pasta> [--origem mixkit] [--restrito]        vídeos/músicas baixados à mão -> acervo/ e trilhas/
   acervo indexar | acervo listar
   painel [--porta 8765]            interface no navegador (ou dê dois cliques em Estudio.cmd)
@@ -95,6 +96,13 @@ def main(argv=None):
     s = sub.add_parser("ler"); s.add_argument("episodio"); s.add_argument("--url")
     s = sub.add_parser("analisar"); s.add_argument("episodio"); s.add_argument("--sem-clip", action="store_true")
     s = sub.add_parser("timeline"); s.add_argument("episodio"); s.add_argument("--forcar", action="store_true"); s.add_argument("--sem-clip", action="store_true")
+    s = sub.add_parser("previa", help="renderiza a abertura para revisão")
+    s.add_argument("episodio")
+    s.add_argument("--segundos", type=int, choices=[30, 60], default=30)
+    s.add_argument("--inicio", type=float, help="início do trecho em segundos")
+    s.add_argument("--fim", type=float, help="fim do trecho em segundos")
+    s.add_argument("--formato", choices=["horizontal", "vertical"])
+    s.add_argument("--snapshot", help=argparse.SUPPRESS)
     s = sub.add_parser("render"); s.add_argument("episodio"); s.add_argument("--formato", choices=["horizontal", "vertical"]); s.add_argument("--ate", type=float); s.add_argument("--saida")
     s.add_argument("--enquadramento", choices=["fundo_desfocado", "corte_central", "rosto_falante"], help="só para --formato vertical")
     s = sub.add_parser("verificar"); s.add_argument("episodio"); s.add_argument("--formato", choices=["horizontal", "vertical"]); s.add_argument("--arquivo")
@@ -123,16 +131,46 @@ def main(argv=None):
     s.add_argument("--duracao", type=float, help="duração alvo em minutos (padrão: a do perfil)")
     s.add_argument("--de", choices=ETAPAS); s.add_argument("--ate", choices=ETAPAS)
     s.add_argument("--refazer", action="append", default=[], choices=ETAPAS, help="ignora o cache dessa etapa")
-    s.add_argument("--llm", choices=["auto", "claude", "claude-code", "ollama", "manual"]); s.add_argument("--voz", choices=["piper", "windows", "elevenlabs"])
+    from motor.roteirista import PROVEDORES_LLM
+    s.add_argument("--llm", choices=PROVEDORES_LLM); s.add_argument("--voz", choices=["piper", "windows", "elevenlabs"])
     s.add_argument("--roteiro-arquivo", help="seu roteiro pronto (.txt, parágrafos separados por linha em branco); o LLM só faz buscas e metadados")
     s.add_argument("--imagens-pct", help="parte do tempo de tela em imagens, 0 a 100 (ou 'auto'); só neste vídeo")
     s.add_argument("--origem-imagens", choices=["usuario_e_ia", "usuario", "ia"], help="de onde vêm as imagens da mistura")
+    from motor.estilos_video import MOTORES, PRESETS
+    s.add_argument("--estilo", choices=["canal", *PRESETS])
+    s.add_argument("--motor", choices=MOTORES)
+    s.add_argument("--formato", choices=["horizontal","vertical","ambos"])
+    s.add_argument("--legenda", choices=["canal","discreta","desligada"])
+    s.add_argument("--autorizar-ia", action="store_true", default=None)
+    s.add_argument("--revisor", action="store_true", default=None)
+    s.add_argument("--teto-chamadas", type=int)
+    s.add_argument("--trilha-clima", help="clima da música neste vídeo")
+    s.add_argument("--reexportar", action="store_true", help="usa a timeline existente e atualiza as entregas sem gerar nova thumbnail")
+    s.add_argument("--revisar-abertura", action="store_true", help="prepara título, capa e até 20 s para aprovar antes da exportação")
+    s = sub.add_parser("abertura", help="consulta, prepara ou aprova a abertura antes da exportação")
+    s.add_argument("episodio")
+    modos = s.add_mutually_exclusive_group()
+    modos.add_argument("--preparar", action="store_true")
+    modos.add_argument("--aprovar", action="store_true")
+    s.add_argument("--versao")
+    s.add_argument("--titulo")
+    s.add_argument("--capa")
     s = sub.add_parser("roteiro"); s.add_argument("episodio"); s.add_argument("--tema"); s.add_argument("--referencia")
-    s.add_argument("--duracao", type=float); s.add_argument("--llm", choices=["auto", "claude", "claude-code", "ollama", "manual"]); s.add_argument("--forcar", action="store_true")
+    s.add_argument("--duracao", type=float); s.add_argument("--llm", choices=PROVEDORES_LLM); s.add_argument("--forcar", action="store_true")
     s = sub.add_parser("narrar"); s.add_argument("episodio"); s.add_argument("--voz", choices=["piper", "windows", "elevenlabs"]); s.add_argument("--forcar", action="store_true")
     s = sub.add_parser("midia"); s.add_argument("episodio"); s.add_argument("--forcar", action="store_true")
     s = sub.add_parser("thumbnail"); s.add_argument("episodio")
     s = sub.add_parser("publicacao"); s.add_argument("episodio")
+    s = sub.add_parser("publicar", help="revisa, envia ou acompanha a publicação no YouTube")
+    s.add_argument("episodio")
+    s.add_argument("--privacidade", choices=("private", "unlisted"), default="private")
+    s.add_argument("--agendar", metavar="DATA_HORA", help='ex.: "2026-11-30 18:00", horário de Brasília')
+    s.add_argument("--canal-id", help="canal conectado, para perfis sem vínculo")
+    s.add_argument("--confirmar", action="store_true", help="autoriza o envio ou a retomada da revisão")
+    modos = s.add_mutually_exclusive_group()
+    modos.add_argument("--status", action="store_true", help="consulta o andamento local sem acessar o YouTube")
+    modos.add_argument("--verificar", action="store_true", help="verifica o vídeo já recebido pelo YouTube")
+    modos.add_argument("--retomar", action="store_true", help="continua a tentativa registrada com --confirmar")
     s = sub.add_parser("shorts", help="Shorts verticais a partir do vídeo (método yt-shorts)"); s.add_argument("episodio")
     s = sub.add_parser("gancho", help="nota de gancho de um texto (fórmulas do youtube-agent-skill)"); s.add_argument("texto")
     s = sub.add_parser("acervo", help="bibliotecas locais (vídeos/músicas baixados à mão, ex.: Mixkit)")
@@ -169,7 +207,23 @@ def main(argv=None):
                 if a.origem_imagens:
                     mistura["origem_imagens"] = a.origem_imagens
             produzir(a.episodio, a.canal, a.tema, a.referencia, a.duracao, a.de, a.ate, tuple(a.refazer), a.llm, a.voz,
-                     texto, mistura)
+                     texto, mistura, trilha_clima=a.trilha_clima, reexportar=a.reexportar,
+                     opcoes_video={k:getattr(a,k) for k in ('estilo','motor','formato','legenda','revisor','autorizar_ia','teto_chamadas') if getattr(a,k) is not None},
+                     revisar_abertura=a.revisar_abertura)
+            return
+        if a.cmd == "abertura":
+            import json
+            from motor import abertura_editorial
+            from motor.episodio import Episodio
+
+            ep = Episodio.abrir(a.episodio)
+            if a.preparar:
+                dados = abertura_editorial.preparar(ep)
+            elif a.aprovar:
+                dados = abertura_editorial.aprovar(ep, {"versao": a.versao, "titulo": a.titulo, "capa": a.capa})
+            else:
+                dados = abertura_editorial.estado(ep)
+            print(json.dumps(dados, ensure_ascii=False, indent=2))
             return
         if a.cmd == "gancho":
             from motor.ganchos import nota
@@ -177,6 +231,11 @@ def main(argv=None):
             print(f"{r['nota']}/100 ({r['faixa']})  " + "  ".join(f"{k}={v}" for k, v in r["propriedades"].items()))
             print(f"mais fraca: {r['mais_fraca']} — {r['como_melhorar']}")
             return
+        if a.cmd == "publicar":
+            from motor.studio_servicos import publicar_cli
+            if a.retomar and not a.confirmar:
+                raise ErroFluxo("Use --retomar --confirmar depois de conferir o estado da tentativa.")
+            return publicar_cli(a)
         if a.cmd == "studio":
             from motor.studio_servicos import cli
             cli(a.acao, a.recurso, a.dados, a.executar)
@@ -226,6 +285,9 @@ def main(argv=None):
         elif a.cmd == "timeline":
             from motor.montagem import gravar_timeline, montar
             gravar_timeline(ep, montar(ep, ep.perfil(), usar_clip=not a.sem_clip), a.forcar)
+        elif a.cmd == "previa":
+            from motor.edicao import renderizar_previa
+            log(f"Prévia pronta: {renderizar_previa(ep, a.segundos, a.snapshot, inicio=a.inicio, fim=a.fim, formato=a.formato)}")
         elif a.cmd == "render":
             from motor.render import render
             log(f"pronto: {render(ep, a.formato, a.ate, a.saida, a.enquadramento)}")
@@ -287,10 +349,14 @@ def verificar_ep(ep, formato, arquivo):
 
 
 def trocar(ep, a):
+    from motor.edicao import aprovacoes_em_rascunho
+
     tl = ler_json(ep.timeline)
     item = next((i for i in tl["video"] if i["id"] == a.id), None)
     if not item or item["tipo"] != "clipe":
         raise ErroFluxo(f"clipe '{a.id}' não encontrado na timeline")
+    if item.get("aprovada") or item["id"] in aprovacoes_em_rascunho(ep):
+        raise ErroFluxo(f"Cena {a.id} travada. Destrave-a no editor antes de trocar o clipe.")
     antes = (item["fonte"], item["entrada"])
     if a.candidato:
         c = (item.get("candidatos") or [])[a.candidato - 1:a.candidato]
@@ -309,7 +375,7 @@ def trocar(ep, a):
     item["selecao"] = "manual"
     item["revisar"] = False
     item["motivo"] = "trocado manualmente"
-    tl["para_revisar"] = [i["id"] for i in tl["video"] if i.get("revisar")]
+    tl["para_revisar"] = [i["id"] for i in tl["video"] if i.get("revisar") and not i.get("aprovada")]
     gravar_json(ep.timeline, tl)
     log(f"{a.id}: {antes} -> ({item['fonte']}, {item['entrada']}). Rode 'render' (só esse segmento é refeito).")
 
@@ -317,13 +383,19 @@ def trocar(ep, a):
 def enquadrar(ep, recalcular=False):
     from pathlib import Path
     from motor import enquadramento
+    from motor.edicao import aprovacoes_em_rascunho
     from motor.fontes import fontes_registradas
     tl = ler_json(ep.timeline)
     perfil = ep.perfil(tl["perfil"])
     cfg, fps = perfil["vertical"]["rosto"], int(tl["fps"])
     fontes = fontes_registradas(ep)
+    revisoes = aprovacoes_em_rascunho(ep)
+    alterado = False
     for item in tl["video"]:
         if item["tipo"] != "clipe":
+            continue
+        if item.get("aprovada") or item["id"] in revisoes:
+            print(f"{item['id']} (cena travada)")
             continue
         e = item.get("enquadramento") or {}
         if e.get("origem") == "manual" or (e and not recalcular and enquadramento.vale_para(e, item)):
@@ -334,9 +406,11 @@ def enquadrar(ep, recalcular=False):
                                           ep.trabalho / "enquadramento"), **enquadramento.marca(item)}
             item["enquadramento"] = e
             situacao = "calculado"
+            alterado = True
         resumo = " | ".join(f"{t['inicio']:.1f}-{t['fim']:.1f}s {t.get('rosto') or '—'} cx={t['cx']}" for t in e["trechos"])
         print(f"{item['id']} ({situacao}, {e.get('rostos', '?')} rosto(s)): {resumo}")
-    gravar_json(ep.timeline, tl)
+    if alterado:
+        gravar_json(ep.timeline, tl)
     log("Edite item.enquadramento.trechos[].cx (0 = esquerda, 1 = direita) e marque \"origem\": \"manual\" para fixar.")
 
 

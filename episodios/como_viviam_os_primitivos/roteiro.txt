@@ -1,0 +1,164 @@
+// Roteiro gerado por 'fv roteiro' (codex/padrão da conta) em 2026-11-29 19:59.
+// Tema: como viviam os primitivos?
+// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.
+// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita).
+
+// fv midia
+@fontes: pb_192687, pb_12127
+@busca: prehistoric campfire reenactment at dusk
+Como viviam os humanos da pré-história quando a caça voltava de mãos vazias? Imagine que está escurecendo e ainda tem gente esperando para comer. A resposta começa bem antes desse fim de tarde. Para descobrir o que podia chegar ao fogo naquela noite, vamos acompanhar as decisões que um grupo tomava desde a hora de acordar.
+
+// fv midia
+@fontes: pb_28707, pb_57647
+@busca: dawn mist over river woodland meadow
+Imagine um grupo de nossa espécie, o Homo sapiens, vivendo no fim da última era glacial, milhares de anos antes de a agricultura se espalhar. Vamos seguir um dia possível numa paisagem com água, árvores e terreno aberto. O frio, os alimentos e os abrigos mudavam muito de região para região. Até no mesmo lugar, a chegada de outra estação podia virar a rotina do avesso.
+
+// fv midia
+@fontes: pb_10889, pb_35546
+@busca: hands uncover glowing embers beneath ash
+Ao acordar, uma das primeiras tarefas podia ser olhar para o fogo. Se ainda houvesse brasas sob a cinza, dava para recuperar a chama com material seco e acrescentar gravetos aos poucos. O fogo aquecia o abrigo e ajudava a preparar comida. E, se a manhã estivesse úmida, o trabalho já começava com uma pergunta bem prática. Onde encontrar algo seco o suficiente para queimar?
+
+// fv midia
+@fontes: pb_34316, pb_230779
+@busca: rock overhang above a riverbank
+O lugar onde o grupo dormia tinha influência sobre tudo isso. Uma saliência de rocha podia proteger da chuva. Em terreno aberto, os abrigos podiam ser montados com materiais disponíveis na região, como galhos e peles. Agora pense na distância até a água e no caminho de volta com comida ou lenha. Uma escolha feita na hora de montar o acampamento podia poupar caminhadas durante dias.
+
+// fv midia
+@fontes: pb_32443, pb_73847
+@busca: hands knapping flint beside a shelter
+Perto do abrigo, alguém podia aproveitar a luz da manhã para refazer o fio de uma ferramenta. Ao golpear certos tipos de pedra, é possível obter lascas com bordas afiadas. Uma lasca podia servir para cortar carne ou trabalhar fibras. Outra ferramenta, com uma borda de formato diferente, podia ajudar a raspar uma pele. Produzir o fio já exigia prática. Fazer a lasca sair no formato desejado exigia ainda mais.
+
+// fv midia
+@fontes: pb_26350, pb_11285
+@busca: hands fitting stone blade into wooden handle
+Boa parte desse equipamento era feita de materiais que se decompõem com o tempo. Madeira, fibras e peles costumam desaparecer, enquanto a pedra pode ficar enterrada por milhares de anos. É por isso que uma coleção de lascas conta só uma parte da história. Um cabo de madeira, por exemplo, podia mudar a maneira de segurar uma ferramenta e até a força com que ela era usada.
+
+// fv midia
+@fontes: pb_222082, pb_16160
+@busca: hikers following a winding riverbank trail
+Com as ferramentas à mão, vinha uma decisão que dependia da memória do grupo. Em que trecho do rio havia peixe? Que plantas costumavam dar fruto nessa época? Onde alguém tinha visto rastros no dia anterior? O mapa estava na lembrança de quem conhecia aquele lugar. E uma caminhada podia começar por uma informação bem simples, como saber quais frutos já estavam maduros.
+
+// fv midia
+@fontes: pb_381511, pb_127501, pb_382582
+@busca: hands picking wild berries beside woodland stream
+Para um grupo de caçadores e coletores, sair em busca de comida podia significar seguir vários caminhos na mesma manhã. Perto da água, havia lugares onde era possível pescar. Entre árvores e arbustos, a estação podia favorecer a procura por frutos ou sementes. E quem encontrava marcas frescas de animais podia seguir os rastros. Cada caminho custava tempo, e o retorno só ficava claro depois.
+
+// fv midia
+@fontes: pb_27539, pb_111280
+@busca: hands digging edible roots in woodland soil
+Coletar plantas exigia conhecer detalhes que passam despercebidos para quem só está atravessando uma mata. Algumas partes de uma planta são comestíveis, outras podem fazer mal. Certos alimentos precisam ser preparados antes de comer. E o que fica escondido no solo exige saber onde cavar. Uma pessoa experiente podia encontrar, a poucos passos do abrigo, algo que outra passaria a manhã inteira procurando.
+
+// fv midia
+@fontes: pb_286278, pb_133624
+@busca: fish gathering beneath shallow river surface
+Num trecho de rio, a procura por alimento tinha outro ritmo. Era preciso observar a correnteza e reconhecer onde os peixes costumavam passar ou se concentrar. Restos de peixe e, em alguns sítios, instrumentos feitos de osso mostram que a pesca fazia parte da vida de grupos pré-históricos. Dependendo do lugar e da época, uma boa pescaria podia render comida para dividir no acampamento.
+
+// fv midia
+@fontes: pb_282995, pb_89769
+@busca: animal tracks pressed into muddy woodland trail
+A caça, por sua vez, podia começar com uma marca quase invisível. Uma pegada no barro dava uma pista da direção em que o animal tinha passado. Vegetação amassada e outros sinais ajudavam a acompanhar o trajeto. Mesmo com experiência, era possível gastar horas andando e voltar sem carne. Bastava perder a trilha num trecho de chão duro ou descobrir que o animal já estava longe demais.
+
+// fv midia
+@fontes: pb_39981, pb_174452
+@busca: deer herd crossing a narrow riverbank
+Quando aparecia uma oportunidade de caça, o terreno fazia diferença. Um animal que podia correr livremente por uma planície se comportava de outra forma ao passar por uma margem estreita. Em algumas caçadas, agir em grupo permitia acompanhar a movimentação de vários pontos. Essa coordenação dependia de conhecer o comportamento do animal e de entender como as outras pessoas do grupo agiriam naquele momento.
+
+// fv midia
+@fontes: pb_186195, pb_179207
+@busca: archaeologist examining cut marks on animal bone
+E quando a caça dava certo, vinha uma tarefa que quase sempre desaparece nas cenas de perseguição. Alguém precisava separar o que seria aproveitado e decidir quanto dava para carregar. A carne podia alimentar o grupo, a pele podia virar material de trabalho e alguns ossos podiam servir para fazer ferramentas. Marcas de corte em ossos encontrados por arqueólogos ajudam a identificar partes desse trabalho.
+
+// fv midia
+@fontes: pb_66810, pb_65903
+@busca: people carrying hide bundles across grassland
+No caminho de volta, o peso podia decidir até o momento de parar. Um grupo que encontrasse um animal grande longe do acampamento tinha de lidar com a distância até o abrigo e com o tempo necessário para transportar o que fosse útil. Já uma coleta perto de casa permitia voltar mais cedo, buscar ajuda ou fazer outra viagem enquanto ainda havia luz.
+
+// fv midia
+@fontes: pb_3904, pb_257593
+@busca: hands sorting roots and nuts beside campfire
+Se a caça falhasse naquele dia, ainda podia haver peixe, plantas coletadas ou comida guardada de antes. O que entrava na refeição dependia do que aquele lugar oferecia e dos recursos que o grupo sabia aproveitar. Em lugares e épocas de escassez, havia menos opções, e uma volta de mãos vazias pesava mais. É aí que conhecer bem a estação e o terreno fazia tanta diferença.
+
+// fv midia
+@fontes: pb_12040, pb_135372
+@busca: hands adjusting branches on woodland shelter
+Enquanto algumas pessoas andavam atrás de comida, o acampamento também podia estar cheio de trabalho. Era preciso conseguir água, repor lenha, cuidar das crianças e preparar o que já havia sido trazido. Se um abrigo começasse a ceder depois da chuva, o conserto podia consumir parte da tarde. E uma ferramenta quebrada hoje podia fazer falta logo na primeira tarefa da manhã seguinte.
+
+// fv midia
+@fontes: pb_166808, pb_34091
+@busca: hands scraping animal hide with stone tool
+Pense numa pele recém-retirada. Para que ela pudesse virar uma cobertura de abrigo ou uma peça de vestuário, havia trabalho pela frente. Podia ser preciso tirar restos de tecido, raspar e amaciar o material. Ferramentas de pedra usadas nesse tipo de atividade deixam sinais de desgaste. Esses sinais ajudam pesquisadores a reconstruir um trabalho que raramente deixa a pele inteira para ser estudada.
+
+// fv midia
+@fontes: pb_1111, pb_51766
+@busca: hands stitching hide with a bone needle
+Em regiões frias, a maneira de juntar uma pele à outra podia fazer diferença para quem passava horas do lado de fora. Agulhas de osso com furo, encontradas em alguns sítios, mostram que havia gente capaz de costurar com precisão. A agulha cabia na mão. Para fazê-la, alguém precisava escolher um pedaço de osso, dar forma à ponta e abrir um furo sem partir a peça.
+
+// fv midia
+@fontes: pb_47064, pb_187970
+@busca: child watching adult shape a stone tool
+Quem estava aprendendo podia acompanhar essas tarefas de perto. Imagine uma criança vendo um adulto tentar tirar uma lasca de pedra. Ela podia observar onde ele apoiava o material, reparar no som do golpe e experimentar com um pedaço que pudesse quebrar. A cena é uma possibilidade, e ajuda a imaginar como uma habilidade difícil podia passar de pessoa para pessoa, com observação, repetição e correção.
+
+// fv midia
+@fontes: pb_262188, pb_262187, pb_17660
+@busca: researcher examining healed fracture on ancient bone
+O que cada pessoa fazia variava com o grupo, a estação e as circunstâncias. Uma caminhada longa pedia resistência. Preparar alimentos, reconhecer plantas e trabalhar a pedra pediam outras habilidades. Uma lesão podia mudar os planos de alguém por dias ou semanas. Há esqueletos pré-históricos com fraturas cicatrizadas que mostram que algumas pessoas viveram bastante tempo após ferimentos sérios. Em certos casos, o apoio de outras pessoas pode ter ajudado.
+
+// fv midia
+@fontes: pb_163333, pb_284516
+@busca: hands crushing seeds between flat stones
+Quando os alimentos chegavam, ainda havia escolhas a fazer. Algumas plantas precisavam ser abertas, esmagadas ou cozidas. O calor podia amolecer certos alimentos e facilitar o consumo. Pequenos grãos e sementes exigiam paciência, porque cada punhado rendia pouco por vez. O trabalho feito perto do fogo podia levar boa parte da tarde, mesmo quando a coleta tinha sido bem-sucedida.
+
+// fv midia
+@fontes: pb_14900, pb_846
+@busca: fish drying on wooden racks outdoors
+Quando havia mais comida do que dava para consumir logo, conservar parte dela podia ajudar nos dias seguintes. Em condições adequadas, a secagem reduz a umidade dos alimentos e retarda a deterioração. Para entender a diferença que isso fazia, imagine que ontem rendeu uma boa pescaria e hoje a chuva deixou o rio turvo e difícil de acessar. O esforço de ontem ainda podia render uma refeição.
+
+// fv midia
+@fontes: pb_46637, pb_174860
+@busca: people packing hide shelter beside a river
+Agora imagine que o mesmo acampamento já foi usado por algum tempo. As plantas que davam comida ali podem ter passado da época. A lenha fácil de recolher pode ter acabado nas redondezas. Quando as caminhadas começam a ficar mais longas, mudar de lugar pode fazer sentido. O grupo podia decidir pela mudança sabendo, pela experiência, o que provavelmente encontraria em outro ponto naquela estação.
+
+// fv midia
+@fontes: pb_88981, pb_83927, pb_1027
+@busca: people returning along a familiar river trail
+Alguns grupos voltavam a lugares já conhecidos em épocas favoráveis. Um trecho de rio podia valer a viagem quando os peixes se concentravam ali. Uma área de coleta podia ser visitada quando certas plantas estavam maduras. Onde havia recursos abundantes durante boa parte do ano, grupos caçadores e coletores podiam ficar mais tempo. A frequência das mudanças dependia muito do que a paisagem permitia.
+
+// fv midia
+@fontes: pb_8686, pb_14476
+@busca: hands packing stone tools into hide bundle
+Ao se preparar para sair, era preciso escolher o que levar. Água, comida, ferramentas e materiais de abrigo pesavam. Um objeto fácil de fazer de novo podia ficar para trás. Já uma boa peça de pedra, um material difícil de encontrar ou uma ferramenta pronta podia valer o peso extra. As escolhas mudavam conforme a distância, o caminho e aquilo que se esperava encontrar no destino.
+
+// fv midia
+@fontes: pb_345244, pb_246672
+@busca: archaeologist examining shell beads at excavation
+A mudança também podia levar a um encontro com outras pessoas. Em sítios arqueológicos, aparecem conchas longe do litoral e pedras que vieram de regiões distantes. Esses objetos podem ter viajado com quem os coletou ou passado por várias mãos ao longo do caminho. Cada peça encontrada longe de sua origem abre uma pergunta sobre quem a carregou e sobre as relações entre grupos separados por grandes distâncias.
+
+// fv midia
+@fontes: pb_160767, pb_32657
+@busca: aerial waves covering a broad coastal flat
+Essas viagens ganham outra dimensão quando a paisagem muda por muitos anos. Com o fim da última era glacial, o clima se aqueceu e o nível do mar subiu. Em várias regiões, antigas áreas costeiras ficaram submersas, e a distribuição de plantas e animais mudou. Uma geração podia ensinar a seguinte a usar um território que os netos conheceriam de outra forma.
+
+// fv midia
+@fontes: pb_302098, pb_1971
+@busca: people gathering around woodland campfire at dusk
+De volta ao dia que estamos acompanhando, o sol baixou. Quem foi ao rio começa a chegar. Quem andou atrás de rastros pode voltar cansado e sem carne. Perto do abrigo, alguém ajeita a lenha para manter o fogo aceso. Se a coleta rendeu e havia algo guardado, a comida daquela noite podia vir de tarefas feitas por várias pessoas, em lugares e momentos diferentes.
+
+// fv midia
+@fontes: pb_197564, pb_4974
+@busca: hands repairing wooden tool by firelight
+A luz do fogo podia dar tempo para pequenas tarefas depois que escurecia. Dava para terminar um reparo, secar algo úmido ou preparar material para a manhã seguinte. Também é fácil imaginar conversas sobre o peixe, os rastros ou o tempo. As palavras daquela noite se perderam. O que pode restar, quando o solo preserva, são cinzas, carvão e objetos deixados perto da fogueira.
+
+// fv midia
+@fontes: pb_37131, pb_960
+@busca: prehistoric animal paintings on cave wall
+Em outros lugares, ficaram sinais de atividades bem diferentes. Há pinturas em cavernas, gravuras, contas usadas como enfeite e instrumentos sonoros antigos. Esses objetos mostram que as pessoas dedicavam tempo a produzir imagens, sons e adornos. O significado de uma figura pintada na rocha pode continuar em aberto. Já o trabalho de preparar o pigmento e aplicá-lo fica visível naquilo que chegou até nós.
+
+// fv midia
+@fontes: pb_10877, pb_73432
+@busca: archaeologists brushing hearth remains at excavation
+É juntando pistas pequenas que a arqueologia consegue aproximar a gente de um dia como esse. Uma fogueira mostra onde houve combustão. A superfície de uma pedra pode guardar marcas de uso. Ossos e sementes ajudam a investigar o que foi levado para aquele lugar. Quando vários desses vestígios aparecem juntos, é possível comparar as pistas e arriscar uma leitura mais completa das atividades que aconteceram ali.
+
+// fv midia
+@fontes: pb_11620, pb_45358, pb_128186
+@busca: hands passing roasted food around campfire
+Então, se a caça voltasse de mãos vazias, o jantar podia vir do rio, de uma coleta feita naquela manhã ou do que alguém tinha conseguido conservar. Em época ruim, podia sobrar bem pouco. Boa parte do que sustentava aquele grupo vinha de decisões tomadas antes de a fome apertar. Qual tarefa você acha que levaria mais tempo para aprender? Conta nos comentários e, se curtiu a viagem, se inscreve no canal.

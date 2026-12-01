@@ -81,6 +81,125 @@ class TestEdicao(unittest.TestCase):
         with patch.object(edicao.wave, "open", side_effect=AssertionError("decodificou de novo")):
             self.assertEqual(edicao.get("demo")["onda"], dados["onda"])
 
+    def test_previa_congela_rascunho_e_separa_a_saida_do_render_final(self):
+        original = self.ep.timeline.read_bytes()
+        alteracoes = {"v001": {"fonte": "b", "entrada": 3}}
+        dados = {**self.request_data(alteracoes), "segundos": 30}
+        fila = Mock(return_value={"id": "amostra"})
+        previa = edicao.enfileirar_previa("demo", dados, fila)
+        args = fila.call_args.args[0]
+        self.assertEqual(args[:3], ["previa", "demo", "--snapshot"])
+        entrada, saida = edicao._arquivos_previa(self.ep, args[3])
+        self.assertEqual(previa["duracao_s"], 6)
+        self.assertEqual(previa["url"], f"/arquivo/demo/trabalho/previas/{args[3]}.mp4")
+        with patch.object(render, "render", return_value=saida) as renderizar:
+            self.assertEqual(edicao.renderizar_previa(self.ep, snapshot=args[3]), saida)
+        self.assertEqual(renderizar.call_args.kwargs["timeline"]["video"][0]["fonte"], "b")
+        self.assertEqual(renderizar.call_args.kwargs["ate"], 30)
+        self.assertFalse(entrada.exists())
+        self.assertEqual(self.ep.timeline.read_bytes(), original)
+        self.assertIsNone(edicao.get("demo")["rascunho"])
+        self.assertFalse(list(self.ep.saida.glob("*.mp4")))
+
+    def test_comparacao_renderiza_mesmo_intervalo_com_as_duas_edicoes(self):
+        original = self.ep.timeline.read_bytes()
+        dados = {**self.request_data({"v001":{"fonte":"b","entrada":3}}),
+                 "inicio":1.2, "fim":4.8, "comparar":True}
+        fila = Mock(return_value={"id":"comparacao"})
+        previa = edicao.enfileirar_previa("demo", dados, fila)
+        ident = fila.call_args.args[0][3]
+        self.assertTrue(previa["url_original"].endswith(f"{ident}-A.mp4"))
+        self.assertEqual(previa["duracao_s"], 3.6)
+
+        def renderizar(ep, **kwargs):
+            arquivo = kwargs["destino_previa"]
+            arquivo.touch()
+            return arquivo
+
+        with patch.object(render, "render", side_effect=renderizar) as render_mock:
+            edicao.renderizar_previa(self.ep, snapshot=ident)
+        a, b = [chamada.kwargs for chamada in render_mock.call_args_list]
+        self.assertEqual((a["inicio"],a["ate"]), (1.2,4.8))
+        self.assertEqual((b["inicio"],b["ate"]), (1.2,4.8))
+        self.assertEqual([a["timeline"]["video"][0]["fonte"],b["timeline"]["video"][0]["fonte"]], ["a","b"])
+        self.assertEqual(edicao.get("demo")["previa"]["url_original"], previa["url_original"])
+        self.assertEqual(self.ep.timeline.read_bytes(), original)
+
+    def test_intervalos_invalidos_e_abertura_curta(self):
+        for valores in ({"inicio":1}, {"inicio":2,"fim":1}, {"inicio":0,"fim":9},
+                        {"inicio":1,"fim":1.001}, {"inicio":True,"fim":4}):
+            with self.subTest(valores=valores), self.assertRaises(ErroFluxo):
+                edicao._intervalo_previa(self.timeline,valores)
+        self.assertEqual(edicao._intervalo_previa(self.timeline,{"segundos":30}), (0,30,6))
+
+    def test_diagrama_substitui_cartao_apenas_no_rascunho(self):
+        timeline = deepcopy(self.timeline)
+        timeline["video"][0].update(tipo="motion", template="CartaoTitulo", midias={},
+                                    props={"principal":"Flutuação"})
+        props = {"titulo":"Por que flutua?", "empuxo":"Empuxo", "peso":"Peso"}
+        alterada = edicao._alterar(timeline, {"v001":{"diagrama":props}})
+        self.assertEqual(alterada["video"][0]["habilidade"], "empuxo")
+        self.assertEqual(alterada["video"][0]["props"], props)
+        self.assertEqual(alterada["video"][1:], timeline["video"][1:])
+        self.assertEqual(timeline["video"][0]["template"], "CartaoTitulo")
+        with self.assertRaises(ErroFluxo):
+            edicao._alterar(self.timeline, {"v002":{"diagrama":props}})
+        with self.assertRaises(ErroFluxo):
+            edicao._alterar(timeline, {"v001":{"diagrama":{**props,"empuxo":"x"*19}}})
+
+    def test_aprovar_travar_salvar_e_destravar_sem_renderizar_ou_alterar_vizinhas(self):
+        from motor.montagem import gravar_timeline
+
+        base = edicao.get("demo")["base"]
+        selecao = {"id": "v002", "acao": "aprovar"}
+        rascunho = edicao.salvar_rascunho("demo", {"base": base, "versao_rascunho": None,
+                                                  "revisao_cena": selecao})["rascunho"]
+        versao = rascunho["versao"]
+        with self.assertRaisesRegex(ErroFluxo, "outra aba"):
+            edicao.salvar_rascunho("demo", self.request_data({"v002": {"entrada": 1}}))
+        with self.assertRaisesRegex(ErroFluxo, "v002 travada"):
+            edicao.salvar_rascunho("demo", self.request_data({"v002": {"entrada": 1}}, versao))
+        with self.assertRaisesRegex(ErroFluxo, "divisa"):
+            edicao.salvar_rascunho("demo", self.request_data({"v001": {"fim": 1.8}}, versao))
+        fila = Mock()
+        salvo = edicao.aplicar("demo", {"base": base, "versao_rascunho": versao}, fila)
+        self.assertIsNone(salvo["trabalho"])
+        fila.assert_not_called()
+        self.assertTrue(salvo["video"][1]["aprovada"])
+        self.assertEqual(salvo["video"][0], self.timeline["video"][0])
+        self.assertEqual(salvo["video"][2], self.timeline["video"][2])
+        nova = deepcopy(self.timeline)
+        nova["video"][1]["entrada"] = 1
+        with self.assertRaisesRegex(ErroFluxo, "v002 travada"):
+            gravar_timeline(self.ep, nova, True)
+        rascunho = edicao.salvar_rascunho("demo", {"base": salvo["base"], "versao_rascunho": None,
+                   "revisao_cena": {"id": "v002", "acao": "destravar"}})["rascunho"]
+        edicao.salvar_rascunho("demo", self.request_data({"v002": {"entrada": 1}}, rascunho["versao"]))
+
+    def test_substitui_motion_automatico_preservando_intervalo_e_outros_takes(self):
+        timeline = deepcopy(self.timeline)
+        timeline["video"][0] = {"id": "v001", "tipo": "motion", "inicio": 0, "fim": 2,
+                                "paragrafo": 1, "direcao_visual": {"ancora_s": 1},
+                                "template": "Habilidade", "midias": {}, "props": {"valor": 15}}
+        dados = {"v001": {"substituir_motion": True, "fonte": "b", "entrada": 1.2, "revisar": False}}
+        alterada = edicao._alterar(timeline, dados)
+        cena = alterada["video"][0]
+        self.assertEqual((cena["tipo"], cena["fonte"], cena["inicio"], cena["fim"], cena["saida"]),
+                         ("clipe", "b", 0, 2, 3.2))
+        self.assertNotIn("props", cena)
+        self.assertEqual(alterada["video"][1:], timeline["video"][1:])
+        with self.assertRaises(ErroFluxo):
+            edicao._alterar(self.timeline, dados)
+
+    def test_previa_recusa_duracao_invalida_e_timeline_antiga(self):
+        fila = Mock()
+        dados = self.request_data({})
+        with self.assertRaisesRegex(ErroFluxo, "30 ou 60"):
+            edicao.enfileirar_previa("demo", {**dados, "segundos": 90}, fila)
+        with self.assertRaisesRegex(ErroFluxo, "timeline mudou"):
+            edicao.enfileirar_previa("demo", {**dados, "base": "antiga", "segundos": 60}, fila)
+        fila.assert_not_called()
+
     def test_aplica_rascunho_preserva_audio_e_enfileira_apenas_a_partir_do_render(self):
         antigo = self.ep.timeline.read_bytes()
         mudancas = {"v001": {"fim": 2.4, "fonte": "b", "entrada": 3, "revisar": False},
@@ -205,6 +324,40 @@ class TestEdicao(unittest.TestCase):
         self.assertIn("v003 recuperado do cache", log.getvalue())
         self.assertNotIn("v001 recuperado do cache", log.getvalue())
         self.assertNotIn("v002 recuperado do cache", log.getvalue())
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg e FFprobe são necessários")
+    def test_previa_recorta_takes_com_faixas_de_cor_diferentes_e_mantem_sincronia(self):
+        fontes = {}
+        for fid, cor, faixa in (("a", "red", "full"), ("b", "blue", "limited")):
+            caminho = self.ep.pasta / self.fontes[fid]["caminho"]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color={cor}:s=320x180:r=30",
+                            "-t", "2", "-vf", f"setparams=range={faixa}", *render.CODEC_SEG, str(caminho)], check=True)
+            fontes[fid] = caminho
+        faixas_de_cor = [ffprobe(caminho)["streams"][0].get("color_range", "tv") for caminho in fontes.values()]
+        self.assertEqual(faixas_de_cor, ["pc", "tv"])
+        fontes["ia_x"] = fontes["a"]
+        musica = self.ep.pasta / self.timeline["trilha"][0]["arquivo"]
+        musica.parent.mkdir(exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=3",
+                        str(musica)], check=True)
+        self.timeline["trilha"][0].update(inicio=2, fim=5, fade_s=0)
+        self.json("trabalho/transcricao.json", {"palavras": [{"p": "Primeiro", "inicio": 2.3, "fim": 3.3}]})
+        destino = self.ep.trabalho / "trecho.mp4"
+        with (patch.dict(render.FORMATOS, {"horizontal": (320, 180)}),
+              patch.object(render, "_seg_clipe", side_effect=lambda ep, item, *args: fontes[item["fonte"]]),
+              redirect_stdout(io.StringIO())):
+            video = render.render(self.ep, formato="horizontal", inicio=1.1, ate=5.1,
+                                  timeline=self.timeline, destino_previa=destino)
+        faixas = {s["codec_type"]: float(s["duration"]) for s in ffprobe(video)["streams"]}
+        self.assertAlmostEqual(faixas["video"], 4, delta=1 / 30)
+        self.assertAlmostEqual(faixas["audio"], 4, delta=1 / 30)
+
+        def pico_em(segundo):
+            pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(segundo), "-i", str(video),
+                                           "-t", "0.1", "-vn", "-ac", "1", "-f", "s16le", "-"])
+            return max(abs(amostra) for amostra, in struct.iter_unpack("<h", pcm))
+
+        self.assertGreater(pico_em(1.25), pico_em(0.25) + 200)
 
     def test_get_head_post_e_validacao_http(self):
         class Fila:

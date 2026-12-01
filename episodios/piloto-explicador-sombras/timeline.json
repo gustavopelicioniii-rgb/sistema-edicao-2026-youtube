@@ -1,0 +1,513 @@
+{
+  "versao": 1,
+  "episodio": "piloto-explicador-sombras",
+  "perfil": "estudio-teste",
+  "idioma": "pt",
+  "fps": 30,
+  "duracao": 46.596,
+  "base_da_duracao": "narracao",
+  "narracao": {
+    "arquivo": "narracao.wav",
+    "inicio": 0.0,
+    "volume_db": 0
+  },
+  "trilha": [],
+  "audio_trilha": {
+    "modo": "video",
+    "ducking_intensidade": 6,
+    "motivo": "sem faixa elegível na biblioteca"
+  },
+  "audio_fontes": null,
+  "legendas": {
+    "ativas": true,
+    "origem": "trabalho/transcricao.json"
+  },
+  "efeitos": {
+    "transicao": "corte",
+    "transicao_s": 0.0
+  },
+  "video": [
+    {
+      "id": "v001",
+      "tipo": "clipe",
+      "inicio": 0.0,
+      "fim": 2.71,
+      "paragrafo": 1,
+      "fonte": "sombra_3",
+      "entrada": 0.978,
+      "selecao": "clip",
+      "busca": "tree casting long shadow on a field sunset",
+      "confianca": 0.2549,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "sombra_3",
+          "entrada": 5.645,
+          "score": 0.2549
+        },
+        {
+          "fonte": "sombra_3",
+          "entrada": 10.312,
+          "score": 0.254
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 0.978,
+          "score": 0.2416
+        }
+      ],
+      "saida": 3.688,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v002",
+      "tipo": "clipe",
+      "inicio": 2.71,
+      "fim": 4.35,
+      "paragrafo": 1,
+      "fonte": "sombra_3",
+      "entrada": 6.18,
+      "selecao": "clip",
+      "busca": "tree casting long shadow on a field sunset",
+      "confianca": 0.2549,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "sombra_3",
+          "entrada": 10.847,
+          "score": 0.254
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 1.514,
+          "score": 0.2416
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 6.18,
+          "score": 0.2416
+        }
+      ],
+      "saida": 7.82,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v003",
+      "tipo": "clipe",
+      "inicio": 4.35,
+      "fim": 9.53,
+      "paragrafo": 1,
+      "fonte": "sombra_3",
+      "entrada": 9.333,
+      "selecao": "clip",
+      "busca": "tree casting long shadow on a field sunset",
+      "confianca": 0.254,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "sombra_1",
+          "entrada": 0.0,
+          "score": 0.2416
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 4.667,
+          "score": 0.2416
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 9.333,
+          "score": 0.2364
+        }
+      ],
+      "saida": 14.513,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v004",
+      "tipo": "motion",
+      "habilidade": "numero_grande",
+      "inicio": 9.53,
+      "fim": 11.97,
+      "paragrafo": 1,
+      "props": {
+        "valor": 2.0,
+        "rotulo": "2 metros",
+        "entrada_texto_s": 0.58
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "sombra_1",
+          "entrada": 1.113
+        }
+      },
+      "origem": "automatica",
+      "revisar": true,
+      "motivo": "score CLIP 0.2416 abaixo do limiar 0.25: candidato para revisão",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "transcricao",
+          "texto": "2 metros",
+          "inicio": 10.11,
+          "fim": 10.63
+        },
+        "ancora_s": 10.11
+      },
+      "template": "Habilidade",
+      "aprovada": true
+    },
+    {
+      "id": "v005",
+      "tipo": "motion",
+      "habilidade": "numero_grande",
+      "inicio": 11.97,
+      "fim": 13.7,
+      "paragrafo": 1,
+      "props": {
+        "valor": 3.0,
+        "rotulo": "3 metros",
+        "entrada_texto_s": 0.0
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "sombra_1",
+          "entrada": 6.135
+        }
+      },
+      "origem": "automatica",
+      "revisar": true,
+      "motivo": "score CLIP 0.2416 abaixo do limiar 0.25: candidato para revisão",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "transcricao",
+          "texto": "3 metros",
+          "inicio": 11.97,
+          "fim": 12.67
+        },
+        "ancora_s": 11.97
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v006",
+      "tipo": "clipe",
+      "inicio": 13.7,
+      "fim": 16.45,
+      "paragrafo": 2,
+      "fonte": "sombra_1",
+      "entrada": 10.291,
+      "selecao": "clip",
+      "busca": "comparison of tree shadow and straight post",
+      "confianca": 0.2745,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "sombra_2",
+          "entrada": 10.291,
+          "score": 0.2717
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 0.958,
+          "score": 0.2668
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 5.625,
+          "score": 0.2668
+        }
+      ],
+      "saida": 13.041,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v007",
+      "tipo": "clipe",
+      "inicio": 16.45,
+      "fim": 18.09,
+      "paragrafo": 2,
+      "fonte": "sombra_2",
+      "entrada": 10.846,
+      "selecao": "clip",
+      "busca": "comparison of tree shadow and straight post",
+      "confianca": 0.2717,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "sombra_2",
+          "entrada": 1.513,
+          "score": 0.2668
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 6.18,
+          "score": 0.2668
+        }
+      ],
+      "saida": 12.486,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v008",
+      "tipo": "clipe",
+      "inicio": 18.09,
+      "fim": 23.53,
+      "paragrafo": 2,
+      "fonte": "sombra_2",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "comparison of tree shadow and straight post",
+      "confianca": 0.2668,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [
+        {
+          "fonte": "sombra_2",
+          "entrada": 4.667,
+          "score": 0.2668
+        }
+      ],
+      "saida": 5.44,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v009",
+      "tipo": "clipe",
+      "inicio": 23.53,
+      "fim": 26.29,
+      "paragrafo": 2,
+      "fonte": "sombra_2",
+      "entrada": 5.62,
+      "selecao": "clip",
+      "busca": "comparison of tree shadow and straight post",
+      "confianca": 0.2668,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar",
+      "candidatos": [],
+      "saida": 8.38,
+      "movimento": "zoom_in"
+    },
+    {
+      "id": "v010",
+      "tipo": "clipe",
+      "inicio": 26.29,
+      "fim": 29.51,
+      "paragrafo": 2,
+      "fonte": "sombra_3",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "comparison of tree shadow and straight post",
+      "confianca": 0.2878,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "sombra_3",
+          "entrada": 4.667,
+          "score": 0.2878
+        },
+        {
+          "fonte": "sombra_3",
+          "entrada": 9.333,
+          "score": 0.2874
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 0.0,
+          "score": 0.2782
+        }
+      ],
+      "saida": 3.22,
+      "movimento": "deriva_esq"
+    },
+    {
+      "id": "v011",
+      "tipo": "motion",
+      "habilidade": "numero_grande",
+      "inicio": 29.51,
+      "fim": 32.65,
+      "paragrafo": 3,
+      "props": {
+        "valor": 2.0,
+        "rotulo": "2 metros",
+        "entrada_texto_s": 0.66
+      },
+      "midias": {
+        "fundo": {
+          "fonte": "sombra_3",
+          "entrada": 4.667
+        }
+      },
+      "origem": "automatica",
+      "revisar": false,
+      "motivo": "Direção visual automática",
+      "direcao_visual": {
+        "evidencia": {
+          "origem": "transcricao",
+          "texto": "2 metros",
+          "inicio": 30.17,
+          "fim": 30.63
+        },
+        "ancora_s": 30.17
+      },
+      "template": "Habilidade"
+    },
+    {
+      "id": "v012",
+      "tipo": "clipe",
+      "inicio": 32.65,
+      "fim": 34.35,
+      "paragrafo": 3,
+      "fonte": "sombra_3",
+      "entrada": 9.333,
+      "selecao": "clip",
+      "busca": "diagram showing two similar triangles and sunlight",
+      "confianca": 0.2847,
+      "revisar": false,
+      "motivo": "score CLIP acima do limiar — confira antes de publicar | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "sombra_1",
+          "entrada": 0.0,
+          "score": 0.2141
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 4.667,
+          "score": 0.2141
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 9.333,
+          "score": 0.2078
+        }
+      ],
+      "saida": 11.033,
+      "movimento": "zoom_out"
+    },
+    {
+      "id": "v013",
+      "tipo": "clipe",
+      "inicio": 34.35,
+      "fim": 39.45,
+      "paragrafo": 3,
+      "fonte": "sombra_1",
+      "entrada": 0.0,
+      "selecao": "clip",
+      "busca": "diagram showing two similar triangles and sunlight",
+      "confianca": 0.2141,
+      "revisar": true,
+      "motivo": "score CLIP 0.2141 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "sombra_1",
+          "entrada": 4.667,
+          "score": 0.2141
+        },
+        {
+          "fonte": "sombra_1",
+          "entrada": 9.333,
+          "score": 0.2078
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 9.333,
+          "score": 0.2069
+        }
+      ],
+      "saida": 5.1,
+      "movimento": "nenhum"
+    },
+    {
+      "id": "v014",
+      "tipo": "clipe",
+      "inicio": 39.45,
+      "fim": 41.89,
+      "paragrafo": 3,
+      "fonte": "sombra_1",
+      "entrada": 4.667,
+      "selecao": "clip",
+      "busca": "diagram showing two similar triangles and sunlight",
+      "confianca": 0.2141,
+      "revisar": true,
+      "motivo": "score CLIP 0.2141 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "sombra_1",
+          "entrada": 9.333,
+          "score": 0.2078
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 9.333,
+          "score": 0.2069
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 0.0,
+          "score": 0.2029
+        }
+      ],
+      "saida": 7.107,
+      "movimento": "deriva_dir"
+    },
+    {
+      "id": "v015",
+      "tipo": "clipe",
+      "inicio": 41.89,
+      "fim": 46.596,
+      "paragrafo": 3,
+      "fonte": "sombra_1",
+      "entrada": 9.333,
+      "selecao": "clip",
+      "busca": "diagram showing two similar triangles and sunlight",
+      "confianca": 0.2078,
+      "revisar": true,
+      "motivo": "score CLIP 0.2078 abaixo do limiar 0.25: candidato para revisão | REUSO: material deste bloco acabou",
+      "candidatos": [
+        {
+          "fonte": "sombra_2",
+          "entrada": 9.333,
+          "score": 0.2069
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 0.0,
+          "score": 0.2029
+        },
+        {
+          "fonte": "sombra_2",
+          "entrada": 4.667,
+          "score": 0.2029
+        }
+      ],
+      "saida": 14.039,
+      "movimento": "nenhum"
+    }
+  ],
+  "_ajuda": "Edite à vontade: troque 'fonte'/'entrada' de um clipe (ou use 'fv trocar'), rótulos em props, volumes em narracao/trilha. 'saida' é informativa; o render usa entrada + (fim - inicio).",
+  "direcao_visual": {
+    "versao": 1,
+    "estilo": "explicador-visual",
+    "motor": "algoritmo"
+  },
+  "mistura": {
+    "alvo_imagens_pct": null,
+    "origem_imagens": null,
+    "imagens_pct": 0.0,
+    "imagens_s": 0,
+    "clipes_s": 39.29
+  },
+  "para_revisar": [
+    "v004",
+    "v005",
+    "v013",
+    "v014",
+    "v015"
+  ]
+}

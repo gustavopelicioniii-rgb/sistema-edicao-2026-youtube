@@ -1,0 +1,30 @@
+{
+  "titulos": [
+    "Como medir uma árvore pela sombra?",
+    "A sombra revela a altura da árvore",
+    "Um truque de geometria para medir alturas"
+  ],
+  "descricao": "Como usar sombras e triângulos semelhantes para medir a altura de uma árvore.",
+  "tags": [
+    "geometria",
+    "sombras"
+  ],
+  "thumbnail": {
+    "texto": "A ALTURA PELA SOMBRA",
+    "busca": "tree casting long shadow on a field sunset"
+  },
+  "paragrafos": [
+    {
+      "texto": "Dá para descobrir a altura de uma árvore sem subir nela. Para medir a árvore pela sombra, você precisa de uma fita métrica e de uma haste reta. Imagine que a haste tem dois metros e que sua sombra mede três metros.",
+      "busca": "tree casting long shadow on a field sunset"
+    },
+    {
+      "texto": "Nesse mesmo instante, a sombra da árvore mede doze metros. Compare as duas sombras. A da árvore tem quatro vezes o comprimento da sombra da haste. Se o chão é plano e as duas estão na vertical, a altura da árvore também é quatro vezes maior.",
+      "busca": "comparison of tree shadow and straight post"
+    },
+    {
+      "texto": "Multiplique dois metros por quatro. O resultado é oito metros. A geometria funciona porque a luz chega quase paralela aos dois objetos, formando triângulos semelhantes. Faça as duas medições no mesmo momento, porque as sombras mudam com o movimento aparente do Sol.",
+      "busca": "diagram showing two similar triangles and sunlight"
+    }
+  ]
+}

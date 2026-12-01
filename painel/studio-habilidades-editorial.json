@@ -1,0 +1,224 @@
+[
+  {
+    "id": "colagem_editorial",
+    "nome": "Colagem editorial",
+    "quando_usar": "Apresentar uma imagem de apoio, um marco ou uma data em camadas originais.",
+    "duracao_min": 3,
+    "duracao_max": 7,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "texto": {"type": "string", "maxLength": 72},
+        "selo": {"type": "string", "maxLength": 40},
+        "fonte": {"type": "string", "maxLength": 64},
+        "entrada_texto_s": {"type": "number", "minimum": 0, "maximum": 7}
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "texto_cinetico",
+    "nome": "Texto cinético",
+    "quando_usar": "Dar contexto ao trecho narrado.",
+    "duracao_min": 1,
+    "duracao_max": 12,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "texto": {
+          "type": "string",
+          "maxLength": 72
+        }
+      },
+      "required": [
+        "texto"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "legenda_nome",
+    "nome": "Identificação",
+    "quando_usar": "Identificar uma fonte ou pessoa com nome fornecido. Pode aparecer sobre o take.",
+    "duracao_min": 1,
+    "duracao_max": 12,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "descricao": {
+          "type": "string",
+          "maxLength": 72
+        },
+        "entrada_texto_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "nome"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "numero_grande",
+    "nome": "Número animado",
+    "quando_usar": "Destacar uma quantidade dita com unidade. Preserve qualificadores como “mais de”.",
+    "duracao_min": 1,
+    "duracao_max": 12,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "valor": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "unidade": {
+          "type": "string",
+          "maxLength": 22
+        },
+        "rotulo": {
+          "type": "string",
+          "maxLength": 52
+        },
+        "entrada_texto_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "valor"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "citacao_documento",
+    "nome": "Citação",
+    "quando_usar": "Dar contexto ao trecho narrado.",
+    "duracao_min": 1,
+    "duracao_max": 12,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "trecho": {
+          "type": "string",
+          "maxLength": 144
+        },
+        "fonte": {
+          "type": "string",
+          "maxLength": 72
+        }
+      },
+      "required": [
+        "trecho"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "linha_do_tempo",
+    "nome": "Linha do tempo",
+    "quando_usar": "Retomar datas distintas mencionadas em ordem cronológica.",
+    "duracao_min": 2,
+    "duracao_max": 12,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "marcos": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              "texto": {
+                "type": "string",
+                "maxLength": 60
+              }
+            },
+            "required": ["data"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["marcos"],
+      "additionalProperties": false
+    },
+    "exemplo": {
+      "marcos": [{"data": "1901"}, {"data": "1903"}]
+    }
+  },
+  {
+    "id": "contraste_flutuacao",
+    "nome": "Contraste de flutuação",
+    "quando_usar": "Explicar por que um navio de aço flutua enquanto um parafuso de aço afunda.",
+    "duracao_min": 2,
+    "duracao_max": 12,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "navio": {"type": "string", "maxLength": 24},
+        "objeto": {"type": "string", "maxLength": 24}
+      },
+      "required": ["navio", "objeto"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "empuxo",
+    "nome": "Diagrama de empuxo",
+    "quando_usar": "Explicar o equilíbrio de forças em um objeto flutuando.",
+    "duracao_min": 2,
+    "duracao_max": 20,
+    "midias": [],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "empuxo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "peso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "contexto": {
+          "type": "string",
+          "maxLength": 96
+        }
+      },
+      "required": [
+        "titulo",
+        "empuxo",
+        "peso"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

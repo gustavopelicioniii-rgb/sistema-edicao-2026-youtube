@@ -233,7 +233,8 @@ def _extrair(fonte: str, t: float, destino: Path) -> Path:
     return destino
 
 
-def gerar(ep: Episodio) -> list[Path]:
+def gerar(ep: Episodio, *, pasta_saida: Path | None = None, usar_ia: bool = True,
+          previa: tuple[Path, float] | None = None) -> list[Path]:
     import cv2
     from PIL import Image
     from .fontes import fontes_registradas
@@ -246,13 +247,20 @@ def gerar(ep: Episodio) -> list[Path]:
     from .roteirista import texto_thumbnail
     texto = texto_thumbnail(thumb.get("texto") or "", titulos, dados.get("paragrafos") or [])
     busca = thumb.get("busca") or texto.replace("*", "")
-    if not (ep.trabalho / "planos.json").exists():
+    tem_planos = (ep.trabalho / "planos.json").exists()
+    if not tem_planos and not previa:
         raise ErroFluxo("rode 'analisar' antes da thumbnail (faltam os planos do episódio)")
     fontes = fontes_registradas(ep)
-    cands = candidatos(ep, busca)
+    cands = candidatos(ep, busca) if tem_planos else []
+    if not cands and previa:
+        arquivo_previa, duracao = previa
+        fontes["previa"] = {"caminho": str(arquivo_previa)}
+        cands = [{"fonte": "previa", "inicio": duracao * frac, "fim": duracao * frac,
+                  "nota": 0, "origem": "quadro da abertura"} for frac in (0.22, 0.48, 0.75)]
     if not cands:
         raise ErroFluxo("nenhum quadro utilizável para a thumbnail")
-    pasta = ep.trabalho / "thumbnail"
+    saida = pasta_saida or ep.saida
+    pasta = (pasta_saida or ep.trabalho) / "thumbnail"
     for k, c in enumerate(cands):
         arq = _extrair(fontes[c["fonte"]]["caminho"], (c["inicio"] + c["fim"]) / 2, pasta / f"quadro_{k}.png")
         img = cv2.imread(str(arq))
@@ -260,14 +268,14 @@ def gerar(ep: Episodio) -> list[Path]:
         c["nota"] += 0.02 * min(2, len(c["rostos"]))
     cands.sort(key=lambda x: -x["nota"])
     n = max(1, int(cfg.get("variantes", 3)))
-    fundo_ia = _fundo_ia(cfg, busca, pasta) if n >= 2 else None
+    fundo_ia = _fundo_ia(cfg, busca, pasta) if usar_ia and n >= 2 else None
     cand_ia = None
     if fundo_ia:  # a última variante usa o fundo gerado por IA; as outras, quadros do próprio vídeo
         img_ia = cv2.imread(str(fundo_ia))
         cand_ia = {"arquivo": fundo_ia, "rostos": rostos(img_ia) if img_ia is not None else [], "fonte": "ia",
                    "inicio": 0.0, "fim": 0.0, "origem": "ia"}
     saidas, registro = [], []
-    ep.saida.mkdir(parents=True, exist_ok=True)
+    saida.mkdir(parents=True, exist_ok=True)
     for v in range(n):
         c = cand_ia if cand_ia and v == n - 1 else cands[v % len(cands)]
         foco = None
@@ -278,7 +286,7 @@ def gerar(ep: Episodio) -> list[Path]:
             if layout != "inferior":
                 layout = "direita" if maior[0] < 0.5 else "esquerda"
         img = compor(Image.open(c["arquivo"]), texto, layout, v % 2, cfg, perfil["identidade"], foco)
-        destino = ep.saida / f"thumbnail_{v + 1}.jpg"
+        destino = saida / f"thumbnail_{v + 1}.jpg"
         for q in (92, 86, 78):
             img.save(destino, "JPEG", quality=q, optimize=True)
             if destino.stat().st_size < LIMITE_BYTES:
@@ -292,8 +300,8 @@ def gerar(ep: Episodio) -> list[Path]:
     folha = Image.new("RGB", (640 * len(saidas) + 16 * (len(saidas) - 1), 360), (20, 20, 20))
     for k, s in enumerate(saidas):
         folha.paste(Image.open(s).resize((640, 360)), (k * 656, 0))
-    folha.save(ep.saida / "thumbnails.jpg", "JPEG", quality=88)
-    gravar_json(ep.saida / "thumbnails.json", registro)
+    folha.save(saida / "thumbnails.jpg", "JPEG", quality=88)
+    gravar_json(saida / "thumbnails.json", registro)
     return saidas
 
 

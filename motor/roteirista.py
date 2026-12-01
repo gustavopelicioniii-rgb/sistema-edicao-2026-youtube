@@ -2,6 +2,7 @@
 
 Provedores (perfil -> estudio.llm.provedor):
   claude  SDK oficial da Anthropic; chave ANTHROPIC_API_KEY no ambiente ou no .env do projeto
+  codex   CLI oficial autenticado com sua conta ChatGPT
   ollama  modelo local (ollama serve), sem custo
   manual  grava o pedido em trabalho/pedido_roteiro.md; quem escrever devolve roteiro.json no episódio
   auto    claude se houver chave; senão ollama, se estiver rodando; senão manual
@@ -15,9 +16,11 @@ import os
 import re
 from datetime import datetime
 from pathlib import Path
+from textwrap import shorten
 
 from .config import chave, veio_do_env
 from .episodio import Episodio
+from .trilhas import CLIMAS, clima
 from .util import EPISODIOS, ErroFluxo, gravar_json, ler_json, log
 
 NOMES_IDIOMA = {"pt": "português do Brasil", "en": "inglês (EUA)", "es": "espanhol (América Latina)",
@@ -47,6 +50,7 @@ ESQUEMA_ROTEIRO = {
             "required": ["formula", "texto"],
             "additionalProperties": False,
         }},
+        "clima": {"type": "string", "enum": list(CLIMAS)},
         "titulos": {"type": "array", "items": {"type": "string"}},
         "descricao": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}},
@@ -57,7 +61,7 @@ ESQUEMA_ROTEIRO = {
             "additionalProperties": False,
         },
     },
-    "required": ["paragrafos", "ganchos", "titulos", "descricao", "tags", "thumbnail"],
+    "required": ["paragrafos", "ganchos", "clima", "titulos", "descricao", "tags", "thumbnail"],
     "additionalProperties": False,
 }
 
@@ -113,7 +117,7 @@ def ollama_modelos() -> list[str] | None:
         return None
 
 
-PROVEDORES_LLM = ("auto", "claude", "claude-code", "ollama", "manual")
+PROVEDORES_LLM = ("auto", "claude", "claude-code", "codex", "ollama", "manual")
 
 
 def provedor_disponivel(cfg: dict) -> str:
@@ -289,6 +293,11 @@ def chamar_llm(sistema: str, pedido: str, esquema: dict, cfg: dict, provedor: st
         return _claude(sistema, pedido, esquema, cfg)
     if prov == "claude-code":
         return _claude_code(sistema, pedido, esquema, cfg)
+    if prov == "codex":
+        from .adaptadores_diretor import codex
+
+        log("[roteiro] GPT via Codex (login ChatGPT; usa os limites da conta)")
+        return codex(sistema, pedido, [], cfg.get("codex_modelo"), esquema=esquema)
     if prov == "ollama":
         return _ollama(sistema, pedido, esquema, cfg)
     raise ErroFluxo("nenhum LLM disponível: defina ANTHROPIC_API_KEY no .env do projeto ou abra o Ollama")
@@ -331,7 +340,8 @@ def montar_pedido(perfil: dict, tema: str | None, referencia: dict | None, durac
     guia = est.get("guia") or {}
     linhas = [f"Canal: {est.get('nicho') or 'não informado'}",
               f"Público: {est.get('publico') or 'geral'}",
-              f"Tom: {est.get('tom') or 'narrativo'}"]
+              f"Tom: {est.get('tom') or 'narrativo'}",
+              "No campo clima, escolha um clima de trilha que combine com o roteiro: " + ", ".join(CLIMAS) + "."]
     rotulos = {"gancho": "Gancho", "estrutura": "Estrutura", "linguagem": "Linguagem", "recursos": "Recursos",
                "cta": "Chamada para ação", "evitar": "Evitar"}
     itens = [f"- {r}: {guia[k]}" for k, r in rotulos.items() if guia.get(k)]
@@ -456,7 +466,7 @@ def validar(dados: dict) -> dict:
             tags.append(t[:60])
     thumb = dados.get("thumbnail") or {}
     return {**{k: v for k, v in dados.items() if k.startswith("_") or k in ("ganchos", "gancho")},
-            "paragrafos": pars, "titulos": [sem_emoji(t).strip() for t in titulos],
+            "paragrafos": pars, "clima": clima(dados.get("clima")), "titulos": [sem_emoji(t).strip() for t in titulos],
             "descricao": str(dados.get("descricao", "")).strip()[:4500], "tags": tags,
             "thumbnail": {"texto": texto_thumbnail(str(thumb.get("texto", "")), titulos, pars),
                           "busca": limpar_busca(thumb.get("busca", "")) or pars[0]["busca"]}}
@@ -475,9 +485,15 @@ def roteiro_txt(dados: dict, perfil: dict) -> str:
               "// Edite à vontade: linhas @ valem para o parágrafo seguinte; linha em branco separa parágrafos.",
               "// Depois de editar o texto, rode 'fv produzir <episodio>' (a narração é refeita)."]
     cartoes = bool(perfil["estudio"].get("cartoes_capitulo"))
+    colagens = (perfil.get("estilo_video") or {}).get("id") == "documentario-vox"
     n_cap = 0
     for i, p in enumerate(dados["paragrafos"]):
         linhas.append("")
+        if colagens:
+            titulo = p["capitulo"] if i else (dados.get("titulos") or [""])[0]
+            destaque = shorten(_DIRETIVA_PROIBIDA.sub("–", titulo), width=72, placeholder="…")
+            if destaque:
+                linhas.append(f"@destaque: {destaque}")
         if p["capitulo"] and i > 0:
             n_cap += 1
             if cartoes:
@@ -527,6 +543,7 @@ de banco). NÃO reescreva nem resuma o texto: ele já está aprovado. Sua tarefa
   parágrafo literalmente (assunto, ação, lugar), sem nomes de pessoas, marcas ou textos. "busca_alternativa": uma
   cena mais genérica do mesmo tema. "capitulo": título curto (2 a 5 palavras) quando o parágrafo abre uma nova parte
   do vídeo e "" nos demais; o primeiro parágrafo não abre capítulo; use de 3 a 6 capítulos se o texto permitir.
+- "clima": selecione, entre os valores do esquema, o clima que combina com o tom do roteiro.
 - Metadados no idioma {idioma}: "titulos" (5 opções de até 70 caracteres, honestas), "descricao" (2 ou 3 parágrafos,
   500 a 1000 caracteres, sem links, no máximo 3 hashtags no final), "tags" (10 a 15), "thumbnail.texto" (2 a 4
   palavras de impacto sobre o tema, com *asteriscos* na palavra de destaque) e "thumbnail.busca" (em inglês, a cena
@@ -594,10 +611,20 @@ def gerar(ep: Episodio, tema: str | None = None, referencia: str | None = None, 
         cfg = dict(perfil["estudio"]["llm"])
         if provedor:
             cfg["provedor"] = provedor
-        prov = provedor_disponivel(cfg)
-        dados = _gerar_do_texto(ep, perfil, cfg, prov, pars_usuario)
+        if perfil.get("estilo_video", {}).get("somente_proprio"):
+            prov = "local"
+            titulo = str(ep.config.get("titulo") or ep.nome)[:70]
+            dados = validar(mesclar_texto_usuario({
+                "titulos":[titulo], "descricao":" ".join(pars_usuario)[:1000], "tags":[],
+                "thumbnail":{"texto":" ".join(titulo.split()[:4]), "busca":""},
+            }, pars_usuario))
+        else:
+            prov = provedor_disponivel(cfg)
+            dados = _gerar_do_texto(ep, perfil, cfg, prov, pars_usuario)
         n = contar_palavras(dados)
-        dados["_gerado"] = {"provedor": prov, "modelo": cfg.get("ollama_modelo") if prov == "ollama" else cfg.get("modelo"),
+        modelo = (cfg.get("codex_modelo") or "padrão da conta") if prov == "codex" else (
+            cfg.get("ollama_modelo") if prov == "ollama" else cfg.get("modelo"))
+        dados["_gerado"] = {"provedor": prov, "modelo": modelo,
                             "data": datetime.now().strftime("%Y-%m-%d %H:%M"),
                             "tema": (ep.config.get("estudio") or {}).get("tema"), "texto_do_usuario": True,
                             "palavras": n, "duracao_estimada_min": round(n / float(perfil["estudio"]["palavras_por_minuto"]), 1)}
@@ -646,6 +673,7 @@ def gerar(ep: Episodio, tema: str | None = None, referencia: str | None = None, 
     if n < m["palavras"] * 0.6:
         log(f"[roteiro] AVISO: {n} palavras (alvo {m['palavras']}): o vídeo ficará com ~{n / m['ppm']:.1f} min")
     modelo_usado = {"claude": cfg.get("modelo"), "claude-code": cfg.get("claude_code_modelo") or "padrão do plano",
+                    "codex": cfg.get("codex_modelo") or "padrão da conta",
                     "ollama": cfg.get("ollama_modelo")}.get(prov)
     dados["_gerado"] = {"provedor": prov, "modelo": modelo_usado,
                         "data": datetime.now().strftime("%Y-%m-%d %H:%M"), "tema": tema, "referencia": referencia,
