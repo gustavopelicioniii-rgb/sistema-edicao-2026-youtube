@@ -21,7 +21,7 @@ import tempfile
 import threading
 import time
 from collections import deque
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -1020,6 +1020,11 @@ class Painel(BaseHTTPRequestHandler):
                 return self._json(dados)
             if rota == ["produzir"]:
                 return self._json(self._produzir(d))
+            if rota == ["colar-chat"]:
+                from .colar_chat import separar
+                return self._json(separar(d.get("texto") or ""))
+            if rota == ["produzir-lote"]:
+                return self._json(self._produzir_lote(d))
             if len(rota) == 3 and rota[0] == "canal" and NOME_OK.match(rota[1]) and rota[2] == "mistura":
                 return self._json({"mistura": salvar_mistura_canal(rota[1], d)})
             if len(rota) == 3 and rota[0] == "canal" and NOME_OK.match(rota[1]) and rota[2] in ("visual-auto", "visual-remover"):
@@ -1148,6 +1153,30 @@ class Painel(BaseHTTPRequestHandler):
             raise ErroFluxo("A cota atual já cobre a previsão. Use Produzir para iniciar agora.")
         return {"iniciar_em": datetime.fromisoformat(sugerido)}
 
+    def _produzir_lote(self, d: dict) -> dict:
+        """Várias produções de uma vez: cada item herda as opções comuns; uma falha não impede as outras."""
+        itens = d.get("itens")
+        if not isinstance(itens, list) or not itens:
+            raise ErroFluxo("envie ao menos um item no lote")
+        if len(itens) > LIMITE_LOTE:
+            raise ErroFluxo(f"o lote aceita até {LIMITE_LOTE} produções por vez")
+        comum = d.get("comum") if isinstance(d.get("comum"), dict) else {}
+        criados, erros = [], []
+        for i, item in enumerate(itens, 1):
+            if not isinstance(item, dict):
+                erros.append({"item": i, "erro": "item inválido"})
+                continue
+            pedido = {**comum, **{k: v for k, v in item.items() if v not in (None, "")}}
+            pedido.pop("nome", None)
+            pedido.pop("reserva", None)
+            try:
+                r = self._produzir(pedido)
+                criados.append({"item": i, "episodio": r["episodio"], "id": r["id"], "titulo": r.get("titulo"),
+                                "iniciar_em": r.get("iniciar_em")})
+            except ErroFluxo as e:
+                erros.append({"item": i, "erro": str(e)})
+        return {"criados": criados, "erros": erros}
+
     def _produzir(self, d: dict) -> dict:
         from .estudio import ETAPAS, _nome_livre
         canal = (d.get("canal") or "").strip()
@@ -1165,6 +1194,8 @@ class Painel(BaseHTTPRequestHandler):
         if ref and not re.match(r"^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/", ref):
             raise ErroFluxo("a referência precisa ser um link do YouTube")
         agendamento = self._opcoes_reset(d)
+        if d.get("iniciar_as"):
+            agendamento = {"iniciar_em": proxima_hora(d["iniciar_as"])}
         nome = (d.get("nome") or "").strip()
         if d.get("reserva"):
             from .producao_guiada import validar_reserva
@@ -1221,8 +1252,31 @@ class Painel(BaseHTTPRequestHandler):
             entrada.parent.mkdir(exist_ok=True)
             entrada.write_text(roteiro + "\n", encoding="utf-8")
             args += ["--roteiro-arquivo", str(entrada)]
+        if d.get("metadados"):  # título, descrição e tags vindos do "Colar do chat"
+            from .colar_chat import metadados_validos
+            meta = metadados_validos(d["metadados"])
+            if meta:
+                arq = RAIZ / "painel_entradas" / f"{nome}.meta.json"
+                arq.parent.mkdir(exist_ok=True)
+                arq.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+                args += ["--metadados-arquivo", str(arq)]
         t = self.fila.adicionar("produzir", args, tema or ref, nome, **agendamento)
         return {**self.fila.resumo(t), "episodio": nome}
+
+
+LIMITE_LOTE = 50
+
+
+def proxima_hora(texto: str, agora: datetime | None = None) -> datetime:
+    """'23:30' -> a próxima vez que o relógio local marcar 23:30 (hoje ou amanhã)."""
+    m = re.fullmatch(r"\s*(\d{1,2}):(\d{2})\s*", str(texto or ""))
+    if not m or int(m.group(1)) > 23 or int(m.group(2)) > 59:
+        raise ErroFluxo("horário inválido: use HH:MM, por exemplo 23:00")
+    agora = agora or datetime.now().astimezone()
+    alvo = agora.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+    if alvo <= agora:
+        alvo += timedelta(days=1)
+    return alvo
 
 
 class ServidorExclusivo(ThreadingHTTPServer):

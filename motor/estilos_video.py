@@ -27,10 +27,14 @@ PRESETS = {
     ),
 }
 
+# legendas: como o canal, em blocos, palavra destacada (karaokê), discretas (minimalistas) ou desligadas
+LEGENDAS = ("canal", "bloco", "palavra", "discreta", "desligada")
+
+
 def opcoes(d):
     out = {}
     for campo, valores in (("estilo", ("canal", *PRESETS)), ("motor", MOTORES),
-                           ("formato", ("horizontal","vertical","ambos")), ("legenda", ("canal","discreta","desligada"))):
+                           ("formato", ("horizontal","vertical","ambos")), ("legenda", LEGENDAS)):
         v = d.get(campo)
         if v is None or v == "": continue
         if v not in valores: raise ErroFluxo(f"{campo} inválido: {v}")
@@ -57,6 +61,8 @@ def resolver(perfil, canal, episodio):
     fmt = estilo.get("formato")
     if fmt: ajuste["formato"] = "horizontal" if fmt == "ambos" else fmt
     if estilo.get("legenda") == "discreta": ajuste["legendas"] = {"ativas":True,"modo":"bloco","tamanho":42,"negrito":False}
+    if estilo.get("legenda") == "bloco": ajuste["legendas"] = {"ativas":True,"modo":"bloco"}
+    if estilo.get("legenda") == "palavra": ajuste["legendas"] = {"ativas":True,"modo":"palavra","negrito":True}
     if estilo.get("legenda") == "desligada": ajuste["legendas"] = {"ativas":False}
     if estilo.get("tipografia"): ajuste["identidade"] = {"fonte_titulo":estilo["tipografia"]}
     if estilo.get("somente_proprio"):

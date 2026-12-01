@@ -370,3 +370,19 @@
 .sp-take-form select, .sp-take-form input { width: 100%; min-width: 0; }
 .sp-take-form .sp-form-status { grid-column: 1 / -1; }
 @media (max-width: 700px) { .sp-take-form { grid-template-columns: 1fr; } }
+
+/* telas de etapa embutidas no Espaço do episódio (#/video/<ep>): sem cabeçalho e sem a lista de episódios */
+.ep-embutido .sp-topo, .ep-embutido .sp-seletor { display: none; }
+.ep-embutido .sp-grade-producao { grid-template-columns: 1fr; }
+.ep-embutido .sp-tela { padding: 0; }
+
+/* Produção em lote */
+.lp-form textarea { font: 14px/1.45 "Inter", sans-serif; }
+.lp-modo { border: 1px solid var(--os-edge, #27292d); border-radius: 8px; padding: 10px 14px; display: grid; gap: 6px; }
+.lp-modo legend { padding: 0 6px; color: var(--os-muted, #b7b8bd); font-size: 12.5px; }
+.lp-modo input[type=time] { margin: 0 6px; }
+.lp-lista { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 4px; max-height: 280px; overflow: auto; }
+.lp-lista span { color: var(--os-muted, #b7b8bd); font-variant-numeric: tabular-nums; }
+.lp-erro { color: #ff8a80; }
+.lp-dica { margin: -4px 0 0; font-size: 12.5px; }
+.studio-os .form-linhas .lp-modo input[type=time]{width:auto;display:inline-block;padding:4px 8px;margin:0 6px}

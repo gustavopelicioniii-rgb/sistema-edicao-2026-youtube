@@ -13,7 +13,7 @@ const StudioUI = {
     const sel = (nome, label, lista) => `<label>${label}<select name="${nome}">${this.opcoes(lista, atual[nome])}</select></label>`;
     return {
       estilo: sel("estilo","Estilo do vídeo",estilos) + sel("formato","Formato",[["horizontal","Horizontal"],["vertical","Vertical"],["ambos","Os dois"]]),
-      motor: sel("motor","Motor de edição",this.motores) + sel("legenda","Legendas",[["canal","Como o canal"],["discreta","Discretas"],["desligada","Desligadas"]]) +
+      motor: sel("motor","Motor de edição",this.motores) + sel("legenda","Legendas",[["canal","Como o canal"],["bloco","Em blocos"],["palavra","Palavra destacada"],["discreta","Discretas"],["desligada","Desligadas"]]) +
         `<label>Limite de chamadas do diretor<input type="number" name="teto_chamadas" min="0" step="1" required value="${esc(atual.teto_chamadas ?? 0)}"></label>
          <label><input type="checkbox" name="revisor"> Revisar quadros do vídeo após a exportação</label>
          <label><input type="checkbox" name="autorizar_ia" ${atual.autorizar_ia === true ? "checked" : ""}> Autorizo o uso de IA até esse limite</label>`

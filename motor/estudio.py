@@ -27,7 +27,8 @@ def _nome_livre(base: str) -> str:
 
 def abrir_ou_criar(episodio: str | None, canal: str | None, tema: str | None, referencia: str | None,
                    duracao: float | None, texto: str | None = None, mistura: dict | None = None,
-                   trilha_clima: str | None = None, opcoes_video: dict | None = None) -> Episodio:
+                   trilha_clima: str | None = None, opcoes_video: dict | None = None,
+                   metadados: dict | None = None) -> Episodio:
     if episodio and (EPISODIOS / episodio / "episodio.json").exists():
         ep = Episodio.abrir(episodio)
     else:
@@ -58,6 +59,9 @@ def abrir_ou_criar(episodio: str | None, canal: str | None, tema: str | None, re
             log(f"[produzir] mistura deste vídeo: {mistura}")
         cfg = ep.config
     est = dict(cfg.get("estudio") or {})
+    if metadados:  # título, descrição e tags seus: a publicação usa antes dos gerados
+        from .colar_chat import metadados_validos
+        est["metadados"] = metadados_validos(metadados)
     for k, v in (("tema", tema), ("referencia", referencia), ("duracao_min", duracao)):
         if v:
             est[k] = v
@@ -89,13 +93,13 @@ def produzir(episodio: str | None = None, canal: str | None = None, tema: str | 
              ate: str | None = None, refazer: tuple[str, ...] = (), provedor_llm: str | None = None,
              provedor_voz: str | None = None, texto: str | None = None, mistura: dict | None = None,
              trilha_clima: str | None = None, reexportar: bool = False, opcoes_video: dict | None = None,
-             revisar_abertura: bool = False) -> dict:
+             revisar_abertura: bool = False, metadados: dict | None = None) -> dict:
     from . import abertura_editorial
 
     for e in (de, ate, *refazer):
         if e and e not in ETAPAS:
             raise ErroFluxo(f"etapa desconhecida: {e} (etapas: {', '.join(ETAPAS)})")
-    ep = abrir_ou_criar(episodio, canal, tema, referencia, duracao, texto, mistura, trilha_clima, opcoes_video)
+    ep = abrir_ou_criar(episodio, canal, tema, referencia, duracao, texto, mistura, trilha_clima, opcoes_video, metadados)
     ep.garantir_pastas()
     if revisar_abertura:
         abertura_editorial.ativar(ep)

@@ -134,13 +134,14 @@ def main(argv=None):
     from motor.roteirista import PROVEDORES_LLM
     s.add_argument("--llm", choices=PROVEDORES_LLM); s.add_argument("--voz", choices=["piper", "windows", "elevenlabs"])
     s.add_argument("--roteiro-arquivo", help="seu roteiro pronto (.txt, parágrafos separados por linha em branco); o LLM só faz buscas e metadados")
+    s.add_argument("--metadados-arquivo", help="JSON com titulos, descricao e tags seus (ex.: do 'Colar do chat'); têm preferência na publicação")
     s.add_argument("--imagens-pct", help="parte do tempo de tela em imagens, 0 a 100 (ou 'auto'); só neste vídeo")
     s.add_argument("--origem-imagens", choices=["usuario_e_ia", "usuario", "ia"], help="de onde vêm as imagens da mistura")
     from motor.estilos_video import MOTORES, PRESETS
     s.add_argument("--estilo", choices=["canal", *PRESETS])
     s.add_argument("--motor", choices=MOTORES)
     s.add_argument("--formato", choices=["horizontal","vertical","ambos"])
-    s.add_argument("--legenda", choices=["canal","discreta","desligada"])
+    s.add_argument("--legenda", choices=["canal","bloco","palavra","discreta","desligada"])
     s.add_argument("--autorizar-ia", action="store_true", default=None)
     s.add_argument("--revisor", action="store_true", default=None)
     s.add_argument("--teto-chamadas", type=int)
@@ -209,7 +210,8 @@ def main(argv=None):
             produzir(a.episodio, a.canal, a.tema, a.referencia, a.duracao, a.de, a.ate, tuple(a.refazer), a.llm, a.voz,
                      texto, mistura, trilha_clima=a.trilha_clima, reexportar=a.reexportar,
                      opcoes_video={k:getattr(a,k) for k in ('estilo','motor','formato','legenda','revisor','autorizar_ia','teto_chamadas') if getattr(a,k) is not None},
-                     revisar_abertura=a.revisar_abertura)
+                     revisar_abertura=a.revisar_abertura,
+                     metadados=__import__("json").loads(Path(a.metadados_arquivo).read_text(encoding="utf-8-sig")) if a.metadados_arquivo else None)
             return
         if a.cmd == "abertura":
             import json

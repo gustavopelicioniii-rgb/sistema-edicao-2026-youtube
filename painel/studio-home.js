@@ -42,7 +42,7 @@
   const icon = (n, cls = "") => `<svg class="os-icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n] || icons.file}</svg>`;
   const menu = [
     ["","visao","Visão geral","home"],["","canais","Meus canais","video"],
-    ["Produção","videos","Central de produção","layers"],["","producao","Acompanhamento","bolt"],["","roteiros","Roteiros","file"],["","narracoes","Narrações","mic"],["","midia","Imagens e vídeos","image"],["","thumbnails","Thumbnail Studio","image"],
+    ["Produção","novo","Nova produção","plus"],["","videos","Central de produção","layers"],["","bibliotecas","Bibliotecas","image"],
     ["Resultados","analytics","Analytics","chart"],["","custos","Custos e créditos","database"],["Automação","automacoes","Automações","bolt"],["Sistema","config","Configurações","cog"],
   ];
   const stageOf = (e) => ({roteiro:"roteiros",narracao:"narracao",midia:"midia",analisar:"edicao",timeline:"edicao",render:"edicao",thumbnail:"edicao",verificar:"edicao",publicacao:"publicacao",shorts:"publicacao"}[e.etapa] || (e.status === "vazio" ? "ideias" : ["pronto","editado"].includes(e.status) ? "publicacao" : "edicao"));
@@ -81,7 +81,8 @@
   const rel = (rota) => `#/${rota}`;
   const heading = (name, symbol, extra = "", sub = "") => `<div class="os-panel-title"><div class="os-panel-title-inner">${icon(symbol)}<div><h2>${name}</h2>${sub ? `<p>${sub}</p>` : ""}</div></div>${extra}</div>`;
   const flags = new Set(["produzindo","incompleto","na_fila"]);
-  const navRoute = (route, param) => ({novo:"videos",video:"videos",edicao:"videos",bibliotecas:"midia"}[route] || route);
+  // Roteiros, Narrações, Imagens e vídeos e Thumbnail viraram abas do episódio; o Acompanhamento é a visão "Ao vivo" da Central
+  const navRoute = (route, param) => ({video:"videos",edicao:"videos",producao:"videos",roteiros:"videos",narracoes:"videos",midia:"videos",thumbnails:"videos"}[route] || route);
   function mount() {
     const nav = document.querySelector("#os-nav");
     document.querySelector(".os-skip").addEventListener("click",(event)=>{event.preventDefault();document.querySelector("#conteudo").focus();});
@@ -151,7 +152,7 @@
   }
   function pipeline(d, full = false) {
     const actions = `<div class="os-tools"><div class="os-switch" aria-label="Visualização">
-      ${[["kanban","Kanban","grid"],["lista","Lista","list"],["timeline","Timeline","clock"]].map(([id,label,symbol])=>`<button class="${model.view===id?"selected":""}" data-os-view="${id}" type="button" aria-pressed="${model.view===id}">${icon(symbol)}${label}</button>`).join("")}</div>
+      ${[["kanban","Kanban","grid"],["lista","Lista","list"],["timeline","Timeline","clock"]].map(([id,label,symbol])=>`<button class="${model.view===id?"selected":""}" data-os-view="${id}" type="button" aria-pressed="${model.view===id}">${icon(symbol)}${label}</button>`).join("")}<a class="os-button" href="#/producao">${icon("bolt")}Ao vivo</a><a class="os-button" href="#/lote-producao">${icon("plus")}Produção em lote</a></div>
       <label class="os-filter">${icon("filter")}<select aria-label="Filtrar por canal" data-os-filter><option value="">Todos os canais</option>${d.canais.map(c=>`<option value="${esc(c.nome)}" ${model.filter===c.nome?"selected":""}>${esc(c.titulo)}</option>`).join("")}</select></label></div>`;
     const entries=itemsFor(d);
     const card = (e, c) => {

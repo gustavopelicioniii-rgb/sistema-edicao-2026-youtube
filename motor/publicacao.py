@@ -67,6 +67,39 @@ def bloco_creditos_trilha(timeline: dict, rot: dict) -> str:
     return f"{rot['musica']}:\n" + "\n".join(linhas) if linhas else ""
 
 
+ORIGENS = {"pixabay": "Pixabay", "pexels": "Pexels", "acervo": "Acervo local", "ia": "Imagem gerada por IA",
+           "usuario": "Material próprio", "lote": "Material próprio"}
+
+
+def arquivo_creditos(titulo: str, midia: dict, timeline: dict) -> str:
+    """CREDITOS.txt: cada mídia que aparece no vídeo, com origem, autor, licença, página e os tempos de uso."""
+    usos: dict[str, list[str]] = {}
+    for item in timeline.get("video") or []:
+        fontes = [item.get("fonte")] + [m.get("fonte") for m in (item.get("midias") or {}).values() if isinstance(m, dict)]
+        for f in filter(None, fontes):
+            usos.setdefault(f, []).append(f"{hms(float(item.get('inicio', 0)))}–{hms(float(item.get('fim', 0)))}")
+    itens = midia.get("itens") or {}
+    linhas = [f"Créditos de mídia — {titulo}", "=" * 60, ""]
+    for fonte, tempos in usos.items():
+        it = itens.get(fonte) or {}
+        prov = str(it.get("provedor") or ("ia" if fonte.startswith("ia_") else "usuario" if fonte.startswith("us_") else ""))
+        linhas.append(f"[{fonte}] {ORIGENS.get(prov, prov or 'Origem não registrada')}")
+        for rotulo, campo in (("Autor", "autor"), ("Licença", "licenca"), ("Página", "pagina"), ("Arquivo", "arquivo")):
+            if it.get(campo):
+                linhas.append(f"  {rotulo}: {it[campo]}")
+        if it.get("gerada_por_ia") or prov == "ia":
+            linhas.append("  Observação: imagem sintética (marque 'conteúdo alterado ou sintético' no YouTube Studio se parecer real)")
+        linhas.append(f"  No vídeo: {', '.join(tempos[:12])}" + (f" (+{len(tempos) - 12})" if len(tempos) > 12 else ""))
+        linhas.append("")
+    for faixa in creditos_timeline(timeline):
+        ident = " — ".join(str(faixa[c]) for c in ("titulo", "autor") if faixa.get(c)) or "Trilha"
+        detalhes = [str(faixa[c]) for c in ("origem", "licenca", "site", "credito") if faixa.get(c)]
+        linhas += [f"[música] {ident}", *(f"  {d}" for d in detalhes), ""]
+    if len(linhas) == 3:
+        linhas.append("Nenhuma mídia registrada na timeline.")
+    return "\n".join(linhas).rstrip() + "\n"
+
+
 def hms(s: float) -> str:
     s = int(s)
     h, r = divmod(s, 3600)
@@ -159,12 +192,20 @@ def gerar(ep: Episodio, *, preferencia: dict | None = None) -> dict:
     anterior = ler_json(ep.saida / "publicacao.json", {}) if (ep.saida / "publicacao.json").exists() else {}
     if preferencia:
         anterior = {**anterior, **preferencia}
+    seus = (ep.config.get("estudio") or {}).get("metadados") or {}  # do "Colar do chat": vêm antes dos gerados
+    if seus:
+        dados = {**dados,
+                 "titulos": list(dict.fromkeys([*(seus.get("titulos") or []), *(dados.get("titulos") or [])])),
+                 "descricao": seus.get("descricao") or dados.get("descricao"),
+                 "tags": list(dict.fromkeys([*(seus.get("tags") or []), *(dados.get("tags") or [])]))}
     titulos = dados.get("titulos") or [ep.config.get("titulo") or ep.nome]
     from .titulos import conferir
     from .roteirista import texto_thumbnail
     texto_thumb = texto_thumbnail((dados.get("thumbnail") or {}).get("texto") or "", titulos,
                                   dados.get("paragrafos") or [])  # o mesmo texto que vai na imagem
     analise = {t: conferir(t, texto_thumb) for t in titulos}
+    if anterior.get("titulo") not in titulos and (seus.get("titulos") or [None])[0] in titulos:
+        anterior = {**anterior, "titulo": seus["titulos"][0]}  # o seu título principal vale como escolha
     if anterior.get("titulo") in titulos:  # escolha feita no painel continua valendo
         titulos = [anterior["titulo"], *[t for t in titulos if t != anterior["titulo"]]]
     else:  # sem escolha: o par título + thumbnail mais bem avaliado vem primeiro
@@ -240,6 +281,7 @@ def gerar(ep: Episodio, *, preferencia: dict | None = None) -> dict:
             pacote[campo] = anterior[campo]
     gravar_json(ep.saida / "publicacao.json", pacote)
     (ep.saida / "PUBLICAR.md").write_text(publicar_md(pacote), encoding="utf-8")
+    (ep.saida / "CREDITOS.txt").write_text(arquivo_creditos(titulo, midia, tl), encoding="utf-8")
     log(f"[publicacao] {ep.saida / 'PUBLICAR.md'} — '{titulo}', {len(caps)} capítulos, {len(tags)} tags")
     return pacote
 

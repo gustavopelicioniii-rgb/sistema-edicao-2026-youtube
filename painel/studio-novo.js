@@ -35,7 +35,11 @@ async function telaNovo(alvo, ideiaId) {
             <div class="duracao-linha"><input type="range" id="f-dur" min="1" max="20" step="0.5"><output id="o-dur" for="f-dur"></output></div></div>
         </div></section>
       <section class="sp-card"><h2>2. Conteúdo</h2>
-          <label>Fonte do conteúdo<select id="f-modo"><option value="ia">A IA escreve</option><option value="texto">Meu roteiro</option><option value="audio">Meu roteiro + meu áudio</option></select></label>
+          <label>Fonte do conteúdo<select id="f-modo"><option value="ia">A IA escreve</option><option value="texto">Meu roteiro</option><option value="audio">Meu roteiro + meu áudio</option><option value="chat">Colar do chat (Claude/ChatGPT)</option></select></label>
+          <div class="os-novo-grupo" data-modo="chat"><label for="f-chat">Resposta inteira do chat</label>
+            <textarea id="f-chat" rows="8" placeholder="Cole aqui a resposta do Claude ou do ChatGPT: roteiro, título, descrição e tags. O estúdio separa o texto narrado dos metadados."></textarea>
+            <div class="barra-acoes"><button class="os-button" type="button" id="b-chat">Separar roteiro e metadados</button></div>
+            <output id="o-chat" aria-live="polite"></output></div>
           <div class="os-novo-grupo" data-modo="ia"><label for="f-tema">Tema</label>
             <textarea id="f-tema" rows="2" placeholder="Ex.: por que os navios de carga não afundam"></textarea></div>
           <div class="os-novo-grupo" data-modo="texto"><label for="f-roteiro">Seu roteiro</label>
@@ -66,6 +70,28 @@ async function telaNovo(alvo, ideiaId) {
         <button class="os-button primary" type="submit" id="b-rec">Produzir</button></aside></form></section>`;
   const form = $("#form-novo");
   const modo = () => $("#f-modo").value;
+  // Colar do chat: o servidor separa o texto narrado (vai para "Seu roteiro") do título, descrição e tags
+  let metadadosChat = null;
+  async function separarChat() {
+    const saida = $("#o-chat");
+    try {
+      const r = await api("colar-chat", { texto: $("#f-chat").value });
+      $("#f-roteiro").value = r.roteiro;
+      metadadosChat = { titulos: r.titulos, descricao: r.descricao, tags: r.tags };
+      const partes = [`${r.paragrafos} parágrafos · ${r.palavras} palavras`];
+      if (r.titulos.length) partes.push(`título: “${r.titulos[0]}”` + (r.titulos.length > 1 ? ` (+${r.titulos.length - 1})` : ""));
+      if (r.descricao) partes.push("descrição");
+      if (r.tags.length) partes.push(`${r.tags.length} tags`);
+      if (r.capitulos.length) partes.push(`${r.capitulos.length} capítulos (o estúdio recalcula os tempos)`);
+      saida.innerHTML = `<p>${esc(partes.join(" · "))}</p>` + r.avisos.map((a) => `<p class="dim">${esc(a)}</p>`).join("");
+      if (!$("#f-tema").value && r.titulos[0]) $("#f-tema").value = r.titulos[0];
+      $("#f-roteiro").dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {
+      metadadosChat = null;
+      saida.textContent = e.message;
+      toast(e.message, true);
+    }
+  }
   const revisaoAbertura = $("#f-revisar-abertura");
   let estiloRevisao, preferenciaRevisao = false;
   let reserva, audioEnviado, material = "";
@@ -88,7 +114,7 @@ async function telaNovo(alvo, ideiaId) {
     $("#f-nome").readOnly=true;
   };
   function sincronizar() {
-    for (const el of $$("[data-modo]",form)) el.hidden = el.dataset.modo !== modo() && !(el.dataset.modo==="texto" && modo()==="audio");
+    for (const el of $$("[data-modo]",form)) el.hidden = el.dataset.modo !== modo() && !(el.dataset.modo==="texto" && ["audio","chat"].includes(modo()));
     $("#f-dur").disabled = $("#f-voz").disabled = modo()==="audio";
     $("#f-tema").required=modo()==="ia";
     $("#f-roteiro").required=modo()!=="ia";
@@ -117,6 +143,7 @@ async function telaNovo(alvo, ideiaId) {
     player.hidden=!file;
     if(file) player.src=URL.createObjectURL(file);
   };
+  $("#b-chat").onclick = separarChat;
   $("#f-doc").onchange=async e => {
     const input=e.target, file=input.files[0]; if(!file)return;
     input.setCustomValidity("Importação em andamento.");
@@ -205,6 +232,7 @@ async function telaNovo(alvo, ideiaId) {
         ...dadosPrevisao(), tema: modo()==="ia" ? $("#f-tema").value : "", referencia: modo()==="ia" ? $("#f-ref").value : "", llm: $("#f-llm").value,
         voz: $("#f-voz").value, ate, revisar_abertura: revisar, nome: destino?.episodio || $("#f-nome").value, reserva: destino?.reserva, ideia: idIdeia, apos_reset: aposReset,
         trilha_clima: formNovo.elements.trilha_clima?.value,
+        metadados: modo()==="chat" ? metadadosChat : undefined,
       });
       window.StudioQualidade?.registrar(r);
       toast(r.iniciar_em ? "Produção agendada após o reset da cota" : estado.ocupado ? "Entrou na fila" : "Gravando");

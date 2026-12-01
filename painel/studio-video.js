@@ -295,6 +295,10 @@ function htmlRetomar(d) {
   </form>`;
 }
 
+// Espaço do episódio: uma aba por etapa, na ordem do trabalho
+const ABAS_VIDEO = ["Assistir", "Roteiro", "Narração", "Cenas", "Edição", "Thumbnail", "Textos", "Publicação", "Etapas", "Arquivos"];
+const ABA = { assistir: 0, roteiro: 1, narracao: 2, cenas: 3, edicao: 4, thumbnail: 5, textos: 6, publicacao: 7, etapas: 8, arquivos: 9 };
+
 function htmlVideo(d) {
   const p = d.publicacao || {};
   const titulo = p.titulo || (d.roteiro.titulos || [])[0] || d.estudio.tema || d.nome;
@@ -322,22 +326,26 @@ function htmlVideo(d) {
     ${htmlRevisaoAbertura()}
     <div class="os-stack os-video-secoes" data-video-secoes>
     ${trab && trab.status === "erro" ? `<div class="faixa vermelha"><b>Parou</b><span>A produção parou com erro. Veja o log em Etapas para identificar o problema.</span></div>` : ""}
-    ${StudioUI.abas(["Assistir","Edição","Thumbnails","Textos","Publicação","Etapas","Arquivos"])}
-    <section data-pagina="0" class="os-sheet os-video-player">${monitor}${htmlShorts(a)}</section>
-    <section data-pagina="1" hidden>${a.timeline ? '<div data-edicao-embutida></div>' : '<p class="os-sheet">A timeline aparece depois da montagem.</p>'}</section>
-    <section data-pagina="2" class="os-sheet" hidden>
+    ${StudioUI.abas(ABAS_VIDEO)}
+    <section data-pagina="${ABA.assistir}" class="os-sheet os-video-player">${monitor}${htmlShorts(a)}</section>
+    <section data-pagina="${ABA.roteiro}" class="ep-embutido" data-etapa-embutida="roteiros" hidden></section>
+    <section data-pagina="${ABA.narracao}" class="ep-embutido" data-etapa-embutida="narracoes" hidden></section>
+    <section data-pagina="${ABA.cenas}" class="ep-embutido" data-etapa-embutida="midia" hidden></section>
+    <section data-pagina="${ABA.edicao}" hidden>${a.timeline ? '<div data-edicao-embutida></div>' : '<p class="os-sheet">A timeline aparece depois da montagem.</p>'}</section>
+    <section data-pagina="${ABA.thumbnail}" class="os-stack" hidden><div class="os-sheet">
         ${a.thumbnails.length ? `<div class="caixa"><h3>Thumbnails · clique para escolher a principal</h3><div class="thumbs" id="thumbs">${a.thumbnails.map((t, i) => `
           <button type="button" class="thumb ${t.principal ? "principal" : ""}" data-nome="${esc(t.nome)}" aria-label="Thumbnail ${i + 1}">
             <img src="${url(t.url)}?v=${Date.now()}" alt="Thumbnail ${i + 1}" loading="lazy"><span class="selo">${t.principal ? "PRINCIPAL" : "OPÇÃO " + (i + 1)}</span></button>`).join("")}
-          </div></div>` : ""}
+          </div></div>` : ""}</div>
+      <div class="ep-embutido" data-etapa-embutida="thumbnails"></div>
     </section>
-    <section data-pagina="3" class="os-stack" hidden>${htmlPublicacao(d)}</section>
-    <section data-pagina="4" class="os-sheet" hidden><div id="os-publicacao-slot">${p.titulo ? "" : "Os dados aparecem após a exportação."}</div></section>
-    <section data-pagina="5" class="os-sheet" hidden>
+    <section data-pagina="${ABA.textos}" class="os-stack" hidden>${htmlPublicacao(d)}</section>
+    <section data-pagina="${ABA.publicacao}" class="os-sheet" hidden><div id="os-publicacao-slot">${p.titulo ? "" : "Os dados aparecem após a exportação."}</div></section>
+    <section data-pagina="${ABA.etapas}" class="os-sheet" hidden>
       <div class="os-section-tabs" id="tira" aria-live="polite">${quadrosEtapas(d)}</div>
       ${htmlRetomar(d)}<h3>Log da produção</h3><div class="log" id="log"></div>
     </section>
-    <section data-pagina="6" class="os-sheet" hidden>
+    <section data-pagina="${ABA.arquivos}" class="os-sheet" hidden>
       ${(a.lista || []).map(f=>`<p><a href="${url(f.url)}">${esc(f.nome)}</a> · ${num(f.bytes/1048576)} MB</p>`).join("") || "Aguardando arquivos de saída."}
       <hr><h3>Material do episódio</h3><div data-lote-video></div>
     </section></div>
@@ -352,10 +360,17 @@ function ligarVideo(d, raiz, revisao) {
     const edicao = $("[data-edicao-embutida]", raiz);
     const ativar = StudioUI.ligarAbas(raiz, i => {
       estado.abaVideo = {nome, i};
-      if (i === 1 && edicao && !edicao.firstChild) {
+      if (i === ABA.edicao && edicao && !edicao.firstChild) {
         window.StudioEdicao.edicao(edicao, nome, {embutido: true});
-      } else if (i !== 1) {
-        $("video", edicao || raiz.querySelector('[data-pagina="1"]'))?.pause();
+      } else if (i !== ABA.edicao) {
+        $("video", edicao || raiz.querySelector(`[data-pagina="${ABA.edicao}"]`))?.pause();
+      }
+      // Roteiro, Narração, Cenas e Thumbnail: as telas de cada etapa, abertas só neste episódio
+      const pagina = raiz.querySelector(`[data-pagina="${i}"]`);
+      const caixas = pagina ? [pagina, ...pagina.querySelectorAll("[data-etapa-embutida]")] : [];
+      for (const caixa of caixas) {
+        const tela = caixa.dataset.etapaEmbutida && window.StudioPaginas?.[caixa.dataset.etapaEmbutida];
+        if (tela && !caixa.firstChild) void tela(caixa, "episodio=" + nome);
       }
     });
     if(anterior?.nome===nome) ativar(anterior.i);
@@ -520,7 +535,8 @@ async function atualizarDetalhe(forcar = false) {
     || antes.arquivos.thumbnails.length !== d.arquivos.thumbnails.length
     || !!(antes.publicacao || {}).titulo !== !!(d.publicacao || {}).titulo;
   const video = $(".os-video-player video", raiz);
-  const edicaoAberta = estado.abaVideo?.i === 1 && $("[data-edicao-embutida] .ed-editor", raiz);
+  const edicaoAberta = (estado.abaVideo?.i === ABA.edicao && $("[data-edicao-embutida] .ed-editor", raiz))
+    || [ABA.roteiro, ABA.narracao, ABA.cenas, ABA.thumbnail].includes(estado.abaVideo?.i);
   const foco = document.activeElement;
   const preservaInteracao = edicaoAberta || (video && !video.paused)
     || (raiz.contains(foco) && !$("[data-abertura]", raiz).contains(foco));
