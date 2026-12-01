@@ -91,7 +91,9 @@ function desenharChaves() {
 
 /* ------------------------------------------------------------------ navegação */
 const alvoStudio = (rota) => (alvo, param) => window.StudioHome.render(alvo, rota, param);
-const TELAS = { ...(window.StudioPaginas || {}), ...(window.StudioProducao || {}), ...(window.StudioEdicao || {}), visao: alvoStudio("visao"), fila: alvoStudio("fila"),
+// Calendário, Radar de tendências e Explorar nichos saíram do painel (pesquisa fica na extensão do Garimpo)
+const { calendario: _cal, tendencias: _tend, nichos: _nich, ...PAGINAS } = window.StudioPaginas || {};
+const TELAS = { ...PAGINAS, ...(window.StudioProducao || {}), ...(window.StudioEdicao || {}), visao: alvoStudio("visao"), fila: alvoStudio("fila"),
   novo: telaNovo, videos: alvoStudio("videos"), video: telaVideo, canais: telaCanais, bibliotecas: telaBibliotecas, config: telaConfig };
 
 async function navegar() {

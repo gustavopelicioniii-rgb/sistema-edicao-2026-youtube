@@ -755,8 +755,8 @@ class Painel(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         partes = [p for p in u.path.split("/") if p]
         try:
-            if not partes or partes == ["classico"]:
-                html = (PASTA_WEB / ("classico.html" if partes else "index.html")).read_text(encoding="utf-8").replace("{{TOKEN}}", self.token)
+            if not partes:
+                html = (PASTA_WEB / "index.html").read_text(encoding="utf-8").replace("{{TOKEN}}", self.token)
                 corpo = html.encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -1316,10 +1316,12 @@ def servir(porta: int = 8765, abrir: bool = True) -> None:
     srv.daemon_threads = True
     url = f"http://127.0.0.1:{porta}/"
     print(f"Painel do estúdio em {url}  (Ctrl+C para fechar)", flush=True)
-    try:
-        print(f"[garimpo] {garantir_garimpo()}", flush=True)
-    except Exception as e:  # o painel abre mesmo se o Garimpo não subir
-        print(f"[garimpo] não consegui verificar: {e}", flush=True)
+    from .config import chave
+    if (chave("GARIMPO_AUTO") or "").strip() == "1":  # desligado por padrão: a pesquisa saiu do painel
+        try:
+            print(f"[garimpo] {garantir_garimpo()}", flush=True)
+        except Exception as e:  # o painel abre mesmo se o Garimpo não subir
+            print(f"[garimpo] não consegui verificar: {e}", flush=True)
     if abrir:
         import webbrowser
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()

@@ -27,7 +27,6 @@
     if (estado.rota !== "config") return;
     const area = document.createElement("div");
     const yt = dados.youtube || {};
-    const ga = dados.garimpo || {};
     area.innerHTML = bloco("YouTube", '<div id="studio-guia-youtube" class="form-linhas">'
       + '<p>Use a conta do canal que vai receber os vídeos. O Studio OS guarda a autorização no computador.</p>'
       + '<ol class="studio-passos-youtube"><li>Crie ou selecione um projeto em '
@@ -53,10 +52,7 @@
         + '<button class="os-button" data-youtube-test type="button" ' + (yt.conectado ? "" : "disabled") + ">Testar conexão</button>"
         + (yt.conectado ? '<button class="os-button" data-youtube-disconnect type="button">Desconectar</button>' : "")
         + "</div></form>" : '<p class="dim">Adicione as credenciais do app para habilitar a conexão.</p>')
-      + '<div data-oauth-result aria-live="polite"></div></div>')
-      + bloco("Garimpo", '<p>' + (ga.configurado ? "Conector local configurado." : "Configure GARIMPO_PANEL_URL no .env para buscar a partir do painel local do Garimpo. O Radar oferece importação de um resultado JSON.")
-        + '</p><a class="os-button" href="#/tendencias">Abrir Radar de tendências</a>')
-      + bloco("Painel clássico", '<p>Acesse o painel anterior para retomar o fluxo que você já usa.</p><a class="os-button" href="/classico">Abrir painel clássico</a>');
+      + '<div data-oauth-result aria-live="polite"></div></div>');
     alvo.querySelector(".entrada")?.append(area);
     const output = area.querySelector("[data-oauth-result]");
     const canal = area.querySelector("[data-canal-youtube]");

@@ -179,7 +179,7 @@ class TestStudioOS(unittest.TestCase):
     def test_automacao_versiona_executa_em_ordem_e_retorna_comandos(self):
         padrao = studio.get("automacoes")["items"][0]
         self.assertEqual([item["id"] for item in padrao["nos"]],
-                         ["pesquisa", "roteiro", "midia", "narracao", "render", "publicacao"])
+                         ["roteiro", "midia", "narracao", "render", "publicacao"])
         cfg = studio.post("automacoes", {"action": "salvar", "versao_base": 1,
                                          "nos": ["roteiro", "midia", "narracao", "render"]})["item"]
         self.assertEqual(cfg["versao"], 2)
@@ -248,19 +248,21 @@ class TestStudioOS(unittest.TestCase):
 
     def test_limite_da_automacao_preserva_no_que_ja_concluiu(self):
         dados = {"episodio": "legado"}
-        studio.post("automacoes", {"action": "salvar", "limite_custo": 1, "nos": ["pesquisa", "roteiro"]})
+        # fluxos antigos com a pesquisa de tendências continuam válidos: o nó é descartado
+        studio.post("automacoes", {"action": "salvar", "limite_custo": 1, "nos": ["pesquisa", {"id": "roteiro", "aprovacao": False}, {"id": "midia", "aprovacao": False}]})
+        self.assertEqual([n["id"] for n in studio.get("automacoes")["items"][0]["nos"]], ["roteiro", "midia"])
         inicio = studio.post("automacoes", {**dados, "action": "disparar"})
-        self.assertEqual(inicio["comando"], ["pesquisar", "--", "Vídeo antigo"])
-        custo = studio.post("cost", {**dados, "provedor": "serviço", "operacao": "pesquisa", "unidade": "consulta",
+        self.assertEqual(inicio["item"]["no"], "roteiro")
+        custo = studio.post("cost", {**dados, "provedor": "serviço", "operacao": "roteiro", "unidade": "consulta",
                                      "quantidade": 1, "origem": "real", "valor": 1, "moeda": "BRL"})["item"]
         execucao = {"execucao": inicio["item"]["id"]}
-        bloqueado = studio.post("automacoes", {**execucao, "action": "concluir", "no": "pesquisa"})
+        bloqueado = studio.post("automacoes", {**execucao, "action": "concluir", "no": "roteiro"})
         self.assertEqual(bloqueado["item"]["status"], "limite_custo")
-        self.assertEqual(bloqueado["item"]["no"], "roteiro")
+        self.assertEqual(bloqueado["item"]["no"], "midia")
         self.assertIsNone(bloqueado["comando"])
         studio.post("cost", {"id": custo["id"], "action": "excluir"})
         retomar = studio.post("automacoes", {**execucao, "action": "retomar"})
-        self.assertEqual(retomar["item"]["no"], "roteiro")
+        self.assertEqual(retomar["item"]["no"], "midia")
 
     def test_cli_compartilha_funcoes_e_retorna_erros(self):
         saida = io.StringIO()

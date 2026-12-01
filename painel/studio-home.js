@@ -41,7 +41,7 @@
   };
   const icon = (n, cls = "") => `<svg class="os-icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n] || icons.file}</svg>`;
   const menu = [
-    ["","visao","Visão geral","home"],["","canais","Meus canais","video"],["","calendario","Calendário editorial","calendar"],["","tendencias","Radar de tendências","trend"],["","nichos","Explorar nichos","compass"],
+    ["","visao","Visão geral","home"],["","canais","Meus canais","video"],
     ["Produção","videos","Central de produção","layers"],["","producao","Acompanhamento","bolt"],["","roteiros","Roteiros","file"],["","narracoes","Narrações","mic"],["","midia","Imagens e vídeos","image"],["","thumbnails","Thumbnail Studio","image"],
     ["Resultados","analytics","Analytics","chart"],["","custos","Custos e créditos","database"],["Automação","automacoes","Automações","bolt"],["Sistema","config","Configurações","cog"],
   ];
@@ -156,7 +156,7 @@
     const entries=itemsFor(d);
     const card = (e, c) => {
       const name = e.nome || e.id;
-      const abre = `<a class="os-task" href="${e.demo ? "#/visao/demo" : e.ideia ? rel("calendario") : rel(`video/${encodeURIComponent(name)}`)}" ${!e.demo && !e.ideia ? `draggable="true" data-episode="${esc(name)}" data-stage="${esc(e.col)}"` : ""}>
+      const abre = `<a class="os-task" href="${e.demo ? "#/visao/demo" : e.ideia ? rel(`novo/${encodeURIComponent(e.id)}`) : rel(`video/${encodeURIComponent(name)}`)}" ${!e.demo && !e.ideia ? `draggable="true" data-episode="${esc(name)}" data-stage="${esc(e.col)}"` : ""}>
         <div class="os-task-art">${img(e.capa,"")||icon(c[2])}</div>
         <div class="os-task-info"><b>${esc(e.titulo)}</b><small class="${c[3]}">${esc(e.label || (e.ideia?"Ideia":ROTULO_STATUS[e.status] || c[1]))}</small></div>
         ${icon("more","os-task-more")}</a>`;
@@ -167,7 +167,7 @@
     };
     const grouped=cols.map((c,i)=>{
       const filtered=entries.filter(e=>e.col===c[0]);const count=d.demo&&!model.filter?demos.counts[i]:filtered.length;
-      const href=["#/novo?ideia","#/novo","#/narracoes","#/midia","#/videos","#/calendario"][i];
+      const href=["#/novo?ideia","#/novo","#/narracoes","#/midia","#/videos","#/videos"][i];
       return `<div class="os-lane ${c[3]}" data-drop="${c[0]}">
         <div class="os-lane-title">${icon(c[2])}<b>${c[1]}</b><span>${count}</span></div>
         <div class="os-lane-items">${(full?filtered:filtered.slice(0,3)).map(e=>card(e,c)).join("")||'<div class="os-lane-empty">Nenhum item</div>'}</div>
@@ -218,8 +218,8 @@
       <div class="os-cost-legend">${cats.map(([label,pct,value,color])=>`<div><i style="background:${color}"></i><span>${esc(label)}</span><small>${Math.round(pct)}%</small><b>${money(value)}</b></div>`).join("")||'<span class="os-muted">Nenhum custo registrado hoje.</span>'}</div></a></section>`;
   }
   function workflows(d) {
-    const defaults=[["Pesquisa de tendências","trend","blue"],["Agente de roteiro","file","purple"],["Geração de imagens","image","gold"],["Narração IA","mic","purple"],["Renderização","scissors","red"],["Publicação YouTube","play","red"]];
-    const nodes=d.flow?.etapas?.length?d.flow.etapas.map((s,i)=>[typeof s==="string"?s:s.titulo||s.nome||s.id,defaults[i%6][1],defaults[i%6][2]]):defaults;
+    const defaults=[["Agente de roteiro","file","purple"],["Geração de imagens","image","gold"],["Narração IA","mic","purple"],["Renderização","scissors","red"],["Publicação YouTube","play","red"]];
+    const nodes=d.flow?.etapas?.length?d.flow.etapas.map((s,i)=>[typeof s==="string"?s:s.titulo||s.nome||s.id,defaults[i%defaults.length][1],defaults[i%defaults.length][2]]):defaults;
     return `<section class="os-panel os-procedures">${heading("Automações","bolt",'<a class="os-button" href="#/automacoes">Editar fluxo</a>',"Workflow de produção em escala")}
       <div class="os-flow">${nodes.map(([label,symbol,color],i)=>`<a class="os-flow-node ${color}" href="#/automacoes">${icon(symbol)}<span>${esc(label)}</span>${d.demo?'<small aria-label="Concluído">✓</small>':""}</a>${i+1<nodes.length?icon("arrow","os-flow-arrow"):""}`).join("")}</div></section>`;
   }

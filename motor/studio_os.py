@@ -866,19 +866,26 @@ def _automacao_padrao():
             "limite_custo": None, "moeda": "BRL", "tentativas": 2,
             "nos": [{"id": identificador, "nome": nome, "ativo": True, "opcional": identificador == "pesquisa",
                      "aprovacao": identificador in ("roteiro", "midia", "narracao")}
-                    for identificador, nome, _, _ in NOS]}
+                    for identificador, nome, _, _ in NOS if identificador != "pesquisa"]}
+
+
+def _sem_pesquisa(item):
+    """Fluxos salvos antes de 01/12/2026 começavam pela pesquisa de tendências, que saiu do painel."""
+    if isinstance(item, dict) and isinstance(item.get("nos"), list):
+        item["nos"] = [no for no in item["nos"] if not (isinstance(no, dict) and no.get("id") == "pesquisa")]
+    return item
 
 
 def _automacoes(db):
-    itens = _listar(db, "automacoes")
+    itens = [_sem_pesquisa(item) for item in _listar(db, "automacoes")]
     if not any(item["id"] == "padrao" for item in itens):
         itens.insert(0, _automacao_padrao())
     return itens
 
 
 def _automacao_obter(db, identificador):
-    return (_buscar(db, "automacoes", identificador, False) or _automacao_padrao()
-            if identificador == "padrao" else _buscar(db, "automacoes", identificador))
+    return _sem_pesquisa(_buscar(db, "automacoes", identificador, False) or _automacao_padrao()
+                         if identificador == "padrao" else _buscar(db, "automacoes", identificador))
 
 
 def _moeda(valor):
@@ -898,6 +905,7 @@ def _validar_nos(nos):
     base = {item["id"]: item for item in _automacao_padrao()["nos"]}
     saida = []
     vistos = set()
+    nos = [no for no in nos if (no if isinstance(no, str) else (no or {}).get("id")) != "pesquisa"]
     for no in nos:
         no = {"id": no} if isinstance(no, str) else _objeto(no, "nó")
         identificador = _opcao(no.get("id"), tuple(base), "nó")

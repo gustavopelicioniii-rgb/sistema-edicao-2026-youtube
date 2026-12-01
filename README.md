@@ -109,7 +109,7 @@ Bibliotecas locais: `acervo/` (vídeos; indexados uma vez com CLIP em `acervo_in
 (músicas; 3 por vídeo, em rodízio) e `efeitos/` (sons curtos, guardados para uso futuro). Ajustes do estúdio
 ficam em `estudio` no perfil (`perfis/_base.json` mostra todos).
 
-**Garimpo (Radar de tendências e Explorar nichos):** no `.env`, `GARIMPO_PANEL_URL=http://127.0.0.1:5177` e `GARIMPO_PASTA=<pasta do Minerador>`. Ao abrir, o painel sobe o Garimpo sozinho (`npm run serve`, janela minimizada "Garimpo", sem coleta automática) se ele estiver fora do ar. Use "Sincronizar Garimpo" no Radar para trazer dados novos.
+**Pesquisa de vídeos:** Calendário editorial, Radar de tendências e Explorar nichos saíram do painel em 01/12/2026; a pesquisa fica na extensão do Garimpo, à parte. Para o painel ainda subir o Garimpo ao abrir, defina `GARIMPO_AUTO=1` (com `GARIMPO_PANEL_URL` e `GARIMPO_PASTA`) no `.env`.
 
 ### Bancos sem API (ex.: Mixkit)
 
