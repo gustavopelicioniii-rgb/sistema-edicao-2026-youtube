@@ -31,6 +31,7 @@ Ponte Flow (Google Flow, geração em lote pelo Agent oficial):
   flow preparar <episodio> [--tipo imagem|video] [--por-paragrafo auto|N] [--tamanho 40] [--conta ID]
   flow importar <episodio> [arquivos/ZIPs...] [--lote COD-L01] [--mover]   sem arquivos: a pasta vigiada
   flow status <episodio>           cenas, pacotes e o que já entrou
+  flow api <episodio> --lote COD-L01   gera o que falta do pacote pela Gemini API (pago; GEMINI_TETO_USD_*)
 """
 from __future__ import annotations
 
@@ -50,6 +51,15 @@ def cmd_flow(a):
         r = ponte_flow.preparar(ep, a.tipo, a.por_paragrafo, a.tamanho, a.modelo, a.conta, a.refazer)
         for l in r["lotes"]:
             log(f"  {l['codigo']}: {l['total']} {l['tipo']}(s), {l['status']} -> {Path(r['pasta_pacotes']) / l['codigo'] / 'instrucao.txt'}")
+        return
+    if a.acao == "api":  # caminho D: gera o que falta do pacote pela Gemini API (pago, com teto)
+        if not a.lote:
+            raise ErroFluxo("informe o pacote: fv flow api <episodio> --lote COD-L01")
+        rel = ponte_flow.gerar_pela_api(ep, a.lote)
+        for e in rel["erros"]:
+            log(f"  erro: {e}")
+        if rel["erros"] and not rel["importados"]:
+            raise ErroFluxo(rel["erros"][-1])
         return
     if a.acao == "status":
         r = ponte_flow.resumo(ep)
@@ -222,7 +232,7 @@ def main(argv=None):
     s = sub.add_parser("painel", help="abre o painel do estúdio no navegador (http://127.0.0.1:8765)")
     s.add_argument("--porta", type=int, default=8765); s.add_argument("--sem-abrir", action="store_true")
     s = sub.add_parser("flow", help="Ponte Flow: prompts e pacotes para o Agent do Google Flow e importação do que baixar")
-    s.add_argument("acao", choices=["preparar", "importar", "status"]); s.add_argument("episodio")
+    s.add_argument("acao", choices=["preparar", "importar", "status", "api"]); s.add_argument("episodio")
     s.add_argument("arquivos", nargs="*", help="ZIPs ou imagens/vídeos baixados (importar)")
     s.add_argument("--tipo", choices=["imagem", "video"], default="imagem"); s.add_argument("--por-paragrafo", default="auto")
     s.add_argument("--tamanho", type=int, default=40); s.add_argument("--modelo"); s.add_argument("--conta")

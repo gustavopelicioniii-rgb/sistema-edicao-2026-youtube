@@ -68,7 +68,8 @@ def bloco_creditos_trilha(timeline: dict, rot: dict) -> str:
 
 
 ORIGENS = {"pixabay": "Pixabay", "pexels": "Pexels", "acervo": "Acervo local", "ia": "Imagem gerada por IA",
-           "usuario": "Material próprio", "lote": "Material próprio", "flow": "Gerada por IA no Google Flow"}
+           "usuario": "Material próprio", "lote": "Material próprio", "flow": "Gerada por IA no Google Flow",
+           "gemini": "Gerada por IA (Gemini API)"}
 
 
 def arquivo_creditos(titulo: str, midia: dict, timeline: dict) -> str:

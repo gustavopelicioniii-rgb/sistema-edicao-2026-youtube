@@ -435,6 +435,12 @@ def flow_post(nome: str, acao: str, d: dict, fila: "Fila") -> dict:
                                       d["conta"] if "conta" in d else "")
     if acao == "instrucao":
         return {"texto": ponte_flow.instrucao(ep, str(d.get("lote") or ""))}
+    if acao == "api":
+        lote = str(d.get("lote") or "")
+        if not re.fullmatch(r"[A-Z0-9]{3,12}-L\d{2}", lote):
+            raise ErroFluxo("pacote inválido")
+        t = fila.adicionar("flow", ["flow", "api", nome, "--lote", lote], f"Gerar {lote} pela Gemini API", nome)
+        return fila.resumo(t)
     if acao == "mover":
         ponte_flow.mover(ep, str(d.get("de") or ""), str(d.get("para") or ""))
         return flow_get(nome)
@@ -947,6 +953,9 @@ class Painel(BaseHTTPRequestHandler):
             if rota == ["flow-contas"]:
                 from . import ponte_flow
                 return self._json(ponte_flow.resumo_cotas())
+            if rota == ["gemini"]:
+                from . import imagens_gemini
+                return self._json(imagens_gemini.resumo())
             if rota == ["estado"]:
                 trabalhos = [self.fila.resumo(t) for t in self.fila.trabalhos[-30:]]
                 return self._json({"ocupado": self.fila.ocupado(), "trabalhos": trabalhos})

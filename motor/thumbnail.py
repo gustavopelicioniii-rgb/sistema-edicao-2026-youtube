@@ -268,16 +268,21 @@ def gerar(ep: Episodio, *, pasta_saida: Path | None = None, usar_ia: bool = True
         c["nota"] += 0.02 * min(2, len(c["rostos"]))
     cands.sort(key=lambda x: -x["nota"])
     n = max(1, int(cfg.get("variantes", 3)))
-    fundo_ia = _fundo_ia(cfg, busca, pasta) if usar_ia and n >= 2 else None
-    cand_ia = None
-    if fundo_ia:  # a última variante usa o fundo gerado por IA; as outras, quadros do próprio vídeo
+    # as últimas variantes usam fundos gerados por IA (ia_variantes, padrão 1); as outras, quadros do próprio vídeo
+    n_ia = max(0, min(n - 1, int(cfg.get("ia_variantes", 1)))) if usar_ia and n >= 2 else 0
+    cands_ia = []
+    for k in range(n_ia):
+        fundo_ia = _fundo_ia(cfg, busca, pasta, k, perfil, ep.nome)
+        if not fundo_ia:
+            break
         img_ia = cv2.imread(str(fundo_ia))
-        cand_ia = {"arquivo": fundo_ia, "rostos": rostos(img_ia) if img_ia is not None else [], "fonte": "ia",
-                   "inicio": 0.0, "fim": 0.0, "origem": "ia"}
+        cands_ia.append({"arquivo": fundo_ia, "rostos": rostos(img_ia) if img_ia is not None else [], "fonte": "ia",
+                         "inicio": 0.0, "fim": 0.0, "origem": "ia"})
     saidas, registro = [], []
     saida.mkdir(parents=True, exist_ok=True)
     for v in range(n):
-        c = cand_ia if cand_ia and v == n - 1 else cands[v % len(cands)]
+        k_ia = v - (n - len(cands_ia))
+        c = cands_ia[k_ia] if k_ia >= 0 else cands[v % len(cands)]
         foco = None
         layout = LAYOUTS[v % len(LAYOUTS)]
         if c["rostos"]:
@@ -309,16 +314,32 @@ ESTILO_THUMB_IA = ("dramatic high-contrast photograph, vivid colors, cinematic l
                    "side, empty dark area on the left, no text, no letters, no watermark, no logo")
 
 
-def _fundo_ia(cfg: dict, busca: str, pasta: Path) -> Path | None:
-    """Fundo gerado na Cloudflare (Workers AI) para uma das variantes, se houver chaves e cfg.ia não for false."""
+VARIACOES_THUMB = ("", "extreme close-up, emotional expression", "wide dramatic scene, strong contrast",
+                   "surprising detail in the foreground", "bold color palette, high saturation")
+
+
+def _fundo_ia(cfg: dict, busca: str, pasta: Path, k: int = 0, perfil: dict | None = None,
+              episodio: str | None = None) -> Path | None:
+    """Fundo gerado por IA para uma variante: Gemini API (com as referências do canal: rosto, personagem) quando houver
+    GEMINI_API_KEY, senão Cloudflare Workers AI. cfg.ia=false desliga; cfg.ia_provedor força "gemini" ou "cloudflare"."""
     if cfg.get("ia") is False:
         return None
-    from . import imagens_ia
-    if not imagens_ia.disponivel():
-        return None
+    from . import imagens_gemini, imagens_ia
+    variacao = VARIACOES_THUMB[k % len(VARIACOES_THUMB)]
+    prompt = ", ".join(x for x in (busca, variacao, cfg.get("ia_estilo") or ESTILO_THUMB_IA) if x)
+    provedor = cfg.get("ia_provedor") or ("gemini" if imagens_gemini.disponivel() else "cloudflare")
     try:
-        return imagens_ia.gerar_imagem(f"{busca}, {cfg.get('ia_estilo') or ESTILO_THUMB_IA}", pasta / "fundo_ia.jpg",
-                                       passos=int(cfg.get("ia_passos", 6)))
+        if provedor == "gemini" and imagens_gemini.disponivel():
+            refs = list(cfg.get("referencias") or []) or list(
+                ((((perfil or {}).get("estudio") or {}).get("midia") or {}).get("ia") or {}).get("referencias") or [])
+            if refs:
+                prompt += ", keep the same person or character as in the reference images"
+            vertical = (perfil or {}).get("formato") == "vertical"
+            return imagens_gemini.gerar_imagem(prompt, pasta / f"fundo_ia_{k}.jpg", "9:16" if vertical else "16:9",
+                                               refs, episodio, "thumbnail")
+        if not imagens_ia.disponivel():
+            return None
+        return imagens_ia.gerar_imagem(prompt, pasta / f"fundo_ia_{k}.jpg", passos=int(cfg.get("ia_passos", 6)))
     except ErroFluxo as e:
-        log(f"[thumbnail] fundo por IA não gerado ({e}); seguem só quadros do vídeo")
+        log(f"[thumbnail] fundo por IA não gerado ({e}); seguem quadros do vídeo")
         return None

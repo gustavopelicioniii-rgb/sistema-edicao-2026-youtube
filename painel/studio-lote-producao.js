@@ -56,6 +56,9 @@
       <div data-lp-resultado aria-live="polite"></div>
     </div>`;
     const form = $("[data-lp]", alvo);
+    StudioUI.ligarGaleria(form);
+    StudioUI.capaCanal(form, form.elements.canal.value);
+    form.elements.canal.addEventListener("change", () => StudioUI.capaCanal(form, form.elements.canal.value));
     const previa = $("[data-lp-previa]", alvo);
     const resultado = $("[data-lp-resultado]", alvo);
     const itensAtuais = () => lerItens(form.elements.lista.value, form.elements.modo.value, canais);

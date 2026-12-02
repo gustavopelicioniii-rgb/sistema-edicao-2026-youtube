@@ -188,12 +188,16 @@ async function telaNovo(alvo, ideiaId) {
     sincronizar();
   }
   form.elements.estilo.onchange=aplicarEstilo;
+  const marcarGaleria = StudioUI.ligarGaleria(form);
   $("#f-canal").addEventListener("change", trocarCanal);
+  $("#f-canal").addEventListener("change", () => StudioUI.capaCanal(form, $("#f-canal").value));
+  StudioUI.capaCanal(form, $("#f-canal").value);
   $("#f-dur").addEventListener("input", mostrarDuracao);
   if (!estiloInicial && cfg.codex_status === "chatgpt" && !atual.estilo_video?.id
     && Array.from(form.elements.estilo.options).some(o => o.value === "explicador-visual")) {
     form.elements.estilo.value = "explicador-visual";
   }
+  marcarGaleria();
   trocarCanal();
   const idIdeia = escolhaEstilo ? "" : ideiaId || "";
   if (idIdeia) {

@@ -426,7 +426,8 @@ def _importar_video(ep: Episodio, origem: Path, fid: str, paragrafo: int, pars: 
     return registrar(ep, fid, paragrafo, pars, {"provedor": "flow", "arquivo": f"fontes/{fid}.mp4", "video": True, **extra})
 
 
-def importar(ep: Episodio, arquivos: list[Path], lote: str | None = None, usar_clip: bool = True) -> dict:
+def importar(ep: Episodio, arquivos: list[Path], lote: str | None = None, usar_clip: bool = True,
+             via_api: bool = False) -> dict:
     """Importa ZIPs/arquivos baixados do Flow para as cenas do episódio. Devolve o que entrou, repetiu ou sobrou."""
     from . import imagens_usuario
     e = estado(ep)
@@ -452,8 +453,9 @@ def importar(ep: Episodio, arquivos: list[Path], lote: str | None = None, usar_c
             caminho, nome, _, h = novos[i]
             progresso(n, len(pares), f"importando {cena['codigo']}")
             lote_c = lotes_cena.get(cena["codigo"]) or {}
-            extra = {"provedor": "flow", "gerada_por_ia": True, "codigo_flow": cena["codigo"],
-                     "licenca": "gerada por IA no Google Flow", "nome_original": nome[:120],
+            extra = {"provedor": "gemini" if via_api else "flow", "gerada_por_ia": True, "codigo_flow": cena["codigo"],
+                     "licenca": "gerada por IA (Gemini API)" if via_api else "gerada por IA no Google Flow",
+                     "nome_original": nome[:120],
                      "modelo": MODELOS.get(lote_c.get("modelo"), {}).get("nome"), "conta_flow": lote_c.get("conta"),
                      "automatico": metodo != "codigo"}
             try:
@@ -477,7 +479,7 @@ def importar(ep: Episodio, arquivos: list[Path], lote: str | None = None, usar_c
             lote_d["status"] = "importado"
         elif feitos:
             lote_d["status"] = "parcial"
-        if novos_lote > 0:
+        if novos_lote > 0 and not via_api:  # pela API o gasto vai para o controle da Gemini, não para a conta do Flow
             u = usos.setdefault((lote_d.get("conta"), lote_d["modelo"]), {"lote": lote_d["codigo"], "n": 0})
             u["n"] += novos_lote
     _gravar(ep, e)
@@ -485,6 +487,44 @@ def importar(ep: Episodio, arquivos: list[Path], lote: str | None = None, usar_c
         registrar_uso(conta, ep.nome, u["lote"], modelo, u["n"])
     log(f"[flow] {len(rel['importados'])} importado(s), {len(rel['repetidos'])} repetido(s), "
         f"{len(rel['sobras'])} sem cena, {len(rel['erros'])} erro(s)")
+    return rel
+
+
+def gerar_pela_api(ep: Episodio, lote: str) -> dict:
+    """Caminho D: gera pela Gemini API as imagens que faltam no pacote e importa pelo código, respeitando os tetos."""
+    from . import imagens_gemini
+    e = estado(ep)
+    l = next((x for x in e["lotes"] if x["codigo"] == lote), None)
+    if not l:
+        raise ErroFluxo("pacote não encontrado")
+    if l["tipo"] != "imagem":
+        raise ErroFluxo("pela API, só pacotes de imagens (vídeo pela API custa por segundo e não está ligado)")
+    cenas = {c["codigo"]: c for c in e["cenas"]}
+    faltam = [cenas[c] for c in l["itens"] if c in cenas and not cenas[c].get("fid")]
+    if not faltam:
+        return {"importados": [], "repetidos": [], "sobras": [], "erros": [], "geradas": 0}
+    perfil = ep.perfil()
+    refs = _estilo(perfil)[1]
+    o = imagens_gemini.orcamento(len(faltam), ep.nome)
+    log(f"[gemini] {len(faltam)} imagem(ns) do {lote} por ~US$ {o['custo']:.2f} ({o['nome']} {o['tamanho']})")
+    feitos, parou = [], None
+    with tempfile.TemporaryDirectory(prefix="flow_api_") as tmp:
+        for n, c in enumerate(faltam, 1):
+            progresso(n - 1, len(faltam), f"gerando {c['codigo']} pela Gemini API")
+            try:
+                feitos.append(imagens_gemini.gerar_imagem(c["prompt"], Path(tmp) / f"{c['codigo']}.jpg", _formato(perfil),
+                                                          refs, ep.nome, "flow"))
+            except imagens_gemini.SemOrcamento as erro:
+                parou = str(erro)
+                break
+            except ErroFluxo as erro:
+                log(f"[gemini] {c['codigo']}: {erro}")
+        vazio = {"importados": [], "repetidos": [], "sobras": [], "erros": []}
+        rel = importar(ep, feitos, lote, usar_clip=False, via_api=True) if feitos else vazio
+    rel["geradas"] = len(feitos)
+    if parou:
+        rel["erros"].append(parou)
+        log(f"[gemini] parei: {parou}")
     return rel
 
 
@@ -527,15 +567,28 @@ def resumo(ep: Episodio) -> dict:
         cenas.append({**c, "miniatura": item.get("imagem") or (item.get("arquivo") if item.get("video") else None)})
     contas_d = {c["id"]: c for c in contas()["contas"]}
     lotes = []
+    api = None
+    try:
+        from . import imagens_gemini
+        api = imagens_gemini.disponivel()
+    except ErroFluxo:
+        api = False
     for l in e["lotes"]:
-        lotes.append({**l, "total": len(l["itens"]), "modelo_nome": MODELOS[l["modelo"]]["nome"],
+        faltam = len(l["itens"]) - int(l.get("importados") or 0)
+        orc = None
+        if api and l["tipo"] == "imagem" and faltam > 0:
+            try:
+                orc = imagens_gemini.orcamento(faltam, ep.nome)
+            except ErroFluxo:
+                orc = None
+        lotes.append({**l, "api": orc, "total": len(l["itens"]), "modelo_nome": MODELOS[l["modelo"]]["nome"],
                       "conta_nome": (contas_d.get(l.get("conta")) or {}).get("nome"),
                       "estimativa": estimativa(l.get("conta"), l["modelo"], len(l["itens"]) - int(l.get("importados") or 0))})
     feitas = sum(1 for c in e["cenas"] if c.get("fid"))
     baixa = sum(1 for c in e["cenas"] if c.get("fid") and c.get("metodo") in ("clip", "sequencia") and (c.get("confianca") or 0) < .25)
     return {"codigo": e["codigo"], "cenas": cenas, "lotes": lotes, "total": len(e["cenas"]), "importadas": feitas,
             "conferir": baixa, "pasta_vigiada": str(pasta_vigiada()), "flow_url": flow_url(),
-            "pasta_pacotes": str(_pasta(ep)), "tem_roteiro": bool(_paragrafos(ep))}
+            "pasta_pacotes": str(_pasta(ep)), "tem_roteiro": bool(_paragrafos(ep)), "api_disponivel": bool(api)}
 
 
 # ------------------------------------------------------------------ contas e cotas

@@ -295,6 +295,15 @@ function htmlRetomar(d) {
   </form>`;
 }
 
+// Prévia da thumbnail principal nos tamanhos em que ela aparece no YouTube (o texto precisa ler até no menor)
+function htmlTamanhosYoutube(t, titulo) {
+  if (!t) return "";
+  const lugares = [["Página inicial (computador)", 360], ["Celular", 246], ["Vídeos sugeridos", 168]];
+  return `<div class="caixa yt-tamanhos"><h3>Como aparece no YouTube</h3><div class="yt-tamanhos-grade">${lugares.map(([nome, w]) => `
+    <figure style="--w:${w}px"><img src="${url(t.url)}?v=${Date.now()}" alt="" loading="lazy" width="${w}" height="${Math.round(w * 9 / 16)}">
+      <figcaption><b>${esc(titulo)}</b><span>${esc(nome)} · ${w} px</span></figcaption></figure>`).join("")}</div></div>`;
+}
+
 // Espaço do episódio: uma aba por etapa, na ordem do trabalho
 const ABAS_VIDEO = ["Assistir", "Roteiro", "Narração", "Cenas", "Flow", "Edição", "Thumbnail", "Textos", "Publicação", "Etapas", "Arquivos"];
 const ABA = { assistir: 0, roteiro: 1, narracao: 2, cenas: 3, flow: 4, edicao: 5, thumbnail: 6, textos: 7, publicacao: 8, etapas: 9, arquivos: 10 };
@@ -337,7 +346,7 @@ function htmlVideo(d) {
         ${a.thumbnails.length ? `<div class="caixa"><h3>Thumbnails · clique para escolher a principal</h3><div class="thumbs" id="thumbs">${a.thumbnails.map((t, i) => `
           <button type="button" class="thumb ${t.principal ? "principal" : ""}" data-nome="${esc(t.nome)}" aria-label="Thumbnail ${i + 1}">
             <img src="${url(t.url)}?v=${Date.now()}" alt="Thumbnail ${i + 1}" loading="lazy"><span class="selo">${t.principal ? "PRINCIPAL" : "OPÇÃO " + (i + 1)}</span></button>`).join("")}
-          </div></div>` : ""}</div>
+          </div></div>${htmlTamanhosYoutube(principal, titulo)}` : ""}</div>
       <div class="ep-embutido" data-etapa-embutida="thumbnails"></div>
     </section>
     <section data-pagina="${ABA.textos}" class="os-stack" hidden>${htmlPublicacao(d)}</section>

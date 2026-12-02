@@ -47,6 +47,7 @@
       <div class="fl-barra" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Importados"><i style="width:${pct}%"></i></div>
       <p class="fl-sub">${num(l.importados)} de ${num(l.total)} importados</p>
       ${htmlEstimativa(l.estimativa)}
+      ${l.api ? `<button class="botao" type="button" data-fl-api data-custo="${l.api.custo}" ${l.api.cabe ? "" : "disabled"} title="${esc(l.api.cabe ? `${l.api.nome} ${l.api.tamanho}, gasto do episódio US$ ${l.api.gasto_episodio.toFixed(2)} de ${l.api.teto_video.toFixed(2)}` : l.api.motivo)}">Gerar o que falta pela Gemini API · ~US$ ${l.api.custo.toFixed(2)}</button>${l.api.cabe ? "" : `<span class="fl-estimativa" data-cabe="nao">${esc(l.api.motivo)}</span>`}` : ""}
       <label class="fl-conta">Conta<select data-fl-conta><option value="">Sem conta</option>${contas}</select></label>
       <div class="barra-acoes">
         <button class="os-button primary" type="button" data-fl-copiar>Copiar instrução</button>
@@ -160,6 +161,11 @@
           if (card.dataset.status === "preparado") { await acao("lote", { lote, status: "enviado" }); carregar(); }
         });
         $("[data-fl-abrir]", card).addEventListener("click", () => acao("abrir", { conta: $("[data-fl-conta]", card).value }, "Abrindo o Flow no navegador"));
+        $("[data-fl-api]", card)?.addEventListener("click", async (ev) => {
+          const custo = Number(ev.currentTarget.dataset.custo).toFixed(2);
+          if (!confirm(`Gerar as imagens que faltam em ${lote} pela Gemini API? Custo estimado: US$ ${custo}, cobrado no seu projeto do Google Cloud.`)) return;
+          if (await acao("api", { lote }, "Geração pela Gemini API na fila")) carregar();
+        });
         $("[data-fl-conta]", card).addEventListener("change", async (ev) => { await acao("lote", { lote, conta: ev.target.value || null }, "Conta do pacote alterada"); carregar(); });
       }
       $("[data-fl-pasta]", caixa)?.addEventListener("click", () => acao("pasta", {}));
@@ -244,7 +250,16 @@
           ${c.id ? `<div class="barra-acoes"><button class="botao pequeno" type="button" data-fl-abrir-conta>Abrir o Flow</button><button class="botao pequeno" type="button" data-fl-editar>Editar</button><button class="botao pequeno perigo" type="button" data-fl-remover>Remover</button></div>` : ""}
         </article>`).join("");
       const atual = r.contas.find((c) => c.id && c.id === editar) || {};
-      caixa.innerHTML = `<section class="sp-card fl-contas">
+      let g = null;
+      try { g = await api("gemini"); } catch { /* sem a rota, segue só o Flow */ }
+      const cardGemini = !g ? "" : g.disponivel && g.config ? `<section class="sp-card fl-contas"><h2>Gemini API (imagens pagas)</h2>
+          <p class="sp-nota">${esc(g.config.nome)} ${esc(g.config.tamanho)} · ~US$ ${g.config.preco.toFixed(4)} por imagem · preços conforme ${esc(g.fonte)}</p>
+          <div class="fl-contas-grade"><article class="fl-conta-card">
+            <div class="fl-cota"><span>Gasto nas últimas 24 h (teto do dia)</span><b>US$ ${g.gasto.dia.toFixed(2)} / ${g.config.teto_dia.toFixed(2)}</b>${barra(g.gasto.dia, g.config.teto_dia)}</div>
+            <div class="fl-cota"><span>Gasto no mês · ${num(g.gasto.imagens_mes)} imagens</span><b>US$ ${g.gasto.mes.toFixed(2)}</b></div>
+            <p class="dim">Teto por episódio: US$ ${g.config.teto_video.toFixed(2)}. Ajuste GEMINI_TETO_USD_VIDEO e GEMINI_TETO_USD_DIA no .env.</p></article></div></section>`
+        : `<section class="sp-card fl-contas"><h2>Gemini API (imagens pagas)</h2><p class="sp-nota">${esc(g.erro || "Desligada: falta GEMINI_API_KEY no .env do projeto. Com ela, cada pacote do Flow ganha o botão “Gerar pela API” e as thumbnails passam a usar a Gemini.")}</p></section>`;
+      caixa.innerHTML = cardGemini + `<section class="sp-card fl-contas">
         <h2>Contas do Google Flow</h2>
         <p class="sp-nota">Uso anotado pelo estúdio a cada pacote importado (não há leitura da conta). Limites do plano conforme ${esc(r.fonte)}. Nada de rodízio automático entre contas.</p>
         <div class="fl-contas-grade">${linhas || '<p class="dim">Nenhuma conta cadastrada.</p>'}</div>
