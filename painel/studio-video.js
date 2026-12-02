@@ -296,8 +296,8 @@ function htmlRetomar(d) {
 }
 
 // Espaço do episódio: uma aba por etapa, na ordem do trabalho
-const ABAS_VIDEO = ["Assistir", "Roteiro", "Narração", "Cenas", "Edição", "Thumbnail", "Textos", "Publicação", "Etapas", "Arquivos"];
-const ABA = { assistir: 0, roteiro: 1, narracao: 2, cenas: 3, edicao: 4, thumbnail: 5, textos: 6, publicacao: 7, etapas: 8, arquivos: 9 };
+const ABAS_VIDEO = ["Assistir", "Roteiro", "Narração", "Cenas", "Flow", "Edição", "Thumbnail", "Textos", "Publicação", "Etapas", "Arquivos"];
+const ABA = { assistir: 0, roteiro: 1, narracao: 2, cenas: 3, flow: 4, edicao: 5, thumbnail: 6, textos: 7, publicacao: 8, etapas: 9, arquivos: 10 };
 
 function htmlVideo(d) {
   const p = d.publicacao || {};
@@ -331,6 +331,7 @@ function htmlVideo(d) {
     <section data-pagina="${ABA.roteiro}" class="ep-embutido" data-etapa-embutida="roteiros" hidden></section>
     <section data-pagina="${ABA.narracao}" class="ep-embutido" data-etapa-embutida="narracoes" hidden></section>
     <section data-pagina="${ABA.cenas}" class="ep-embutido" data-etapa-embutida="midia" hidden></section>
+    <section data-pagina="${ABA.flow}" data-flow-episodio hidden></section>
     <section data-pagina="${ABA.edicao}" hidden>${a.timeline ? '<div data-edicao-embutida></div>' : '<p class="os-sheet">A timeline aparece depois da montagem.</p>'}</section>
     <section data-pagina="${ABA.thumbnail}" class="os-stack" hidden><div class="os-sheet">
         ${a.thumbnails.length ? `<div class="caixa"><h3>Thumbnails · clique para escolher a principal</h3><div class="thumbs" id="thumbs">${a.thumbnails.map((t, i) => `
@@ -367,6 +368,7 @@ function ligarVideo(d, raiz, revisao) {
       }
       // Roteiro, Narração, Cenas e Thumbnail: as telas de cada etapa, abertas só neste episódio
       const pagina = raiz.querySelector(`[data-pagina="${i}"]`);
+      if (i === ABA.flow && pagina && !pagina.firstChild) void window.StudioFlow?.episodio(pagina, nome);
       const caixas = pagina ? [pagina, ...pagina.querySelectorAll("[data-etapa-embutida]")] : [];
       for (const caixa of caixas) {
         const tela = caixa.dataset.etapaEmbutida && window.StudioPaginas?.[caixa.dataset.etapaEmbutida];
@@ -536,7 +538,7 @@ async function atualizarDetalhe(forcar = false) {
     || !!(antes.publicacao || {}).titulo !== !!(d.publicacao || {}).titulo;
   const video = $(".os-video-player video", raiz);
   const edicaoAberta = (estado.abaVideo?.i === ABA.edicao && $("[data-edicao-embutida] .ed-editor", raiz))
-    || [ABA.roteiro, ABA.narracao, ABA.cenas, ABA.thumbnail].includes(estado.abaVideo?.i);
+    || [ABA.roteiro, ABA.narracao, ABA.cenas, ABA.flow, ABA.thumbnail].includes(estado.abaVideo?.i);
   const foco = document.activeElement;
   const preservaInteracao = edicaoAberta || (video && !video.paused)
     || (raiz.contains(foco) && !$("[data-abertura]", raiz).contains(foco));

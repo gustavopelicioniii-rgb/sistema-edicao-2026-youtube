@@ -1262,7 +1262,7 @@
   const coresCusto = ["#ff5148", "#ffc44c", "#679eff", "#47d586"];
 
   async function custos(alvo, param) {
-    const s = tela(alvo, "custos", "Custos e créditos", "Acompanhe valores lançados, fontes de uso e créditos registrados.");
+    const s = tela(alvo, "custos", "Cotas e créditos", "Valores lançados, uso dos provedores e as cotas de cada conta do Google Flow.");
     const [cr, er] = await Promise.all([carregar("config"), carregar("episodios")]);
     const eps = lista(er.dados, "episodios");
     const p = filtroParam(param);
@@ -1276,7 +1276,8 @@
       '<label>Moeda<input name="moeda" value="BRL" pattern="[A-Z]{3}" maxlength="3" required></label>' +
       '<label>Provedor<input name="provedor" placeholder="Todos" list="sp-provedores"></label><datalist id="sp-provedores"></datalist>' +
       '<label>Episódio<select name="episodio">' + opcao("", "Todos os episódios") + eps.map((e) => opcao(slug(e), titulo(e), slug(epi))).join("") +
-      '</select></label>' + enviar("Aplicar filtros") + statusForm + '</form><div data-sp-custos class="sp-pilha" aria-live="polite"></div>')) return;
+      '</select></label>' + enviar("Aplicar filtros") + statusForm + '</form><div data-sp-flow-contas></div><div data-sp-custos class="sp-pilha" aria-live="polite"></div>')) return;
+    if (window.StudioFlow) void window.StudioFlow.contas($("[data-sp-flow-contas]", s));
     const form = $("[data-sp-filtro]", s);
     const out = $("[data-sp-custos]", s);
     const opcoesProvedor = new Set();

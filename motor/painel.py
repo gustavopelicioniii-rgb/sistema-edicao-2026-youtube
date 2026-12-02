@@ -393,6 +393,124 @@ def _url(ep: str, rel: Path | str) -> str:
     return f"/arquivo/{ep}/{Path(rel).as_posix()}"
 
 
+# ------------------------------------------------------------------ Ponte Flow
+def _ep_flow(nome: str):
+    from .episodio import Episodio
+    if not (EPISODIOS / nome / "episodio.json").is_file():
+        raise ErroFluxo("Episódio não encontrado.")
+    return Episodio(EPISODIOS / nome)
+
+
+def _sem_dono() -> list[Path]:
+    """Arquivos na pasta vigiada sem código de nenhum episódio (precisam de dono escolhido no painel)."""
+    from . import ponte_flow
+    codigos = ponte_flow.indice_codigos()
+    return [p for p in ponte_flow.candidatos_pasta() if not ponte_flow.dono(p.name, codigos)]
+
+
+def flow_get(nome: str) -> dict:
+    from . import ponte_flow
+    ep = _ep_flow(nome)
+    r = ponte_flow.resumo(ep)
+    for c in r["cenas"]:
+        c["miniatura"] = _url(nome, c["miniatura"]) if c.get("miniatura") else None
+    r["sem_dono"] = [p.name for p in _sem_dono()][:200]
+    r["contas"] = [{"id": c["id"], "nome": c["nome"]} for c in ponte_flow.contas()["contas"]]
+    r["modelos"] = ponte_flow.MODELOS
+    return r
+
+
+def flow_post(nome: str, acao: str, d: dict, fila: "Fila") -> dict:
+    from . import ponte_flow
+    ep = _ep_flow(nome)
+    if acao == "preparar":
+        ponte_flow.preparar(ep, d.get("tipo") or "imagem", d.get("por_paragrafo") or "auto",
+                            int(d.get("tamanho") or ponte_flow.TAMANHO_PADRAO), d.get("modelo") or None,
+                            d.get("conta") or None, bool(d.get("refazer")))
+        return flow_get(nome)
+    if acao == "prompt":
+        return ponte_flow.editar_prompt(ep, str(d.get("codigo") or ""), d.get("prompt") or "")
+    if acao == "lote":
+        return ponte_flow.marcar_lote(ep, str(d.get("lote") or ""), d.get("status") or None,
+                                      d["conta"] if "conta" in d else "")
+    if acao == "instrucao":
+        return {"texto": ponte_flow.instrucao(ep, str(d.get("lote") or ""))}
+    if acao == "mover":
+        ponte_flow.mover(ep, str(d.get("de") or ""), str(d.get("para") or ""))
+        return flow_get(nome)
+    if acao == "abrir":
+        return ponte_flow.abrir_flow(d.get("conta") or None)
+    if acao == "pasta":
+        pasta = ponte_flow.garantir_pasta_vigiada()
+        if sys.platform == "win32":
+            os.startfile(pasta)  # noqa: S606 - só abre a pasta vigiada no Explorer
+        return {"pasta": str(pasta)}
+    if acao == "importar":  # o que está na pasta vigiada com o código deste episódio, ou os "sem dono"
+        codigo = ponte_flow.estado(ep)["codigo"]
+        arquivos = ([p for p in ponte_flow.candidatos_pasta() if ponte_flow.dono(p.name, {codigo: nome})]
+                    if not d.get("sem_dono") else _sem_dono())
+        if not arquivos:
+            raise ErroFluxo(f"nenhum arquivo deste episódio na pasta {ponte_flow.pasta_vigiada()}")
+        lote = d.get("lote") or None
+        if lote and not re.fullmatch(r"[A-Z0-9]{3,12}-L\d{2}", lote):
+            raise ErroFluxo("pacote inválido")
+        args = ["flow", "importar", nome, *map(str, arquivos), "--mover", *(["--lote", lote] if lote else [])]
+        return fila.resumo(fila.adicionar("flow", args, f"Importar do Flow ({len(arquivos)})", nome))
+    raise ErroFluxo("ação inválida")
+
+
+class VigiaFlow:
+    """Olha a pasta vigiada (e a pasta Downloads, só por arquivos com código de pacote) e enfileira a importação."""
+    INTERVALO = 8
+
+    def __init__(self, fila: "Fila"):
+        self.fila = fila
+        self.tamanhos: dict[str, int] = {}
+        self.enfileirados: set[str] = set()
+        threading.Thread(target=self._laco, daemon=True).start()
+
+    def _laco(self):
+        while True:
+            time.sleep(self.INTERVALO)
+            try:
+                self.verificar()
+            except Exception as e:  # a vigia nunca derruba o painel
+                print(f"[flow] vigia: {e}", flush=True)
+
+    def verificar(self) -> list[dict]:
+        from . import ponte_flow
+        codigos = ponte_flow.indice_codigos()
+        if not codigos:
+            return []
+        prontos: dict[str, list[Path]] = {}
+        vistos = set()
+        for p in ponte_flow.candidatos_pasta([ponte_flow.pasta_vigiada(), Path.home() / "Downloads"]):
+            ep = ponte_flow.dono(p.name, codigos)
+            if not ep:
+                continue
+            chave_p = str(p)
+            vistos.add(chave_p)
+            st = p.stat()
+            if self.tamanhos.get(chave_p) != st.st_size or time.time() - st.st_mtime < 5:
+                self.tamanhos[chave_p] = st.st_size  # ainda baixando: espera o tamanho parar de mudar
+                continue
+            if chave_p not in self.enfileirados:
+                prontos.setdefault(ep, []).append(p)
+        self.tamanhos = {k: v for k, v in self.tamanhos.items() if k in vistos}
+        self.enfileirados &= vistos
+        criados = []
+        for ep, arquivos in prontos.items():
+            try:
+                t = self.fila.adicionar("flow", ["flow", "importar", ep, *map(str, arquivos), "--mover"],
+                                        f"Importar do Flow ({len(arquivos)})", ep)
+            except ErroFluxo:
+                continue  # o episódio está ocupado: tenta de novo na próxima volta
+            self.enfileirados |= {str(a) for a in arquivos}
+            print(f"[flow] {len(arquivos)} arquivo(s) de {ep} na fila de importação", flush=True)
+            criados.append(t)
+        return criados
+
+
 def _video_de(pasta: Path, nome: str, perfil: str | None) -> Path | None:
     saida = pasta / "saida"
     if not saida.exists():
@@ -824,6 +942,11 @@ class Painel(BaseHTTPRequestHandler):
                 if not (EPISODIOS / rota[1] / "episodio.json").is_file() and not self.fila.ultimo_do_episodio(rota[1]):
                     return self._erro(404, "episódio não encontrado")
                 return self._json(acompanhar(rota[1], self.fila))
+            if len(rota) == 2 and rota[0] == "flow" and NOME_OK.match(rota[1]):
+                return self._json(flow_get(rota[1]))
+            if rota == ["flow-contas"]:
+                from . import ponte_flow
+                return self._json(ponte_flow.resumo_cotas())
             if rota == ["estado"]:
                 trabalhos = [self.fila.resumo(t) for t in self.fila.trabalhos[-30:]]
                 return self._json({"ocupado": self.fila.ocupado(), "trabalhos": trabalhos})
@@ -1075,6 +1198,15 @@ class Painel(BaseHTTPRequestHandler):
                     return self._json(escolher(nome, d.get("titulo"), d.get("thumbnail")))
                 if acao == "abrir":
                     return self._json({"pasta": abrir_pasta(nome)})
+            if len(rota) == 3 and rota[0] == "flow" and NOME_OK.match(rota[1]):
+                return self._json(flow_post(rota[1], rota[2], d, self.fila))
+            if rota == ["flow-contas"]:
+                from . import ponte_flow
+                if d.get("acao") == "remover":
+                    return self._json(ponte_flow.remover_conta(str(d.get("id") or "")))
+                if d.get("acao") == "abrir":
+                    return self._json(ponte_flow.abrir_flow(d.get("id") or None))
+                return self._json(ponte_flow.salvar_conta(d))
             if rota == ["canal"]:
                 nome = (d.get("nome") or "").strip().lower().replace(" ", "-")
                 refs = [r.strip() for r in d.get("referencias") or [] if r.strip()]
@@ -1367,6 +1499,9 @@ def servir(porta: int = 8765, abrir: bool = True) -> None:
             raise ErroFluxo(mensagem) from e
         raise ErroFluxo(f"porta {porta} ocupada (o painel já está aberto? use --porta)") from e
     Painel.fila = Fila(RAIZ / "studio_dados" / "fila.sqlite3")
+    from .config import chave as _chave
+    if (_chave("FLOW_VIGIAR") or "1").strip() != "0":
+        VigiaFlow(Painel.fila)
     srv.daemon_threads = True
     url = f"http://127.0.0.1:{porta}/"
     print(f"Painel do estúdio em {url}  (Ctrl+C para fechar)", flush=True)

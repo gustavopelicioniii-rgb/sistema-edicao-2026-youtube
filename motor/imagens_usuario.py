@@ -50,7 +50,9 @@ def _aplicar(ep: Episodio, meta: dict) -> None:
         ep.roteiro.write_text(novo, encoding="utf-8")
 
 
-def importar(ep: Episodio, dados: bytes, nome_arquivo: str = "", paragrafo: int | None = None) -> dict:
+def importar(ep: Episodio, dados: bytes, nome_arquivo: str = "", paragrafo: int | None = None,
+             extra: dict | None = None) -> dict:
+    """`extra` completa o registro (ex.: origem Google Flow, imagem gerada por IA)."""
     from PIL import Image, UnidentifiedImageError
     from .imagens_ia import imagem_para_clipe
     if not dados or len(dados) > LIMITE_MB * 1024 * 1024:
@@ -79,18 +81,25 @@ def importar(ep: Episodio, dados: bytes, nome_arquivo: str = "", paragrafo: int 
     dur = max(4.0, min(8.0, float(perfil["ritmo"]["take_max_s"]) + 0.5))
     clipe = ep.fontes_dir / f"{fid}.mp4"
     imagem_para_clipe(original, clipe, dur, W, H, int(perfil["fps"]), MOVIMENTOS[n_seus % len(MOVIMENTOS)])
-    for p in meta["paragrafos"].values():  # reenvio da mesma imagem: muda de parágrafo, não duplica
+    item = registrar(ep, fid, escolhido, pars, {
+        "provedor": "usuario", "arquivo": f"fontes/{fid}.mp4", "imagem": f"fontes/imagens/{fid}.jpg",
+        "nome_original": (nome_arquivo or "")[:120], "automatico": paragrafo is None, "licenca": "imagem própria",
+        "origem": None, "autor": None, **(extra or {})})
+    log(f"[imagens] {fid} -> parágrafo {escolhido}" + (" (escolhido pelo CLIP)" if paragrafo is None else ""))
+    return item
+
+
+def registrar(ep: Episodio, fid: str, paragrafo: int, pars: list[dict], item: dict) -> dict:
+    """Põe a mídia `fid` (já em fontes/) no topo do parágrafo; reenvio muda de parágrafo, não duplica."""
+    meta = ler_json(ep.trabalho / "midia.json", {"itens": {}, "paragrafos": {}})
+    for p in meta["paragrafos"].values():
         if fid in p.get("fontes", []):
             p["fontes"].remove(fid)
-    par = meta["paragrafos"].setdefault(str(escolhido), {"busca": pars[escolhido - 1]["busca"], "precisa": 0, "fontes": []})
+    par = meta["paragrafos"].setdefault(str(paragrafo), {"busca": pars[paragrafo - 1]["busca"], "precisa": 0, "fontes": []})
     par["fontes"].insert(0, fid)
-    meta["itens"][fid] = {"provedor": "usuario", "id": fid, "arquivo": f"fontes/{fid}.mp4",
-                          "imagem": f"fontes/imagens/{fid}.jpg", "nome_original": (nome_arquivo or "")[:120],
-                          "paragrafo": escolhido, "automatico": paragrafo is None, "licenca": "imagem própria",
-                          "origem": None, "autor": None}
+    meta["itens"][fid] = {**(meta["itens"].get(fid) or {}), **item, "id": fid, "paragrafo": paragrafo}
     gravar_json(ep.trabalho / "midia.json", meta)
     _aplicar(ep, meta)
-    log(f"[imagens] {fid} -> parágrafo {escolhido}" + (" (escolhido pelo CLIP)" if paragrafo is None else ""))
     return meta["itens"][fid]
 
 

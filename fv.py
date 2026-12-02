@@ -26,6 +26,11 @@ Estúdio de 1 clique:
   acervo importar <pasta> [--origem mixkit] [--restrito]        vídeos/músicas baixados à mão -> acervo/ e trilhas/
   acervo indexar | acervo listar
   painel [--porta 8765]            interface no navegador (ou dê dois cliques em Estudio.cmd)
+
+Ponte Flow (Google Flow, geração em lote pelo Agent oficial):
+  flow preparar <episodio> [--tipo imagem|video] [--por-paragrafo auto|N] [--tamanho 40] [--conta ID]
+  flow importar <episodio> [arquivos/ZIPs...] [--lote COD-L01] [--mover]   sem arquivos: a pasta vigiada
+  flow status <episodio>           cenas, pacotes e o que já entrou
 """
 from __future__ import annotations
 
@@ -33,6 +38,39 @@ import argparse
 import sys
 
 from motor.util import ErroFluxo, configurar_saida_utf8, gravar_json, ler_json, log
+
+
+def cmd_flow(a):
+    import json
+    from pathlib import Path
+    from motor import ponte_flow
+    from motor.episodio import Episodio
+    ep = Episodio.abrir(a.episodio)
+    if a.acao == "preparar":
+        r = ponte_flow.preparar(ep, a.tipo, a.por_paragrafo, a.tamanho, a.modelo, a.conta, a.refazer)
+        for l in r["lotes"]:
+            log(f"  {l['codigo']}: {l['total']} {l['tipo']}(s), {l['status']} -> {Path(r['pasta_pacotes']) / l['codigo'] / 'instrucao.txt'}")
+        return
+    if a.acao == "status":
+        r = ponte_flow.resumo(ep)
+        print(json.dumps({k: r[k] for k in ("codigo", "total", "importadas", "conferir", "pasta_vigiada")} |
+                         {"lotes": [{k: l[k] for k in ("codigo", "tipo", "status", "total", "importados")} for l in r["lotes"]]},
+                         ensure_ascii=False, indent=2))
+        return
+    arquivos = [Path(x) for x in a.arquivos]
+    if not arquivos:  # sem lista: o que a pasta vigiada tem com o código deste episódio
+        codigo = ponte_flow.estado(ep)["codigo"]
+        arquivos = [p for p in ponte_flow.candidatos_pasta() if ponte_flow.dono(p.name, {codigo: ep.nome})]
+    if not arquivos:
+        raise ErroFluxo(f"nenhum arquivo para importar (pasta vigiada: {ponte_flow.pasta_vigiada()})")
+    rel = ponte_flow.importar(ep, arquivos, a.lote, not a.sem_clip)
+    if a.mover:
+        ponte_flow.arquivar([p for p in arquivos if p.parent.resolve() in
+                             {ponte_flow.pasta_vigiada().resolve(), (Path.home() / "Downloads").resolve()}], ep.nome)
+    for s in rel["sobras"]:
+        log(f"  sem cena livre: {s}")
+    for e in rel["erros"]:
+        log(f"  erro: {e}")
 
 
 def cmd_ambiente(a):
@@ -183,6 +221,15 @@ def main(argv=None):
     s.add_argument("--perfil", help="indexar com os ajustes de um perfil (padrão: _base)")
     s = sub.add_parser("painel", help="abre o painel do estúdio no navegador (http://127.0.0.1:8765)")
     s.add_argument("--porta", type=int, default=8765); s.add_argument("--sem-abrir", action="store_true")
+    s = sub.add_parser("flow", help="Ponte Flow: prompts e pacotes para o Agent do Google Flow e importação do que baixar")
+    s.add_argument("acao", choices=["preparar", "importar", "status"]); s.add_argument("episodio")
+    s.add_argument("arquivos", nargs="*", help="ZIPs ou imagens/vídeos baixados (importar)")
+    s.add_argument("--tipo", choices=["imagem", "video"], default="imagem"); s.add_argument("--por-paragrafo", default="auto")
+    s.add_argument("--tamanho", type=int, default=40); s.add_argument("--modelo"); s.add_argument("--conta")
+    s.add_argument("--refazer", action="store_true", help="reescreve os prompts que ainda não têm arquivo")
+    s.add_argument("--lote", help="pacote de origem dos arquivos sem código no nome")
+    s.add_argument("--mover", action="store_true", help="depois de importar, move os arquivos para _importados/")
+    s.add_argument("--sem-clip", action="store_true")
     s = sub.add_parser("studio", help="opera os serviços locais do Studio OS em JSON")
     s.add_argument("acao", choices=["ler", "aplicar"]); s.add_argument("recurso")
     s.add_argument("--dados", default="{}"); s.add_argument("--executar", action="store_true")
@@ -238,6 +285,8 @@ def main(argv=None):
             if a.retomar and not a.confirmar:
                 raise ErroFluxo("Use --retomar --confirmar depois de conferir o estado da tentativa.")
             return publicar_cli(a)
+        if a.cmd == "flow":
+            return cmd_flow(a)
         if a.cmd == "studio":
             from motor.studio_servicos import cli
             cli(a.acao, a.recurso, a.dados, a.executar)

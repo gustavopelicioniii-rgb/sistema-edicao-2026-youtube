@@ -43,7 +43,7 @@
   const menu = [
     ["","visao","Visão geral","home"],["","canais","Meus canais","video"],
     ["Produção","novo","Nova produção","plus"],["","videos","Central de produção","layers"],["","bibliotecas","Bibliotecas","image"],
-    ["Resultados","analytics","Analytics","chart"],["","custos","Custos e créditos","database"],["Automação","automacoes","Automações","bolt"],["Sistema","config","Configurações","cog"],
+    ["Resultados","analytics","Analytics","chart"],["","custos","Cotas e créditos","database"],["Automação","automacoes","Automações","bolt"],["Sistema","config","Configurações","cog"],
   ];
   const stageOf = (e) => ({roteiro:"roteiros",narracao:"narracao",midia:"midia",analisar:"edicao",timeline:"edicao",render:"edicao",thumbnail:"edicao",verificar:"edicao",publicacao:"publicacao",shorts:"publicacao"}[e.etapa] || (e.status === "vazio" ? "ideias" : ["pronto","editado"].includes(e.status) ? "publicacao" : "edicao"));
   const channelName = (name) => name ? name.replace(/[-_]/g," ").replace(/(^|\s)\S/g,(x)=>x.toUpperCase()) : "Sem canal";
