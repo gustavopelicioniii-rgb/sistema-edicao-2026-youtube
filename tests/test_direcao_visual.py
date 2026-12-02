@@ -97,6 +97,21 @@ class DirecaoVisual(unittest.TestCase):
         for cena in cenas.values():
             self.assertEqual(preparar_item(cena, self.fontes)["template"], cena["template"])
 
+    def test_corte_rapido_leva_o_numero_para_o_take_seguinte(self):
+        # no Explicador dinâmico (takes de ~2,3 s) o número é dito no fim de um take: sem adiar, ele se perdia
+        from motor import direcao_visual
+        texto = ("Hoje um navio moderno duzentas mil toneladas e mesmo assim ele continua flutuando "
+                 "no mar aberto sem nenhum problema.")
+        palavras = transcricao((texto, .3, .38))
+        self.ep.roteiro.write_text(texto, encoding="utf-8")
+        destaque = self.automaticos(self.montar("explicador-dinamico", palavras, duracao=10)).get("numero_grande")
+        self.assertIsNotNone(destaque)
+        self.assertEqual(destaque["props"]["valor"], 200_000)
+        ancora = next(w["inicio"] for w in palavras if w["p"] == "duzentas")
+        self.assertLessEqual(destaque["inicio"] - ancora, direcao_visual._ADIAR_MAX)
+        with patch.object(direcao_visual, "_ADIAR_MAX", -1):
+            self.assertNotIn("numero_grande", self.automaticos(self.montar("explicador-dinamico", palavras, duracao=10)))
+
     def test_documentario_identifica_origem_cadastrada_sobre_o_mesmo_take(self):
         self.ep.roteiro.write_text(
             "// fv midia\n@fontes: acervo\nO bonde atravessou o centro durante décadas e ligou bairros distantes.\n\n"

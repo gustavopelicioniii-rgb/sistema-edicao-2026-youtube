@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_left, bisect_right
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import isfinite
 
 from .estilos_video import ESTILOS_COM_COLAGEM, ESTILOS_COM_DIRECAO_VISUAL
@@ -13,6 +13,7 @@ from .util import ErroFluxo
 
 VERSAO = 1
 _RESPIRO_CORTE = .35
+_ADIAR_MAX = .8  # quanto um número pode atrasar para caber no take seguinte (estilos de corte rápido)
 
 _NAVIO_FLUTUA = re.compile(r"\b(?:navio|barco|embarcação|cargueiro) flutua\b|\b(?:ship|boat) floats\b", re.I)
 _EQUILIBRIO = re.compile(
@@ -286,7 +287,7 @@ def _motion(proposta, base, id_, inicio, fim, fontes, fundo=None):
 
 def _sobrepor(proposta, item, fontes, velocidade):
     limite = fontes.get(item["fonte"], {}).get("duracao", 0)
-    if (item["fim"] - proposta.inicio < 1.4 or item["fim"] - item["inicio"] > 12
+    if (item["fim"] - proposta.inicio < 1.4 - 1e-6 or item["fim"] - item["inicio"] > 12
             or item.get("velocidade", velocidade) != 1 or item["saida"] > limite + .001):
         return None
     return _motion(proposta, item, item["id"], item["inicio"], item["fim"], fontes, fundo=True)
@@ -390,6 +391,12 @@ def aplicar(timeline, perfil, *, paragrafos, inicios, fins, palavras, duracao_vo
                 proximo_id += 1
             else:
                 sobreposicao = _sobrepor(proposta, base, fontes, velocidade)
+                seguinte = itens[pos + 1] if pos + 1 < len(itens) else None
+                if (not sobreposicao and seguinte and 0 <= seguinte["inicio"] - proposta.inicio <= _ADIAR_MAX
+                        and not _protegido(seguinte, manuais, metadados)):
+                    # corte rápido: o take acabou logo depois da fala; o número entra no take seguinte
+                    pos, base = pos + 1, seguinte
+                    sobreposicao = _sobrepor(replace(proposta, inicio=seguinte["inicio"]), base, fontes, velocidade)
                 if not sobreposicao:
                     continue
                 itens[pos] = sobreposicao
