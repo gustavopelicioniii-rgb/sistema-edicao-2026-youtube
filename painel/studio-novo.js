@@ -176,7 +176,7 @@ async function telaNovo(alvo, ideiaId) {
       preferenciaRevisao = ["explicador-visual", "documentario-arquivo", "documentario-vox"].includes(estiloEfetivo);
     }
     form.elements.motor.value=perfil?.motor || (estilo==="documentario-vox"?"claude-code":"algoritmo");
-    form.elements.legenda.value=perfil?.legenda || (estilo==="documentario-vox"?"discreta":"canal");
+    form.elements.legenda.value=perfil?.legenda || StudioUI.presets[estilo]?.legenda || "canal";
     form.elements.autorizar_ia.checked=false;
     form.elements.teto_chamadas.value=perfil?.teto_chamadas ?? 0;
     if (!misturaManual) {

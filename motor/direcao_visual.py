@@ -7,7 +7,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from math import isfinite
 
-from .estilos_video import ESTILOS_COM_DIRECAO_VISUAL
+from .estilos_video import ESTILOS_COM_COLAGEM, ESTILOS_COM_DIRECAO_VISUAL
 from .habilidades import preparar_item
 from .util import ErroFluxo
 
@@ -225,6 +225,8 @@ def _propostas(itens, falas, estilo, idioma, arquivos):
             if item.get("fonte") in arquivos:
                 props, evidencia = arquivos[item["fonte"]]
                 yield Proposta(item["inicio"], "legenda_nome", props, evidencia)
+        for fala in falas:  # números grandes: só entram nos estilos que liberam "numero_grande" com limite
+            yield from _numeros(fala, idioma)
     yield from _cronologias(falas)
 
 
@@ -340,7 +342,7 @@ def aplicar(timeline, perfil, *, paragrafos, inicios, fins, palavras, duracao_vo
                 arquivos[fid] = arquivo
     falas = _falas(paragrafos, inicios, fins, palavras, duracao_voz, tempos_exatos)
     propostas = list(_propostas(itens, falas, id_estilo, timeline["idioma"], arquivos))
-    if id_estilo == "documentario-vox":
+    if id_estilo in ESTILOS_COM_COLAGEM:
         livres = [item for item in itens if not _protegido(item, manuais, metadados)]
         propostas.extend(_colagens(livres, paragrafos, fontes, metadados, arquivos))
     propostas.sort(key=lambda p: p.inicio)

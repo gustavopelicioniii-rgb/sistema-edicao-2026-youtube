@@ -5,8 +5,13 @@ const StudioUI = {
   opcoes(lista, atual) {
     return lista.map(([id, nome]) => `<option value="${esc(id)}" ${id === atual ? "selected" : ""}>${esc(nome)}</option>`).join("");
   },
+  presets: {},
   async estilos() {
     const dados = await api("estilos");
+    for (const x of dados.items) {
+      this.presets[x.id] = x;
+      if (x.descricao) this.descricoesEstilo[x.id] = x.descricao;
+    }
     return [["canal","Como o canal"], ...dados.items.filter(x => x.id !== "canal").map(x => [x.id,x.nome])];
   },
   descricoesEstilo: {
