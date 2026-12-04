@@ -93,8 +93,8 @@ def produzir(episodio: str | None = None, canal: str | None = None, tema: str | 
              ate: str | None = None, refazer: tuple[str, ...] = (), provedor_llm: str | None = None,
              provedor_voz: str | None = None, texto: str | None = None, mistura: dict | None = None,
              trilha_clima: str | None = None, reexportar: bool = False, opcoes_video: dict | None = None,
-             revisar_abertura: bool = False, metadados: dict | None = None) -> dict:
-    from . import abertura_editorial
+             revisar_abertura: bool = False, metadados: dict | None = None, revisar_cenas: bool = False) -> dict:
+    from . import abertura_editorial, revisao_cenas
 
     for e in (de, ate, *refazer):
         if e and e not in ETAPAS:
@@ -103,6 +103,8 @@ def produzir(episodio: str | None = None, canal: str | None = None, tema: str | 
     ep.garantir_pastas()
     if revisar_abertura:
         abertura_editorial.ativar(ep)
+    if revisar_cenas:
+        revisao_cenas.ativar(ep)
     revisao = abertura_editorial.ativa(ep)
     i0 = ETAPAS.index(de) if de else 0
     i1 = ETAPAS.index(ate) + 1 if ate else len(ETAPAS)
@@ -134,6 +136,12 @@ def produzir(episodio: str | None = None, canal: str | None = None, tema: str | 
             if abertura["estado"] == "pronta":
                 resultado["abertura"] = abertura
                 break
+        if etapa == "timeline" and revisao_cenas.ativa(ep) and not revisao_cenas.aprovada(ep) and i1 > n:
+            cenas = revisao_cenas.estado(ep)
+            resultado["revisao_cenas"] = {"cenas": len(cenas["cenas"]), "fracas": cenas["fracas"]}
+            log(f"[cenas] montagem pronta para revisar: {len(cenas['cenas'])} cenas, {cenas['fracas']} fraca(s). "
+                "Aprove no painel (aba Cenas) para exportar.")
+            break
     resultado["segundos"] = round(time.time() - inicio_total, 1)
     _resumo_final(ep, resultado)
     return resultado
@@ -170,7 +178,8 @@ def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm
             log("[timeline] nada mudou desde a última montagem: timeline.json mantida (com suas edições)")
         else:
             from .diretor import dirigir
-            gravar_timeline(ep, dirigir(ep, perfil, montar(ep, perfil)), True)
+            from .revisao_cenas import substituir_fracas
+            gravar_timeline(ep, substituir_fracas(ep, perfil, dirigir(ep, perfil, montar(ep, perfil))), True)
             estado["timeline_base"] = base
         tl = ler_json(ep.timeline)
         return {"itens": len(tl["video"]), "duracao_s": tl["duracao"], "para_revisar": len(tl["para_revisar"])}
@@ -221,7 +230,8 @@ def _executar(ep: Episodio, etapa: str, forcar: bool, estado: dict, provedor_llm
 
 
 def _resumo_final(ep: Episodio, r: dict) -> None:
-    status = "AGUARDANDO APROVAÇÃO" if r.get("abertura") else "PRONTO"
+    status = ("AGUARDANDO APROVAÇÃO" if r.get("abertura") else
+              "AGUARDANDO REVISÃO DAS CENAS" if r.get("revisao_cenas") else "PRONTO")
     linhas = ["", "=" * 60, f"{status}: {ep.nome}  ({r['segundos'] / 60:.1f} min)"]
     if r.get("titulo"):
         linhas.append(f"  título:     {r['titulo']}")

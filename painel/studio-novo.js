@@ -61,6 +61,7 @@ async function telaNovo(alvo, ideiaId) {
           </div>
           ${window.StudioTrilhas?.campoNovo() || ""}
           <div class="os-abertura-opcao">
+            <label for="f-revisar-cenas"><input type="checkbox" id="f-revisar-cenas" checked> Revisar as cenas antes de exportar <small class="dim">(a produção para depois da montagem; você troca as imagens fracas e aprova)</small></label>
             <label for="f-revisar-abertura"><input type="checkbox" id="f-revisar-abertura" aria-describedby="f-revisar-abertura-ajuda"> Revisar abertura, título e capa antes da exportação</label>
             <p id="f-revisar-abertura-ajuda"></p>
           </div>
@@ -129,7 +130,7 @@ async function telaNovo(alvo, ideiaId) {
     const texto=$("#f-roteiro").value.trim();
     $("#o-roteiro").textContent=texto ? texto.split(/\n\s*\n/).length+" parágrafos · ≈ "+Math.ceil(texto.split(/\s+/).length/150)+" min" : "";
     const audio=$("#o-audio");
-    $("#resumo").textContent=[$("#f-canal").value,form.elements.estilo.selectedOptions[0].textContent,modo()==="audio" ? (Number.isFinite(audio.duration)?fmtDur(audio.duration):"Duração do áudio") : $("#f-dur").value+" min",form.elements.motor.selectedOptions[0].textContent,revisaoAbertura.checked ? "Aprovação antes da exportação" : "",material].filter(Boolean).join(" · ");
+    $("#resumo").textContent=[$("#f-canal").value,form.elements.estilo.selectedOptions[0].textContent,modo()==="audio" ? (Number.isFinite(audio.duration)?fmtDur(audio.duration):"Duração do áudio") : $("#f-dur").value+" min",form.elements.motor.selectedOptions[0].textContent,revisaoAbertura.checked ? "Aprovação antes da exportação" : "",$("#f-revisar-cenas")?.checked && $("#f-ate")?.value === "" ? "Revisão das cenas" : "",material].filter(Boolean).join(" · ");
     $("#estimativa").textContent=form.elements.autorizar_ia.checked ? "Até "+form.elements.teto_chamadas.value+" chamadas autorizadas." : "Chamadas do diretor IA desautorizadas.";
   }
   form.addEventListener("input", (ev) => {
@@ -234,7 +235,7 @@ async function telaNovo(alvo, ideiaId) {
       const r = await api("produzir", {
         ...StudioUI.valores(form),
         ...dadosPrevisao(), tema: modo()==="ia" ? $("#f-tema").value : "", referencia: modo()==="ia" ? $("#f-ref").value : "", llm: $("#f-llm").value,
-        voz: $("#f-voz").value, ate, revisar_abertura: revisar, nome: destino?.episodio || $("#f-nome").value, reserva: destino?.reserva, ideia: idIdeia, apos_reset: aposReset,
+        voz: $("#f-voz").value, ate, revisar_abertura: revisar, revisar_cenas: ate === "" && !!$("#f-revisar-cenas")?.checked, nome: destino?.episodio || $("#f-nome").value, reserva: destino?.reserva, ideia: idIdeia, apos_reset: aposReset,
         trilha_clima: formNovo.elements.trilha_clima?.value,
         metadados: modo()==="chat" ? metadadosChat : undefined,
       });

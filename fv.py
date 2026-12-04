@@ -196,6 +196,7 @@ def main(argv=None):
     s.add_argument("--trilha-clima", help="clima da música neste vídeo")
     s.add_argument("--reexportar", action="store_true", help="usa a timeline existente e atualiza as entregas sem gerar nova thumbnail")
     s.add_argument("--revisar-abertura", action="store_true", help="prepara título, capa e até 20 s para aprovar antes da exportação")
+    s.add_argument("--revisar-cenas", action="store_true", help="para depois da montagem para você revisar as cenas (aprove no painel ou com 'fv cenas --aprovar')")
     s = sub.add_parser("abertura", help="consulta, prepara ou aprova a abertura antes da exportação")
     s.add_argument("episodio")
     modos = s.add_mutually_exclusive_group()
@@ -231,6 +232,9 @@ def main(argv=None):
     s.add_argument("--perfil", help="indexar com os ajustes de um perfil (padrão: _base)")
     s = sub.add_parser("painel", help="abre o painel do estúdio no navegador (http://127.0.0.1:8765)")
     s.add_argument("--porta", type=int, default=8765); s.add_argument("--sem-abrir", action="store_true")
+    s = sub.add_parser("cenas", help="revisão das cenas antes do render: lista, gera por IA ou aprova")
+    s.add_argument("episodio"); s.add_argument("--aprovar", action="store_true", help="aprova e exporta (render em diante)")
+    s.add_argument("--ia", metavar="ID", help="gera por IA a imagem da cena ID")
     s = sub.add_parser("flow", help="Ponte Flow: prompts e pacotes para o Agent do Google Flow e importação do que baixar")
     s.add_argument("acao", choices=["preparar", "importar", "status", "api"]); s.add_argument("episodio")
     s.add_argument("arquivos", nargs="*", help="ZIPs ou imagens/vídeos baixados (importar)")
@@ -267,7 +271,7 @@ def main(argv=None):
             produzir(a.episodio, a.canal, a.tema, a.referencia, a.duracao, a.de, a.ate, tuple(a.refazer), a.llm, a.voz,
                      texto, mistura, trilha_clima=a.trilha_clima, reexportar=a.reexportar,
                      opcoes_video={k:getattr(a,k) for k in ('estilo','motor','formato','legenda','revisor','autorizar_ia','teto_chamadas') if getattr(a,k) is not None},
-                     revisar_abertura=a.revisar_abertura,
+                     revisar_abertura=a.revisar_abertura, revisar_cenas=a.revisar_cenas,
                      metadados=__import__("json").loads(Path(a.metadados_arquivo).read_text(encoding="utf-8-sig")) if a.metadados_arquivo else None)
             return
         if a.cmd == "abertura":
@@ -297,6 +301,23 @@ def main(argv=None):
             return publicar_cli(a)
         if a.cmd == "flow":
             return cmd_flow(a)
+        if a.cmd == "cenas":
+            from motor import revisao_cenas
+            from motor.episodio import Episodio
+            ep = Episodio.abrir(a.episodio)
+            if a.ia:
+                revisao_cenas.gerar_ia(ep, a.ia)
+            if a.aprovar:
+                revisao_cenas.aprovar(ep)
+                from motor.estudio import produzir
+                produzir(ep.nome, de="render")
+                return
+            e = revisao_cenas.estado(ep)
+            log(f"{ep.nome}: {e['estado']}, {len(e['cenas'])} cenas, {e['fracas']} fraca(s)")
+            for c in e["cenas"]:
+                marca = "!" if c.get("fraca") else "IA" if c.get("ia_automatica") else " "
+                log(f"  {marca:>2} {c['id']} {c['inicio']:6.1f}s {c.get('fonte') or c.get('animacao') or ''}: {c['frase'][:70]}")
+            return
         if a.cmd == "studio":
             from motor.studio_servicos import cli
             cli(a.acao, a.recurso, a.dados, a.executar)

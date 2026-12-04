@@ -89,6 +89,33 @@ const StudioUI = {
     return `<nav class="os-section-tabs" aria-label="Seções">${nomes.map((nome,i) =>
       `<button type="button" data-secao="${i}" aria-pressed="${i===0}">${esc(nome)}</button>`).join("")}</nav>`;
   },
+  // Abas em dois níveis: grupos (Assistir, Cenas, …) e, quando o grupo tem mais de uma, as sub-abas
+  abasAgrupadas(nomes, grupos) {
+    return `<nav class="os-abas" aria-label="Seções do vídeo">
+      <div class="os-abas-grupos">${grupos.map(([nome, itens], g) =>
+        `<button type="button" data-grupo="${g}" data-alvo="${itens[0]}" aria-pressed="false">${esc(nome)}</button>`).join("")}</div>
+      <div class="os-abas-sub">${grupos.map(([, itens], g) => itens.length < 2 ? "" : itens.map((i) =>
+        `<button type="button" data-secao="${i}" data-do-grupo="${g}" aria-pressed="false" hidden>${esc(nomes[i])}</button>`).join("")).join("")}</div>
+    </nav>`;
+  },
+  ligarAbasAgrupadas(root, grupos, abrir = () => {}, inicial = 0) {
+    const nav = root.querySelector(".os-abas");
+    function ativar(i) {
+      const g = grupos.findIndex(([, itens]) => itens.includes(i));
+      $$("[data-grupo]", nav).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.grupo) === g)));
+      $$("[data-secao]", nav).forEach((b) => {
+        b.hidden = Number(b.dataset.doGrupo) !== g;
+        b.setAttribute("aria-pressed", String(Number(b.dataset.secao) === i));
+      });
+      nav.querySelector(".os-abas-sub").hidden = grupos[g][1].length < 2;
+      $$("[data-pagina]", root).forEach((p) => { p.hidden = Number(p.dataset.pagina) !== i; });
+      abrir(i);
+    }
+    $$("[data-grupo]", nav).forEach((b) => b.onclick = () => ativar(Number(b.dataset.alvo)));
+    $$("[data-secao]", nav).forEach((b) => b.onclick = () => ativar(Number(b.dataset.secao)));
+    ativar(inicial);
+    return ativar;
+  },
   ligarAbas(root, abrir = () => {}) {
     const botoes = $$("[data-secao]",root);
     function ativar(i) {

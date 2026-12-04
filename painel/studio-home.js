@@ -137,6 +137,31 @@
         <footer><a href="${demo ? "#/visao/demo" : `#/videos/${encodeURIComponent(c.nome)}`}">${icon("play")} ${c.quantidade} ${c.quantidade===1 ? "vídeo" : "vídeos"} em produção</a><span>${icon("calendar")} Próximo: ${esc(c.proximo || "Sem agendamento")}</span></footer>
       </article>`).join("") || '<p class="os-empty">Crie um perfil em Meus canais.</p>'}</div>`;
   }
+  // Visão geral começa pelo que precisa de você: cenas para revisar, erros, vídeos prontos e o que está rodando
+  function atencao(d) {
+    if (d.demo) return "";
+    const eps = d.entries.filter(e => !e.ideia);
+    const recente = (e) => !e.atualizado || Date.now() - Date.parse(String(e.atualizado).replace(" ", "T")) < 7 * 864e5;
+    const itens = [];
+    for (const e of eps.filter(e => e.status === "revisar"))
+      itens.push(["ambar", "Revisar cenas", e, "A montagem está pronta. Confira as cenas e aprove para exportar.", "Revisar"]);
+    for (const e of eps.filter(e => e.status === "erro" && recente(e)))
+      itens.push(["vermelho", "Parou com erro", e, `Etapa: ${e.etapa || "desconhecida"}. Veja o log e retome.`, "Abrir"]);
+    for (const e of eps.filter(e => ["produzindo", "na_fila"].includes(e.status)))
+      itens.push(["azul", e.status === "produzindo" ? "Produzindo agora" : "Na fila", e, e.etapa ? `Etapa: ${e.etapa}` : "Aguardando a vez na fila.", "Acompanhar"]);
+    for (const e of eps.filter(e => e.status === "pronto" && recente(e)).slice(0, 4))
+      itens.push(["verde", "Pronto para publicar", e, "Escolha o título e a thumbnail e publique.", "Publicar"]);
+    const link = (e) => rel(`video/${encodeURIComponent(e.nome)}`);
+    return `<section class="os-panel os-atencao" aria-labelledby="os-atencao-titulo">
+      <div class="os-atencao-topo"><h2 id="os-atencao-titulo">Precisa de você</h2>
+        <a class="os-button primary" href="#/novo">${icon("plus")} Novo vídeo</a></div>
+      ${itens.length ? `<ul class="os-atencao-lista">${itens.slice(0, 8).map(([tom, tipo, e, texto, acao]) => `<li data-tom="${tom}">
+          <div class="os-atencao-art">${img(e.capa, "") || icon("film")}</div>
+          <div class="os-atencao-txt"><small>${esc(tipo)}</small><b>${esc(e.titulo || e.nome)}</b><span>${esc(texto)}</span></div>
+          <a class="os-button" href="${link(e)}">${esc(acao)}</a></li>`).join("")}</ul>${itens.length > 8 ? `<p class="os-atencao-mais"><a href="#/videos">Mais ${itens.length - 8} na Central de produção</a></p>` : ""}`
+        : '<p class="os-atencao-vazio">Nada pendente. Que tal começar um vídeo novo ou uma produção em lote?</p>'}
+    </section>`;
+  }
   function indicators(d) {
     const cards = [
       ["Canais ativos",d.active,"play","red",d.demo?"▲ +0":""],
@@ -163,8 +188,9 @@
         ${icon("more","os-task-more")}</a>`;
       const excluir = full && !e.demo && !e.ideia && !["produzindo","na_fila"].includes(e.status);
       return excluir ? `<div class="os-task-with-actions">${abre}
-        <button class="botao perigo pequeno" type="button" data-excluir-episodio="${esc(name)}"
-          aria-label="Excluir vídeo: ${esc(e.titulo)}">Excluir vídeo</button></div>` : abre;
+        <details class="os-mais os-mais-card"><summary class="botao pequeno" aria-label="Mais ações: ${esc(e.titulo)}">⋯</summary>
+          <div class="os-mais-menu"><button class="botao perigo pequeno" type="button" data-excluir-episodio="${esc(name)}"
+            aria-label="Excluir vídeo: ${esc(e.titulo)}">Excluir vídeo</button></div></details></div>` : abre;
     };
     const grouped=cols.map((c,i)=>{
       const filtered=entries.filter(e=>e.col===c[0]);const count=d.demo&&!model.filter?demos.counts[i]:filtered.length;
@@ -198,6 +224,12 @@
       ${(d.demo?demos.logs:d.logs).slice(0,full?12:4).map(([time,line])=>`<div><i></i><time>${esc(time)}</time><span>${esc(line)}</span></div>`).join("") || '<p class="os-empty">Os eventos aparecem aqui durante a produção.</p>'}</div></section>`;
   }
   const demoChart='<svg viewBox="0 0 360 90" preserveAspectRatio="none" role="img" aria-label="Exemplo de visualizações em 28 dias"><defs><linearGradient id="os-perf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4138" stop-opacity=".48"/><stop offset="1" stop-color="#ff4138" stop-opacity=".02"/></linearGradient></defs><path d="M1 84H359M1 57H359M1 29H359M1 2H359" stroke="#ffffff1b"/><path d="M1 71 19 74 38 70 52 52 66 49 86 51 108 37 129 34 148 41 164 33 182 38 201 42 219 39 237 27 258 30 275 32 293 23 309 18 326 20 344 13 359 8V84H1Z" fill="url(#os-perf)"/><path d="M1 71 19 74 38 70 52 52 66 49 86 51 108 37 129 34 148 41 164 33 182 38 201 42 219 39 237 27 258 30 275 32 293 23 309 18 326 20 344 13 359 8" stroke="#fc433a" stroke-width="2" fill="none"/></svg>';
+  function temAnalytics(d) {
+    if (d.demo) return true;
+    const a = d.analytics || {};
+    const m = a.atual?.metricas || a.metricas || a.metrics || {};
+    return Object.values(m).some(x => x != null);
+  }
   function performance(d) {
     const a=d.analytics||{};const metrics=a.atual?.metricas||a.metricas||a.metrics||{};
     const arr=d.demo?[["CTR","6,8%","▲ +1,9 p.p."],["Retenção","46,2%","▲ +5,4 p.p."],["RPM","R$ 12,46","▲ +8,1%"],["Receita estimada","R$ 18.742","▲ +12,9%"]]:
@@ -335,9 +367,10 @@
       target.innerHTML=`<div class="os-internal-heading"><div><h1>Fila de processamento</h1><p>Trabalhos, andamento e logs do estúdio.</p></div><a href="#/videos" class="os-button">Central de produção</a></div>${jobs(d,true)}<pre id="os-job-log" class="os-panel os-job-log" aria-live="polite"></pre>`;
     } else {
       target.innerHTML=`<h1 class="os-sr">Visão geral</h1>${d.demo?'<div class="os-demo-notice">Demonstração visual <a href="#/visao">Voltar aos dados reais</a></div>':""}
-        ${estilosHome(d.estilos)}${indicators(d)}${channelCards(d.canais.slice(0,3),d.demo)}
+        ${atencao(d)}${indicators(d)}
         <div class="os-main-grid">${pipeline(d)}${jobs(d)}</div>
-        <div class="os-bottom">${performance(d)}${costs(d)}${workflows(d)}</div>`;
+        ${channelCards(d.canais.slice(0,3),d.demo)}
+        <div class="os-bottom">${temAnalytics(d) ? performance(d) : ""}${d.demo || Number(d.total) > 0 ? costs(d) : ""}${workflows(d)}</div>`;
     }
     bind(target,route,param);
   }

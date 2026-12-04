@@ -200,7 +200,8 @@ function htmlProgressoVideo(d, revisao) {
     : ({na_fila: "Na fila", rodando: "Iniciando produção", erro: "Produção com erro", cancelado: "Produção cancelada",
       interrompido: "Produção interrompida", ok: pronto === passos.length ? "Produção concluída" : "Execução concluída"})[t?.status]
       || (d.arquivos?.video ? "Vídeo disponível" : "Produção ainda não iniciada");
-  return `<header class="os-video-progress-head">
+  const concluida = pronto === passos.length && !atual && !["rodando", "na_fila"].includes(t?.status);
+  const corpo = `<header class="os-video-progress-head">
       <h2 id="video-progress-title">Progresso da produção</h2>
       <p>${pronto} de ${passos.length} etapas concluídas</p>
     </header>
@@ -212,6 +213,10 @@ function htmlProgressoVideo(d, revisao) {
       <span class="os-step-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       <div><strong>${esc(p.nome)}</strong><small>${rotulosProgressoVideo[p.estado]}${p.estado === "feito" && p.segundos != null ? ` · ${fmtSeg(p.segundos)}` : ""}</small></div>
     </li>`).join("")}</ol>`;
+  if (!concluida) return corpo;
+  const total = passos.reduce((s, p) => s + (p.segundos || 0), 0);
+  return `<details class="os-progresso-recolhido"><summary><span class="os-ok" aria-hidden="true">✓</span>
+      <b>Produção concluída</b><span>${pronto} de ${passos.length} etapas${total ? ` · ${fmtSeg(total)}` : ""}</span><span class="os-ver">ver etapas</span></summary>${corpo}</details>`;
 }
 
 function atualizarProgressoVideo(raiz, d, revisao) {
@@ -305,8 +310,11 @@ function htmlTamanhosYoutube(t, titulo) {
 }
 
 // Espaço do episódio: uma aba por etapa, na ordem do trabalho
-const ABAS_VIDEO = ["Assistir", "Roteiro", "Narração", "Cenas", "Flow", "Edição", "Thumbnail", "Textos", "Publicação", "Etapas", "Arquivos"];
-const ABA = { assistir: 0, roteiro: 1, narracao: 2, cenas: 3, flow: 4, edicao: 5, thumbnail: 6, textos: 7, publicacao: 8, etapas: 9, arquivos: 10 };
+const ABAS_VIDEO = ["Assistir", "Revisar cenas", "Banco de mídia", "Google Flow", "Roteiro", "Narração", "Edição", "Thumbnail", "Textos", "Publicação", "Etapas", "Arquivos"];
+const ABA = { assistir: 0, revisar: 1, cenas: 2, flow: 3, roteiro: 4, narracao: 5, edicao: 6, thumbnail: 7, textos: 8, publicacao: 9, etapas: 10, arquivos: 11 };
+const GRUPOS_VIDEO = [["Assistir", [ABA.assistir]], ["Cenas", [ABA.revisar, ABA.cenas, ABA.flow]],
+  ["Roteiro e voz", [ABA.roteiro, ABA.narracao]], ["Edição", [ABA.edicao]],
+  ["Publicar", [ABA.thumbnail, ABA.textos, ABA.publicacao]], ["Técnico", [ABA.etapas, ABA.arquivos]]];
 
 function htmlVideo(d) {
   const p = d.publicacao || {};
@@ -328,17 +336,21 @@ function htmlVideo(d) {
     <div class="barra-acoes">
       ${emAndamento(d) ? `<button class="botao perigo" type="button" id="b-cancelar">Cancelar</button>` : ""}
       ${a.timeline ? `<a class="botao" href="#/edicao/${encodeURIComponent(d.nome)}">Editar timeline</a>` : ""}
-      <button class="botao" type="button" id="b-pasta">Abrir pasta</button>
-      ${!emAndamento(d) ? '<button class="botao perigo" type="button" id="b-excluir-video">Excluir vídeo</button>' : ""}
+      <details class="os-mais"><summary class="botao" aria-label="Mais ações">⋯</summary><div class="os-mais-menu">
+        <button class="botao" type="button" id="b-pasta">Abrir pasta</button>
+        ${!emAndamento(d) ? '<button class="botao perigo" type="button" id="b-excluir-video">Excluir vídeo</button>' : ""}
+      </div></details>
     </div></div>
     <section class="os-video-progress" data-video-progresso aria-labelledby="video-progress-title">${htmlProgressoVideo(d)}</section>
     ${htmlRevisaoAbertura()}
     <div class="os-stack os-video-secoes" data-video-secoes>
     ${trab && trab.status === "erro" ? `<div class="faixa vermelha"><b>Parou</b><span>A produção parou com erro. Veja o log em Etapas para identificar o problema.</span></div>` : ""}
-    ${StudioUI.abas(ABAS_VIDEO)}
+    ${d.status === "revisar" ? `<div class="faixa ambar os-revisar-aviso"><b>Montagem pronta para revisar</b><span>Confira as cenas e aprove para exportar o vídeo.</span><button class="botao pequeno" type="button" data-ir-revisar>Revisar cenas</button></div>` : ""}
+    ${StudioUI.abasAgrupadas(ABAS_VIDEO, GRUPOS_VIDEO)}
     <section data-pagina="${ABA.assistir}" class="os-sheet os-video-player">${monitor}${htmlShorts(a)}</section>
     <section data-pagina="${ABA.roteiro}" class="ep-embutido" data-etapa-embutida="roteiros" hidden></section>
     <section data-pagina="${ABA.narracao}" class="ep-embutido" data-etapa-embutida="narracoes" hidden></section>
+    <section data-pagina="${ABA.revisar}" data-revisar-cenas hidden></section>
     <section data-pagina="${ABA.cenas}" class="ep-embutido" data-etapa-embutida="midia" hidden></section>
     <section data-pagina="${ABA.flow}" data-flow-episodio hidden></section>
     <section data-pagina="${ABA.edicao}" hidden>${a.timeline ? '<div data-edicao-embutida></div>' : '<p class="os-sheet">A timeline aparece depois da montagem.</p>'}</section>
@@ -368,7 +380,7 @@ function ligarVideo(d, raiz, revisao) {
   if(raiz){
     const anterior=estado.abaVideo;
     const edicao = $("[data-edicao-embutida]", raiz);
-    const ativar = StudioUI.ligarAbas(raiz, i => {
+    const ativar = StudioUI.ligarAbasAgrupadas(raiz, GRUPOS_VIDEO, i => {
       estado.abaVideo = {nome, i};
       if (i === ABA.edicao && edicao && !edicao.firstChild) {
         window.StudioEdicao.edicao(edicao, nome, {embutido: true});
@@ -378,6 +390,7 @@ function ligarVideo(d, raiz, revisao) {
       // Roteiro, Narração, Cenas e Thumbnail: as telas de cada etapa, abertas só neste episódio
       const pagina = raiz.querySelector(`[data-pagina="${i}"]`);
       if (i === ABA.flow && pagina && !pagina.firstChild) void window.StudioFlow?.episodio(pagina, nome);
+      if (i === ABA.revisar && pagina && !pagina.firstChild) void window.StudioCenas?.montar(pagina, nome, {aoAprovar: () => atualizarDetalhe(true)});
       const caixas = pagina ? [pagina, ...pagina.querySelectorAll("[data-etapa-embutida]")] : [];
       for (const caixa of caixas) {
         const tela = caixa.dataset.etapaEmbutida && window.StudioPaginas?.[caixa.dataset.etapaEmbutida];
@@ -385,6 +398,8 @@ function ligarVideo(d, raiz, revisao) {
       }
     });
     if(anterior?.nome===nome) ativar(anterior.i);
+    else if (d.status === "revisar") ativar(ABA.revisar);
+    $("[data-ir-revisar]", raiz)?.addEventListener("click", () => ativar(ABA.revisar));
     window.StudioLote?.montar($("[data-lote-video]",raiz),{destino:nome});
   }
   if (d.publicacao?.titulo && $("#os-publicacao-slot")) {
@@ -547,7 +562,7 @@ async function atualizarDetalhe(forcar = false) {
     || !!(antes.publicacao || {}).titulo !== !!(d.publicacao || {}).titulo;
   const video = $(".os-video-player video", raiz);
   const edicaoAberta = (estado.abaVideo?.i === ABA.edicao && $("[data-edicao-embutida] .ed-editor", raiz))
-    || [ABA.roteiro, ABA.narracao, ABA.cenas, ABA.flow, ABA.thumbnail].includes(estado.abaVideo?.i);
+    || [ABA.revisar, ABA.roteiro, ABA.narracao, ABA.cenas, ABA.flow, ABA.thumbnail].includes(estado.abaVideo?.i);
   const foco = document.activeElement;
   const preservaInteracao = edicaoAberta || (video && !video.paused)
     || (raiz.contains(foco) && !$("[data-abertura]", raiz).contains(foco));

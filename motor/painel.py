@@ -465,6 +465,43 @@ def flow_post(nome: str, acao: str, d: dict, fila: "Fila") -> dict:
     raise ErroFluxo("ação inválida")
 
 
+# ------------------------------------------------------------------ revisão de cenas
+def _ep_cenas(nome: str, fila: "Fila"):
+    ep = _ep_flow(nome)
+    if fila and fila.ativo_do_episodio(nome):
+        raise ErroFluxo("Aguarde a tarefa ativa deste episódio antes de mexer nas cenas.")
+    if not ep.timeline.exists():
+        raise ErroFluxo("As cenas aparecem depois da montagem.")
+    return ep
+
+
+def cenas_get(nome: str) -> dict:
+    from . import revisao_cenas
+    r = revisao_cenas.estado(_ep_flow(nome))
+    for c in r["cenas"]:
+        c["quadro"] = _url(nome, c["quadro"]) if c.get("quadro") else None
+    return r
+
+
+def cenas_post(nome: str, acao: str, d: dict, fila: "Fila") -> dict:
+    from . import revisao_cenas
+    ep = _ep_cenas(nome, fila)
+    ident = str(d.get("id") or "")
+    if acao == "trocar":
+        revisao_cenas.trocar(ep, ident, d.get("fonte"), d.get("entrada"))
+    elif acao == "ia":
+        revisao_cenas.gerar_ia(ep, ident, (d.get("descricao") or "").strip()[:400] or None)
+    elif acao == "aprovar":
+        revisao_cenas.aprovar(ep)
+        t = fila.adicionar("produzir", ["produzir", nome, "--de", "render"], f"Exportar {nome}", nome)
+        return {**cenas_get(nome), "trabalho": fila.resumo(t)}
+    elif acao == "ativar":
+        revisao_cenas.ativar(ep, bool(d.get("ativa", True)))
+    else:
+        raise ErroFluxo("ação inválida")
+    return cenas_get(nome)
+
+
 class VigiaFlow:
     """Olha a pasta vigiada (e a pasta Downloads, só por arquivos com código de pacote) e enfileira a importação."""
     INTERVALO = 8
@@ -534,6 +571,13 @@ def status_episodio(pasta: Path, fila: Fila | None) -> tuple[str, str | None]:
         if t and t.get("tipo") != "previa":
             return ("produzindo" if t["status"] == "rodando" else "na_fila"), t.get("etapa")
     etapas = (ler_json(pasta / "trabalho" / "producao.json", {}) or {}).get("etapas", {})
+    montada = etapas.get("timeline", {})
+    if montada.get("status") == "ok" and str(montada.get("quando", "")) > str(etapas.get("render", {}).get("quando", "")):
+        from .episodio import Episodio
+        from . import revisao_cenas
+        ep = Episodio(pasta)
+        if revisao_cenas.ativa(ep) and not revisao_cenas.aprovada(ep):
+            return "revisar", "timeline"
     if etapas.get("verificar", {}).get("status") == "ok":
         return "pronto", None
     erro = next((k for k, v in etapas.items() if v.get("status") == "erro"), None)
@@ -950,6 +994,16 @@ class Painel(BaseHTTPRequestHandler):
                 return self._json(acompanhar(rota[1], self.fila))
             if len(rota) == 2 and rota[0] == "flow" and NOME_OK.match(rota[1]):
                 return self._json(flow_get(rota[1]))
+            if len(rota) == 2 and rota[0] == "cenas" and NOME_OK.match(rota[1]):
+                return self._json(cenas_get(rota[1]))
+            if len(rota) == 3 and rota[0] == "cenas" and rota[2] == "alternativas" and NOME_OK.match(rota[1]):
+                from . import revisao_cenas
+                ep = _ep_flow(rota[1])
+                ident = (parse_qs(u.query).get("id") or [""])[-1]
+                alts = revisao_cenas.alternativas(ep, ident)
+                for a in alts:
+                    a["quadro"] = _url(rota[1], a["quadro"]) if a.get("quadro") else None
+                return self._json({"itens": alts})
             if rota == ["flow-contas"]:
                 from . import ponte_flow
                 return self._json(ponte_flow.resumo_cotas())
@@ -1055,6 +1109,20 @@ class Painel(BaseHTTPRequestHandler):
                 item = imagens_usuario.importar(ep, self.rfile.read(n), _unq(self.headers.get("X-Nome-Arquivo") or ""),
                                                 int(par) if par.isdigit() else None)
                 return self._json(item)
+            except (ErroFluxo, ValueError) as e:
+                return self._erro(400, str(e))
+        if len(rota) == 3 and rota[0] == "cenas" and rota[2] == "imagem" and NOME_OK.match(rota[1]):
+            try:  # revisão de cenas: o corpo é a imagem que vai para a cena X-Cena
+                from urllib.parse import unquote as _unq
+                from . import revisao_cenas
+                ep = _ep_cenas(rota[1], self.fila)
+                n = int(self.headers.get("Content-Length") or 0)
+                tipo_img = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if not tipo_img.startswith("image/") or not 0 < n <= revisao_cenas.LIMITE_IMAGEM_MB * 1024 * 1024:
+                    raise ErroFluxo(f"envie uma imagem (JPG, PNG ou WebP) de até {revisao_cenas.LIMITE_IMAGEM_MB} MB")
+                revisao_cenas.usar_imagem(ep, str(self.headers.get("X-Cena") or ""), self.rfile.read(n),
+                                          _unq(self.headers.get("X-Nome-Arquivo") or ""))
+                return self._json(cenas_get(rota[1]))
             except (ErroFluxo, ValueError) as e:
                 return self._erro(400, str(e))
         if len(rota) == 3 and rota[0] == "episodio" and rota[2] == "narracao-arquivo" and NOME_OK.match(rota[1]):
@@ -1209,6 +1277,8 @@ class Painel(BaseHTTPRequestHandler):
                     return self._json({"pasta": abrir_pasta(nome)})
             if len(rota) == 3 and rota[0] == "flow" and NOME_OK.match(rota[1]):
                 return self._json(flow_post(rota[1], rota[2], d, self.fila))
+            if len(rota) == 3 and rota[0] == "cenas" and NOME_OK.match(rota[1]):
+                return self._json(cenas_post(rota[1], rota[2], d, self.fila))
             if rota == ["flow-contas"]:
                 from . import ponte_flow
                 if d.get("acao") == "remover":
@@ -1360,6 +1430,8 @@ class Painel(BaseHTTPRequestHandler):
             raise ErroFluxo("Informe se a abertura precisa de aprovação.")
         if revisar_abertura:
             args.append("--revisar-abertura")
+        if d.get("revisar_cenas") is True:
+            args.append("--revisar-cenas")
         for chave, valor in ajustes.items():
             flag = "--" + ("estilo" if chave == "id" else chave.replace("_","-"))
             if type(valor) is bool:

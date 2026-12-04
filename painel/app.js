@@ -6,7 +6,7 @@ const ETAPAS = [["roteiro", "Roteiro"], ["narracao", "Narração"], ["midia", "M
   ["timeline", "Montagem"], ["render", "Render"], ["thumbnail", "Thumbnail"], ["publicacao", "Publicação"],
   ["verificar", "Verificação"], ["shorts", "Shorts"]];
 const ROTULO_STATUS = { pronto: "pronto", produzindo: "produzindo", na_fila: "na fila", erro: "erro",
-  incompleto: "incompleto", editado: "editado à mão", vazio: "vazio" };
+  incompleto: "incompleto", editado: "editado à mão", vazio: "vazio", revisar: "revisar cenas" };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
