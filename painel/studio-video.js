@@ -359,6 +359,7 @@ function htmlVideo(d) {
           <button type="button" class="thumb ${t.principal ? "principal" : ""}" data-nome="${esc(t.nome)}" aria-label="Thumbnail ${i + 1}">
             <img src="${url(t.url)}?v=${Date.now()}" alt="Thumbnail ${i + 1}" loading="lazy"><span class="selo">${t.principal ? "PRINCIPAL" : "OPÇÃO " + (i + 1)}</span></button>`).join("")}
           </div></div>${htmlTamanhosYoutube(principal, titulo)}` : ""}</div>
+      <div data-meta-thumb></div>
       <div class="ep-embutido" data-etapa-embutida="thumbnails"></div>
     </section>
     <section data-pagina="${ABA.textos}" class="os-stack" hidden>${htmlPublicacao(d)}</section>
@@ -390,6 +391,8 @@ function ligarVideo(d, raiz, revisao) {
       // Roteiro, Narração, Cenas e Thumbnail: as telas de cada etapa, abertas só neste episódio
       const pagina = raiz.querySelector(`[data-pagina="${i}"]`);
       if (i === ABA.flow && pagina && !pagina.firstChild) void window.StudioFlow?.episodio(pagina, nome);
+      const metaThumb = i === ABA.thumbnail && pagina ? $("[data-meta-thumb]", pagina) : null;
+      if (metaThumb && !metaThumb.firstChild) void window.StudioCenas?.thumbMeta(metaThumb, nome, () => atualizarDetalhe(true));
       if (i === ABA.revisar && pagina && !pagina.firstChild) void window.StudioCenas?.montar(pagina, nome, {aoAprovar: () => atualizarDetalhe(true)});
       const caixas = pagina ? [pagina, ...pagina.querySelectorAll("[data-etapa-embutida]")] : [];
       for (const caixa of caixas) {

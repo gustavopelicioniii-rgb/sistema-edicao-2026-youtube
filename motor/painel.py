@@ -504,7 +504,7 @@ def cenas_post(nome: str, acao: str, d: dict, fila: "Fila") -> dict:
 
 class VigiaFlow:
     """Olha a pasta vigiada (e a pasta Downloads, só por arquivos com código de pacote) e enfileira a importação."""
-    INTERVALO = 8
+    INTERVALO = 5
 
     def __init__(self, fila: "Fila"):
         self.fila = fila
@@ -519,6 +519,11 @@ class VigiaFlow:
                 self.verificar()
             except Exception as e:  # a vigia nunca derruba o painel
                 print(f"[flow] vigia: {e}", flush=True)
+            try:  # Ponte Meta AI: imagens baixadas depois de um pedido vão para a cena ou viram thumbnail
+                from . import ponte_meta
+                ponte_meta.verificar(ocupado=lambda ep: bool(self.fila.ativo_do_episodio(ep)))
+            except Exception as e:  # noqa: BLE001
+                print(f"[meta] vigia: {e}", flush=True)
 
     def verificar(self) -> list[dict]:
         from . import ponte_flow
@@ -996,6 +1001,11 @@ class Painel(BaseHTTPRequestHandler):
                 return self._json(flow_get(rota[1]))
             if len(rota) == 2 and rota[0] == "cenas" and NOME_OK.match(rota[1]):
                 return self._json(cenas_get(rota[1]))
+            if len(rota) == 2 and rota[0] == "meta" and NOME_OK.match(rota[1]):
+                from . import ponte_meta
+                ponte_meta.episodio_valido(rota[1])
+                return self._json({"pendentes": ponte_meta.pendentes(rota[1]), "recentes": ponte_meta.recentes(rota[1]),
+                                   "url": ponte_meta.META_URL})
             if len(rota) == 3 and rota[0] == "cenas" and rota[2] == "alternativas" and NOME_OK.match(rota[1]):
                 from . import revisao_cenas
                 ep = _ep_flow(rota[1])
@@ -1279,6 +1289,16 @@ class Painel(BaseHTTPRequestHandler):
                 return self._json(flow_post(rota[1], rota[2], d, self.fila))
             if len(rota) == 3 and rota[0] == "cenas" and NOME_OK.match(rota[1]):
                 return self._json(cenas_post(rota[1], rota[2], d, self.fila))
+            if len(rota) == 3 and rota[0] == "meta" and NOME_OK.match(rota[1]):
+                from . import ponte_meta
+                ep = ponte_meta.episodio_valido(rota[1])
+                if rota[2] == "pedir":
+                    return self._json(ponte_meta.pedir(ep, str(d.get("alvo") or ""), d.get("cena") or None,
+                                                       (d.get("texto") or "").strip()[:80] or None,
+                                                       (d.get("descricao") or "").strip()[:400] or None))
+                if rota[2] == "cancelar":
+                    return self._json(ponte_meta.cancelar(str(d.get("id") or "")))
+                raise ErroFluxo("ação inválida")
             if rota == ["flow-contas"]:
                 from . import ponte_flow
                 if d.get("acao") == "remover":

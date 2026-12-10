@@ -572,3 +572,13 @@
 .os-mais-card { justify-self: end; }
 .os-mais-card .os-mais-menu { min-width: 150px; }
 @media (max-width: 650px) { .os-atencao-lista li { grid-template-columns: 56px 1fr; } .os-atencao-lista li .os-button { grid-column: 1 / -1; } }
+
+/* Ponte Meta AI */
+.cn-meta { display: grid; gap: 6px; padding: 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--os-blue) 55%, var(--os-edge));
+  background: color-mix(in srgb, var(--os-blue) 8%, transparent); }
+.cn-meta b { font-size: 13px; }
+.cn-meta span { font-size: 12.5px; color: var(--os-muted); }
+.cn-meta code { font-size: 11.5px; line-height: 1.4; color: #cfe6ff; max-height: 4.2em; overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; }
+.cn-thumb { display: grid; gap: 8px; margin-bottom: 12px; }
+.cn-thumb h3, .cn-thumb p { margin: 0; }

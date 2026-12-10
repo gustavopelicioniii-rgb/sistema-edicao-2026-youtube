@@ -290,7 +290,7 @@ def gerar_ia(ep: Episodio, ident: str, consulta: str | None = None) -> dict:
     return _alterar(ep, ident, {"fonte": fid, "entrada": 0.0})
 
 
-def usar_imagem(ep: Episodio, ident: str, dados: bytes, nome_arquivo: str = "") -> dict:
+def usar_imagem(ep: Episodio, ident: str, dados: bytes, nome_arquivo: str = "", extra: dict | None = None) -> dict:
     from PIL import Image, UnidentifiedImageError
     if not dados or len(dados) > LIMITE_IMAGEM_MB * 1024 * 1024:
         raise ErroFluxo(f"a imagem precisa ter até {LIMITE_IMAGEM_MB} MB")
@@ -308,7 +308,7 @@ def usar_imagem(ep: Episodio, ident: str, dados: bytes, nome_arquivo: str = "") 
     img.convert("RGB").save(original, "JPEG", quality=93)
     _registrar_fonte(ep, fid, original, _duracao_clipe(item),
                      {"provedor": "usuario", "licenca": "imagem própria", "imagem": f"fontes/imagens/{fid}.jpg",
-                      "nome_original": (nome_arquivo or "")[:120]}, item.get("paragrafo"))
+                      "nome_original": (nome_arquivo or "")[:120], **(extra or {})}, item.get("paragrafo"))
     return _alterar(ep, ident, {"fonte": fid, "entrada": 0.0})
 
 

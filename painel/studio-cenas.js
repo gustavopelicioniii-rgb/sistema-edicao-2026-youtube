@@ -6,7 +6,16 @@
   const ORIGEM = { banco: "Banco", ia: "IA", sua: "Sua imagem" };
   const hms = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-  function htmlCena(c, aberta, alts) {
+  function htmlPedido(p) {
+    return `<div class="cn-meta" role="status"><b>Esperando a imagem do Meta AI</b>
+      <span>Cole o prompt no Meta AI, gere e baixe a imagem. O estúdio coloca na cena sozinho.</span>
+      <code>${esc(p.prompt)}</code>
+      <div class="cn-acoes"><button class="botao pequeno" type="button" data-cn-meta-copiar>Copiar prompt</button>
+        <a class="botao pequeno" href="${esc(p.url || "https://www.meta.ai/")}" target="_blank" rel="noopener">Abrir o Meta AI</a>
+        <button class="botao pequeno" type="button" data-cn-meta-cancelar="${esc(p.id)}">Cancelar</button></div></div>`;
+  }
+
+  function htmlCena(c, aberta, alts, pedido) {
     const selos = [];
     if (c.fraca) selos.push('<span class="cn-selo" data-tom="ambar">Imagem fraca</span>');
     if (c.ia_automatica) selos.push('<span class="cn-selo" data-tom="roxo">IA automática</span>');
@@ -17,6 +26,7 @@
     const acoes = c.tipo === "clipe" ? `<div class="cn-acoes">
         <button class="botao pequeno" type="button" data-cn-alts aria-expanded="${aberta}">${aberta ? "Fechar opções" : "Outras opções"}</button>
         <button class="botao pequeno" type="button" data-cn-ia>Gerar por IA</button>
+        <button class="botao pequeno" type="button" data-cn-meta title="Usa o Muse da sua conta no Meta AI: você gera e baixa, o estúdio importa">Meta AI</button>
         <label class="botao pequeno cn-arquivo">Minha imagem<input type="file" accept="image/*" data-cn-arquivo hidden></label>
       </div>` : '<p class="cn-dica">Animações se ajustam no editor da timeline.</p>';
     let lista = "";
@@ -29,17 +39,44 @@
     return `<article class="cn-cena${c.fraca ? " fraca" : ""}" data-cena="${esc(c.id)}">
       <div class="cn-img">${img}<span class="cn-tempo">${hms(c.inicio)}–${hms(c.fim)}</span></div>
       <div class="cn-corpo"><p class="cn-frase">“${esc(c.frase || "(sem fala)")}”</p>
-        <div class="cn-selos">${selos.join("")}</div>${acoes}${lista}</div>
+        <div class="cn-selos">${selos.join("")}</div>${acoes}${pedido ? htmlPedido(pedido) : ""}${lista}</div>
     </article>`;
   }
 
   async function montar(caixa, nome, opcoes = {}) {
     const vista = { filtro: "todas", aberta: null, alts: null, ocupado: false };
     let r = null;
+    let pedidos = {};
+    let relogio = null;
 
     async function carregar() {
-      try { r = await api(`cenas/${encodeURIComponent(nome)}`); desenhar(); }
+      try {
+        const [cenas, meta] = await Promise.all([api(`cenas/${encodeURIComponent(nome)}`),
+          api(`meta/${encodeURIComponent(nome)}`).catch(() => ({ pendentes: [] }))]);
+        r = cenas;
+        pedidos = Object.fromEntries(meta.pendentes.filter((p) => p.alvo === "cena").map((p) => [p.cena, {...p, url: meta.url}]));
+        desenhar();
+        vigiar();
+      }
       catch (e) { caixa.innerHTML = `<p class="os-sheet faixa vermelha">${esc(e.message)}</p>`; }
+    }
+
+    // enquanto houver pedido do Meta AI esperando, confere a cada 4 s se a imagem já entrou
+    function vigiar() {
+      clearInterval(relogio);
+      if (!Object.keys(pedidos).length) return;
+      relogio = setInterval(async () => {
+        if (!caixa.isConnected) return clearInterval(relogio);
+        const meta = await api(`meta/${encodeURIComponent(nome)}`).catch(() => null);
+        if (!meta) return;
+        const ainda = new Set(meta.pendentes.filter((p) => p.alvo === "cena").map((p) => p.cena));
+        const chegou = Object.keys(pedidos).filter((c) => !ainda.has(c));
+        if (chegou.length) {
+          const ok = meta.recentes.filter((p) => chegou.includes(p.cena) && p.status === "importado").length;
+          if (ok) toast(`${ok} imagem(ns) do Meta AI colocada(s) na cena`);
+          await carregar();
+        }
+      }, 4000);
     }
 
     function desenhar() {
@@ -62,7 +99,7 @@
           ${pendente && r.ativa ? '<p class="faixa ambar cn-faixa"><b>A produção está esperando você</b><span>Confira as cenas marcadas e clique em “Aprovar e exportar”.</span></p>' : ""}
           <label class="marcar cn-ligar"><input type="checkbox" data-cn-ativa ${r.ativa ? "checked" : ""}> Parar para revisar as cenas quando a montagem for refeita</label>
         </section>
-        <div class="cn-grade">${cenas.map((c) => htmlCena(c, vista.aberta === c.id, vista.aberta === c.id ? vista.alts : null)).join("") || '<p class="dim">Nenhuma cena pede atenção.</p>'}</div>
+        <div class="cn-grade">${cenas.map((c) => htmlCena(c, vista.aberta === c.id, vista.aberta === c.id ? vista.alts : null, pedidos[c.id])).join("") || '<p class="dim">Nenhuma cena pede atenção.</p>'}</div>
       </div>`;
       ligar();
     }
@@ -114,6 +151,21 @@
           if (res) r = res;
           desenhar();
         });
+        $("[data-cn-meta]", card)?.addEventListener("click", async () => {
+          try {  // copia antes de abrir a aba: com a aba nova em foco, o navegador não deixa copiar
+            const p = await api(`meta/${encodeURIComponent(nome)}/pedir`, { alvo: "cena", cena: id });
+            pedidos[id] = p;
+            await copiar(p.prompt, "Prompt copiado: cole no Meta AI e baixe a imagem").catch(() => {});
+            window.open(p.url, "_blank", "noopener");
+            desenhar(); vigiar();
+          } catch (e) { toast(e.message, true); }
+        });
+        $("[data-cn-meta-copiar]", card)?.addEventListener("click", () => copiar(pedidos[id].prompt, "Prompt copiado"));
+        $("[data-cn-meta-cancelar]", card)?.addEventListener("click", async (ev) => {
+          try { await api(`meta/${encodeURIComponent(nome)}/cancelar`, { id: ev.currentTarget.dataset.cnMetaCancelar }); }
+          catch (e) { toast(e.message, true); }
+          delete pedidos[id]; desenhar(); vigiar();
+        });
         $("[data-cn-arquivo]", card)?.addEventListener("change", async (ev) => {
           const arquivo = ev.target.files?.[0];
           if (!arquivo) return;
@@ -132,5 +184,51 @@
     await carregar();
   }
 
-  window.StudioCenas = { montar };
+  // Thumbnail pelo Meta AI (o Muse escreve texto legível na imagem): vira mais uma opção na aba Thumbnail
+  async function thumbMeta(caixa, nome, aoChegar = () => {}) {
+    let relogio = null;
+    async function desenhar() {
+      const meta = await api(`meta/${encodeURIComponent(nome)}`).catch(() => ({ pendentes: [] }));
+      const p = meta.pendentes.find((x) => x.alvo === "thumbnail");
+      caixa.innerHTML = `<div class="caixa cn-thumb"><h3>Thumbnail com o Muse (Meta AI)</h3>
+        <p class="dim">O Muse escreve texto legível na imagem. O estúdio monta o prompt; você gera e baixa no Meta AI com a sua conta, e ela entra aqui como mais uma opção.</p>
+        ${p ? `<div class="cn-meta" role="status"><b>Esperando a thumbnail do Meta AI</b><code>${esc(p.prompt)}</code>
+            <div class="cn-acoes"><button class="botao pequeno" type="button" data-tm-copiar>Copiar prompt</button>
+            <a class="botao pequeno" href="${esc(meta.url)}" target="_blank" rel="noopener">Abrir o Meta AI</a>
+            <button class="botao pequeno" type="button" data-tm-cancelar>Cancelar</button></div></div>`
+          : `<form class="form-linhas cn-thumb-form" data-tm-form><div class="grade-2">
+              <label>Texto da thumbnail<input name="texto" maxlength="60" placeholder="o estúdio usa o texto sugerido do vídeo"></label>
+              <label>O que mostrar (opcional)<input name="descricao" maxlength="200" placeholder="ex.: navio gigante ao pôr do sol"></label></div>
+              <div class="barra-acoes"><button class="os-button primary" type="submit">Criar no Meta AI</button></div></form>`}
+      </div>`;
+      $("[data-tm-form]", caixa)?.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        try {
+          const dados = Object.fromEntries(new FormData(ev.target));
+          const pedido = await api(`meta/${encodeURIComponent(nome)}/pedir`, { alvo: "thumbnail", ...dados });
+          await copiar(pedido.prompt, "Prompt copiado: cole no Meta AI e baixe a imagem").catch(() => {});
+          window.open(pedido.url, "_blank", "noopener");
+          await desenhar();
+        } catch (e) { toast(e.message, true); }
+      });
+      $("[data-tm-copiar]", caixa)?.addEventListener("click", () => copiar(p.prompt, "Prompt copiado"));
+      $("[data-tm-cancelar]", caixa)?.addEventListener("click", async () => {
+        await api(`meta/${encodeURIComponent(nome)}/cancelar`, { id: p.id }).catch((e) => toast(e.message, true));
+        await desenhar();
+      });
+      clearInterval(relogio);
+      if (p) relogio = setInterval(async () => {
+        if (!caixa.isConnected) return clearInterval(relogio);
+        const agora = await api(`meta/${encodeURIComponent(nome)}`).catch(() => null);
+        if (agora && !agora.pendentes.some((x) => x.id === p.id)) {
+          clearInterval(relogio);
+          if (agora.recentes.some((x) => x.id === p.id && x.status === "importado")) { toast("Thumbnail do Meta AI adicionada"); aoChegar(); }
+          await desenhar();
+        }
+      }, 4000);
+    }
+    await desenhar();
+  }
+
+  window.StudioCenas = { montar, thumbMeta };
 })();
